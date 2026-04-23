@@ -33,3 +33,6 @@ backend/alembic/versions/__pycache__/
 
 # 로그
 *.log
+
+# 기타
+.txt

@@ -23,7 +23,7 @@ pipeline {
 
         stage('Test') {
             steps {
-                dir('backend') {
+                dir('be') {
                     sh '''
                         python -m pip install --quiet -r requirements.txt
                         python -m pytest tests/ -q --tb=short
@@ -32,7 +32,7 @@ pipeline {
             }
             post {
                 always {
-                    junit allowEmptyResults: true, testResults: 'backend/test-results/*.xml'
+                    junit allowEmptyResults: true, testResults: 'be/test-results/*.xml'
                 }
             }
         }
@@ -40,7 +40,7 @@ pipeline {
         stage('Build Image') {
             when { branch 'main' }
             steps {
-                dir('backend') {
+                dir('be') {
                     sh "docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} -t ${IMAGE_NAME}:latest ."
                 }
             }

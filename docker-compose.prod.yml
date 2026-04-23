@@ -21,7 +21,7 @@ services:
   api:
     restart: always
     build:
-      context: ./backend
+      context: ./be
       dockerfile: Dockerfile
     environment:
       APP_ENV: production
@@ -42,7 +42,7 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - ./backend/nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./be/nginx/conf.d:/etc/nginx/conf.d:ro
       - /etc/letsencrypt:/etc/letsencrypt:ro
       - certbot-www:/var/www/certbot:ro
     depends_on:
