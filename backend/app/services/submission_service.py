@@ -1,0 +1,152 @@
+import math
+import uuid
+
+from fastapi import HTTPException
+from sqlalchemy import func, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.models.submission import Submission
+from app.models.user import User
+from app.schemas.common import PagedResponse
+from app.schemas.submission import (
+    FileAttachment,
+    SubmissionCreate,
+    SubmissionDetail,
+    SubmissionListItem,
+    SubmissionUpdate,
+)
+
+
+def _assert_can_modify(submission: Submission, current_user: User) -> None:
+    if current_user.role != "OPERATOR" and submission.submitted_by != current_user.id:
+        raise HTTPException(
+            403,
+            detail={"code": "FORBIDDEN", "message": "본인 제출물만 수정할 수 있습니다."},
+        )
+
+
+async def list_submissions(
+    db: AsyncSession,
+    page: int = 1,
+    size: int = 10,
+) -> PagedResponse[SubmissionListItem]:
+    base = select(Submission).where(Submission.deleted_at.is_(None))
+    total: int = (await db.execute(select(func.count()).select_from(base.subquery()))).scalar_one()
+    stmt = (
+        base.order_by(Submission.created_at.desc())
+        .offset((page - 1) * size)
+        .limit(size)
+    )
+    rows = (await db.execute(stmt)).scalars().all()
+    return PagedResponse(
+        items=[SubmissionListItem.model_validate(r) for r in rows],
+        total=total,
+        page=page,
+        size=size,
+        pages=math.ceil(total / size) if total else 0,
+    )
+
+
+async def get_submission(db: AsyncSession, submission_id: uuid.UUID) -> SubmissionDetail:
+    stmt = select(Submission).where(
+        Submission.id == submission_id, Submission.deleted_at.is_(None)
+    )
+    submission = (await db.execute(stmt)).scalar_one_or_none()
+    if not submission:
+        raise HTTPException(
+            404,
+            detail={"code": "NOT_FOUND", "message": "제출물을 찾을 수 없습니다."},
+        )
+    return SubmissionDetail.model_validate(submission)
+
+
+async def create_submission(
+    db: AsyncSession,
+    data: SubmissionCreate,
+    submitter: User,
+) -> SubmissionDetail:
+    submission = Submission(
+        title=data.title,
+        description=data.description,
+        team_name=data.team_name,
+        service_url=data.service_url,
+        submitted_by=submitter.id,
+    )
+    db.add(submission)
+    await db.flush()
+    await db.refresh(submission)
+    return SubmissionDetail.model_validate(submission)
+
+
+async def update_submission(
+    db: AsyncSession,
+    submission_id: uuid.UUID,
+    data: SubmissionUpdate,
+    current_user: User,
+) -> SubmissionDetail:
+    stmt = select(Submission).where(
+        Submission.id == submission_id, Submission.deleted_at.is_(None)
+    )
+    submission = (await db.execute(stmt)).scalar_one_or_none()
+    if not submission:
+        raise HTTPException(
+            404,
+            detail={"code": "NOT_FOUND", "message": "제출물을 찾을 수 없습니다."},
+        )
+    _assert_can_modify(submission, current_user)
+
+    if data.title is not None:
+        submission.title = data.title
+    if data.description is not None:
+        submission.description = data.description
+    if data.team_name is not None:
+        submission.team_name = data.team_name
+    if data.service_url is not None:
+        submission.service_url = data.service_url
+
+    await db.flush()
+    return SubmissionDetail.model_validate(submission)
+
+
+async def delete_submission(
+    db: AsyncSession,
+    submission_id: uuid.UUID,
+    current_user: User,
+) -> None:
+    from datetime import datetime, timezone
+
+    stmt = select(Submission).where(
+        Submission.id == submission_id, Submission.deleted_at.is_(None)
+    )
+    submission = (await db.execute(stmt)).scalar_one_or_none()
+    if not submission:
+        raise HTTPException(
+            404,
+            detail={"code": "NOT_FOUND", "message": "제출물을 찾을 수 없습니다."},
+        )
+    _assert_can_modify(submission, current_user)
+    submission.deleted_at = datetime.now(timezone.utc)
+    await db.flush()
+
+
+async def add_file(
+    db: AsyncSession,
+    submission_id: uuid.UUID,
+    file_meta: FileAttachment,
+    current_user: User,
+) -> SubmissionDetail:
+    stmt = select(Submission).where(
+        Submission.id == submission_id, Submission.deleted_at.is_(None)
+    )
+    submission = (await db.execute(stmt)).scalar_one_or_none()
+    if not submission:
+        raise HTTPException(
+            404,
+            detail={"code": "NOT_FOUND", "message": "제출물을 찾을 수 없습니다."},
+        )
+    _assert_can_modify(submission, current_user)
+    files: list = list(submission.files or [])
+    files.append(file_meta.model_dump())
+    submission.files = files
+    await db.flush()
+    return SubmissionDetail.model_validate(submission)
