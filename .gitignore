@@ -35,4 +35,4 @@ backend/alembic/versions/__pycache__/
 *.log
 
 # 기타
-.txt
+fe_send.txt
