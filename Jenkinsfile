@@ -18,8 +18,9 @@ pipeline {
             steps {
                 dir('be') {
                     sh '''
-                        python3 -m pip install --quiet -r requirements.txt
-                        python3 -m pytest tests/ -q --tb=short
+                        python3 -m venv .venv
+                        .venv/bin/pip install --quiet -r requirements.txt
+                        .venv/bin/python -m pytest tests/ -q --tb=short
                     '''
                 }
             }
