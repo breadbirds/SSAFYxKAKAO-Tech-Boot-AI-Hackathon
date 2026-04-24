@@ -33,12 +33,18 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                sh '''
-                    git config --global --add safe.directory /home/ubuntu/hackathon
-                    cd /home/ubuntu/hackathon
-                    git pull origin BE-dev
-                    docker compose up -d --build
-                '''
+                withCredentials([usernamePassword(
+                    credentialsId: 'GitLab-Access-Token',
+                    usernameVariable: 'GIT_USER',
+                    passwordVariable: 'GIT_PASS'
+                )]) {
+                    sh '''
+                        git config --global --add safe.directory /home/ubuntu/hackathon
+                        cd /home/ubuntu/hackathon
+                        git pull https://${GIT_USER}:${GIT_PASS}@lab.ssafy.com/ehgud938/hackathon-ssafy.git BE-dev
+                        docker compose up -d --build
+                    '''
+                }
             }
         }
     }
