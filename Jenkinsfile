@@ -32,11 +32,10 @@ pipeline {
         }
 
         stage('Deploy') {
-            when { branch 'master' }
             steps {
                 dir('/home/ubuntu/hackathon') {
                     sh '''
-                        git pull origin master
+                        git pull origin BE-dev
                         docker compose up -d --build
                     '''
                 }
