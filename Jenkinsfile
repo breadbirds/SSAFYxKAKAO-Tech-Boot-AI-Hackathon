@@ -33,12 +33,11 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                dir('/home/ubuntu/hackathon') {
-                    sh '''
-                        git pull origin BE-dev
-                        docker compose up -d --build
-                    '''
-                }
+                sh '''
+                    cd /home/ubuntu/hackathon
+                    git pull origin BE-dev
+                    docker compose up -d --build
+                '''
             }
         }
     }
