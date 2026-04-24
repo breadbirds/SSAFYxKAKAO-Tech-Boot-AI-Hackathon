@@ -34,6 +34,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
+                    git config --global --add safe.directory /home/ubuntu/hackathon
                     cd /home/ubuntu/hackathon
                     git pull origin BE-dev
                     docker compose up -d --build
