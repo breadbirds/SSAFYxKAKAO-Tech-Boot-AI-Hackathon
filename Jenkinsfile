@@ -20,7 +20,7 @@ pipeline {
                     sh '''
                         python3 -m venv .venv
                         .venv/bin/pip install --quiet -r requirements.txt
-                        .venv/bin/python -m pytest tests/ -q --tb=short
+                        UPLOAD_DIR=/tmp/uploads .venv/bin/python -m pytest tests/ -q --tb=short
                     '''
                 }
             }
