@@ -154,7 +154,7 @@ async def kakao_login(redis: Redis = Depends(get_redis)) -> RedirectResponse:
         "client_id": settings.KAKAO_CLIENT_ID,
         "redirect_uri": settings.KAKAO_REDIRECT_URI,
         "response_type": "code",
-        "scope": "profile_nickname profile_image account_email",
+        "scope": "profile_nickname profile_image",
         "state": state,
     }
     return RedirectResponse("https://kauth.kakao.com/oauth/authorize?" + urlencode(params))
@@ -196,14 +196,16 @@ async def kakao_callback(
 
     kakao_account = user_info.get("kakao_account", {})
     properties = user_info.get("properties", {})
+    kakao_id = str(user_info.get("id", ""))
+    email = kakao_account.get("email") or f"{kakao_id}@kakao.com"
 
     user = await get_or_create_user(
         db,
-        email=kakao_account.get("email", ""),
+        email=email,
         name=properties.get("nickname", ""),
         profile_image=properties.get("profile_image"),
         provider="kakao",
-        provider_id=str(user_info.get("id", "")),
+        provider_id=kakao_id,
     )
 
     access_token = create_access_token(str(user.id))
