@@ -91,11 +91,16 @@ access_token과 refresh_token을 httpOnly 쿠키로 설정합니다.
     },
 )
 async def google_callback(
-    code: str,
-    state: str,
     redis: Redis = Depends(get_redis),
     db: AsyncSession = Depends(get_db),
+    code: str | None = None,
+    state: str | None = None,
+    error: str | None = None,
 ) -> RedirectResponse:
+    if error or not code or not state:
+        return RedirectResponse(
+            f"{settings.FRONTEND_URL}/auth/callback?error={error or 'OAUTH_FAILED'}"
+        )
     await verify_oauth_state(redis, state)
 
     try:
@@ -176,11 +181,16 @@ access_token과 refresh_token을 httpOnly 쿠키로 설정합니다.
     },
 )
 async def kakao_callback(
-    code: str,
-    state: str,
     redis: Redis = Depends(get_redis),
     db: AsyncSession = Depends(get_db),
+    code: str | None = None,
+    state: str | None = None,
+    error: str | None = None,
 ) -> RedirectResponse:
+    if error or not code or not state:
+        return RedirectResponse(
+            f"{settings.FRONTEND_URL}/auth/callback?error={error or 'OAUTH_FAILED'}"
+        )
     await verify_oauth_state(redis, state)
 
     try:
