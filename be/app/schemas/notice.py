@@ -1,11 +1,10 @@
-import uuid
 from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class AuthorSchema(BaseModel):
-    id: uuid.UUID
+    id: int
     name: str
     model_config = ConfigDict(from_attributes=True)
 
@@ -33,14 +32,43 @@ class NoticeUpdate(BaseModel):
 
 
 class NoticeListItem(BaseModel):
-    id: uuid.UUID
+    id: int
     title: str
     is_pinned: bool
     created_by: AuthorSchema = Field(validation_alias="creator")
     created_at: datetime
     updated_at: datetime
-    model_config = ConfigDict(from_attributes=True, populate_by_name=True)
+    model_config = ConfigDict(
+        from_attributes=True,
+        populate_by_name=True,
+        json_schema_extra={
+            "example": {
+                "id": 1,
+                "title": "해커톤 일정 안내",
+                "is_pinned": True,
+                "created_by": {"id": 1, "name": "운영진"},
+                "created_at": "2026-06-01T09:00:00+09:00",
+                "updated_at": "2026-06-01T09:00:00+09:00",
+            }
+        },
+    )
 
 
 class NoticeDetail(NoticeListItem):
     content: str
+
+    model_config = ConfigDict(
+        from_attributes=True,
+        populate_by_name=True,
+        json_schema_extra={
+            "example": {
+                "id": 1,
+                "title": "해커톤 일정 안내",
+                "is_pinned": True,
+                "content": "<p>6월 1일 오전 9시에 개회식이 시작됩니다.</p>",
+                "created_by": {"id": 1, "name": "운영진"},
+                "created_at": "2026-06-01T09:00:00+09:00",
+                "updated_at": "2026-06-01T09:00:00+09:00",
+            }
+        },
+    )

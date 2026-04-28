@@ -1,6 +1,6 @@
-import uuid
+from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, Query, UploadFile
+from fastapi import APIRouter, Depends, File, Header, Query, UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.dependencies import get_current_user
@@ -70,7 +70,7 @@ async def list_submissions(
     },
 )
 async def get_submission(
-    submission_id: uuid.UUID,
+    submission_id: int,
     db: AsyncSession = Depends(get_db),
 ) -> SubmissionDetail:
     return await submission_service.get_submission(db, submission_id)
@@ -105,6 +105,7 @@ Idempotency-Key: 550e8400-e29b-41d4-a716-446655440000
 )
 async def create_submission(
     data: SubmissionCreate,
+    idempotency_key: Annotated[str, Header(alias="Idempotency-Key", description="요청 중복 방지용 고유 키 (UUID 형식 권장). 같은 키로 재시도하면 기존 응답을 그대로 반환합니다.")],
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> SubmissionDetail:
@@ -128,8 +129,9 @@ async def create_submission(
     },
 )
 async def update_submission(
-    submission_id: uuid.UUID,
+    submission_id: int,
     data: SubmissionUpdate,
+    idempotency_key: Annotated[str, Header(alias="Idempotency-Key", description="요청 중복 방지용 고유 키 (UUID 형식 권장).")],
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> SubmissionDetail:
@@ -153,7 +155,7 @@ async def update_submission(
     },
 )
 async def delete_submission(
-    submission_id: uuid.UUID,
+    submission_id: int,
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> None:
@@ -194,7 +196,8 @@ S3 미설정 시 서버 로컬에 저장되며, `/uploads/{경로}` URL로 접�
     },
 )
 async def upload_file(
-    submission_id: uuid.UUID,
+    submission_id: int,
+    idempotency_key: Annotated[str, Header(alias="Idempotency-Key", description="요청 중복 방지용 고유 키 (UUID 형식 권장).")],
     file: UploadFile = File(..., description="첨부할 파일"),
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),

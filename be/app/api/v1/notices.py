@@ -1,4 +1,4 @@
-import uuid
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -62,7 +62,7 @@ async def list_notices(
     },
 )
 async def get_notice(
-    notice_id: uuid.UUID,
+    notice_id: int,
     db: AsyncSession = Depends(get_db),
 ) -> NoticeDetail:
     return await notice_service.get_notice(db, notice_id)
@@ -95,6 +95,7 @@ Idempotency-Key: 550e8400-e29b-41d4-a716-446655440000
 )
 async def create_notice(
     data: NoticeCreate,
+    idempotency_key: Annotated[str, Header(alias="Idempotency-Key", description="요청 중복 방지용 고유 키 (UUID 형식 권장). 같은 키로 재시도하면 기존 응답을 그대로 반환합니다.")],
     db: AsyncSession = Depends(get_db),
     operator: User = Depends(require_operator),
 ) -> NoticeDetail:
@@ -118,8 +119,9 @@ async def create_notice(
     },
 )
 async def update_notice(
-    notice_id: uuid.UUID,
+    notice_id: int,
     data: NoticeUpdate,
+    idempotency_key: Annotated[str, Header(alias="Idempotency-Key", description="요청 중복 방지용 고유 키 (UUID 형식 권장).")],
     db: AsyncSession = Depends(get_db),
     _: User = Depends(require_operator),
 ) -> NoticeDetail:
@@ -143,7 +145,7 @@ async def update_notice(
     },
 )
 async def delete_notice(
-    notice_id: uuid.UUID,
+    notice_id: int,
     db: AsyncSession = Depends(get_db),
     _: User = Depends(require_operator),
 ) -> None:
