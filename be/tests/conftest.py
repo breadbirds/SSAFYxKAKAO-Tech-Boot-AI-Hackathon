@@ -1,4 +1,3 @@
-import uuid
 from unittest.mock import AsyncMock, MagicMock
 
 import fakeredis
@@ -28,7 +27,7 @@ async def fake_redis():
 @pytest.fixture
 def mock_user():
     user = MagicMock()
-    user.id = uuid.UUID("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa")
+    user.id = 1
     user.is_active = True
     user.role = "PARTICIPANT"
     return user
