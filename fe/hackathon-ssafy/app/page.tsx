@@ -88,11 +88,11 @@ export default function Home() {
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
               참가 신청 진행 중
             </div>
-            <h1 className="text-5xl md:text-7xl font-extrabold text-white leading-tight tracking-tight mb-6">
-              <span className="text-blue-400">SSAFY</span>
-              <span className="text-slate-400 font-light mx-3">×</span>
-              <span className="text-yellow-400">KakaoTech</span>
-              <br />
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-white leading-tight tracking-tight mb-6">
+              <span className="block sm:inline text-blue-400">SSAFY</span>
+              <span className="hidden sm:inline text-slate-400 font-light mx-3">×</span>
+              <span className="block sm:inline text-yellow-400">KakaoTech</span>
+              <br className="hidden sm:block" />
               <span>Hackathon 2025</span>
             </h1>
             <p className="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
