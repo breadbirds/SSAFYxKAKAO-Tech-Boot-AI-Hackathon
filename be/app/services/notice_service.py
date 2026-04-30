@@ -1,5 +1,4 @@
 import math
-import uuid
 
 import bleach
 from sqlalchemy import func, select
@@ -44,7 +43,7 @@ async def list_notices(
     )
 
 
-async def get_notice(db: AsyncSession, notice_id: uuid.UUID) -> NoticeDetail:
+async def get_notice(db: AsyncSession, notice_id: int) -> NoticeDetail:
     from fastapi import HTTPException
 
     stmt = (
@@ -78,7 +77,7 @@ async def create_notice(
 
 async def update_notice(
     db: AsyncSession,
-    notice_id: uuid.UUID,
+    notice_id: int,
     data: NoticeUpdate,
 ) -> NoticeDetail:
     from fastapi import HTTPException
@@ -103,7 +102,7 @@ async def update_notice(
     return NoticeDetail.model_validate(notice)
 
 
-async def delete_notice(db: AsyncSession, notice_id: uuid.UUID) -> None:
+async def delete_notice(db: AsyncSession, notice_id: int) -> None:
     from datetime import datetime, timezone
     from fastapi import HTTPException
 

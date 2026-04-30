@@ -1,9 +1,9 @@
 import math
-import uuid
 
 from fastapi import HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.models.submission import Submission
 from app.models.user import User
@@ -33,7 +33,8 @@ async def list_submissions(
     base = select(Submission).where(Submission.deleted_at.is_(None))
     total: int = (await db.execute(select(func.count()).select_from(base.subquery()))).scalar_one()
     stmt = (
-        base.order_by(Submission.created_at.desc())
+        base.options(selectinload(Submission.submitter))
+        .order_by(Submission.created_at.desc())
         .offset((page - 1) * size)
         .limit(size)
     )
@@ -47,10 +48,10 @@ async def list_submissions(
     )
 
 
-async def get_submission(db: AsyncSession, submission_id: uuid.UUID) -> SubmissionDetail:
+async def get_submission(db: AsyncSession, submission_id: int) -> SubmissionDetail:
     stmt = select(Submission).where(
         Submission.id == submission_id, Submission.deleted_at.is_(None)
-    )
+    ).options(selectinload(Submission.submitter))
     submission = (await db.execute(stmt)).scalar_one_or_none()
     if not submission:
         raise HTTPException(
@@ -74,19 +75,19 @@ async def create_submission(
     )
     db.add(submission)
     await db.flush()
-    await db.refresh(submission)
+    await db.refresh(submission, ["submitter"])
     return SubmissionDetail.model_validate(submission)
 
 
 async def update_submission(
     db: AsyncSession,
-    submission_id: uuid.UUID,
+    submission_id: int,
     data: SubmissionUpdate,
     current_user: User,
 ) -> SubmissionDetail:
     stmt = select(Submission).where(
         Submission.id == submission_id, Submission.deleted_at.is_(None)
-    )
+    ).options(selectinload(Submission.submitter))
     submission = (await db.execute(stmt)).scalar_one_or_none()
     if not submission:
         raise HTTPException(
@@ -95,13 +96,14 @@ async def update_submission(
         )
     _assert_can_modify(submission, current_user)
 
-    if data.title is not None:
+    fields = data.model_fields_set
+    if "title" in fields and data.title is not None:
         submission.title = data.title
-    if data.description is not None:
+    if "description" in fields:
         submission.description = data.description
-    if data.team_name is not None:
+    if "team_name" in fields and data.team_name is not None:
         submission.team_name = data.team_name
-    if data.service_url is not None:
+    if "service_url" in fields:
         submission.service_url = data.service_url
 
     await db.flush()
@@ -110,7 +112,7 @@ async def update_submission(
 
 async def delete_submission(
     db: AsyncSession,
-    submission_id: uuid.UUID,
+    submission_id: int,
     current_user: User,
 ) -> None:
     from datetime import datetime, timezone
@@ -131,13 +133,13 @@ async def delete_submission(
 
 async def add_file(
     db: AsyncSession,
-    submission_id: uuid.UUID,
+    submission_id: int,
     file_meta: FileAttachment,
     current_user: User,
 ) -> SubmissionDetail:
     stmt = select(Submission).where(
         Submission.id == submission_id, Submission.deleted_at.is_(None)
-    )
+    ).options(selectinload(Submission.submitter))
     submission = (await db.execute(stmt)).scalar_one_or_none()
     if not submission:
         raise HTTPException(

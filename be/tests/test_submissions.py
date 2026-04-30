@@ -15,19 +15,19 @@ from app.db.redis import get_redis
 from app.db.session import get_db
 from app.main import app
 
-_OPERATOR_ID    = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"
-_PARTICIPANT_ID = "cccccccc-cccc-cccc-cccc-cccccccccccc"
-_OTHER_ID       = "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"
-_SUBMISSION_ID  = "ffffffff-ffff-ffff-ffff-ffffffffffff"
+_OPERATOR_ID    = 1
+_PARTICIPANT_ID = 2
+_OTHER_ID       = 3
+_SUBMISSION_ID  = 1
 
 _TS = datetime(2026, 6, 1, 9, 0, 0, tzinfo=timezone.utc)
 
 
 # ── 헬퍼 ──────────────────────────────────────────────────────────────────────
 
-def _make_user(user_id: str, role: str) -> MagicMock:
+def _make_user(user_id: int, role: str) -> MagicMock:
     u = MagicMock()
-    u.id = uuid.UUID(user_id)
+    u.id = user_id
     u.email = f"{role.lower()}@test.com"
     u.name = role
     u.role = role
@@ -35,16 +35,21 @@ def _make_user(user_id: str, role: str) -> MagicMock:
     return u
 
 
-def _make_submission(owner_id: str = _PARTICIPANT_ID) -> MagicMock:
+def _make_submission(owner_id: int = _PARTICIPANT_ID) -> MagicMock:
+    submitter = MagicMock()
+    submitter.id = owner_id
+    submitter.name = "테스트유저"
+
     s = MagicMock()
-    s.id = uuid.UUID(_SUBMISSION_ID)
+    s.id = _SUBMISSION_ID
     s.title = "테스트 제출물"
     s.description = "설명"
     s.team_name = "팀A"
     s.service_url = None
     s.thumbnail_url = None
     s.files = []
-    s.submitted_by = uuid.UUID(owner_id)
+    s.submitted_by = owner_id
+    s.submitter = submitter
     s.created_at = _TS
     s.updated_at = _TS
     s.deleted_at = None
@@ -91,11 +96,15 @@ def _db_for_create(user: MagicMock):
     db.flush = AsyncMock()
 
     async def _mock_refresh(obj, attrs=None):
-        obj.id = uuid.uuid4()
+        obj.id = 1
         obj.created_at = _TS
         obj.updated_at = _TS
         obj.files = []
         obj.thumbnail_url = None
+        submitter = MagicMock()
+        submitter.id = user.id
+        submitter.name = user.name
+        obj.submitter = submitter
 
     db.refresh = AsyncMock(side_effect=_mock_refresh)
     return db
@@ -173,7 +182,7 @@ class TestSubmissionRead:
         app.dependency_overrides[get_redis] = _override_redis()
         try:
             async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                r = await c.get(f"/api/v1/submissions/{uuid.uuid4()}")
+                r = await c.get("/api/v1/submissions/9999")
             assert r.status_code == 404
             assert r.json()["detail"]["code"] == "NOT_FOUND"
         finally:
@@ -199,7 +208,7 @@ class TestSubmissionCreate:
         with _PatchMwRedis(fake_redis):
             try:
                 async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                    c.cookies.set("access_token", create_access_token(_PARTICIPANT_ID))
+                    c.cookies.set("access_token", create_access_token(str(_PARTICIPANT_ID)))
                     r = await c.post(
                         "/api/v1/submissions/",
                         json=self._payload,
@@ -216,7 +225,7 @@ class TestSubmissionCreate:
         with _PatchMwRedis(fake_redis):
             try:
                 async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                    c.cookies.set("access_token", create_access_token(_OPERATOR_ID))
+                    c.cookies.set("access_token", create_access_token(str(_OPERATOR_ID)))
                     r = await c.post(
                         "/api/v1/submissions/",
                         json=self._payload,
@@ -247,7 +256,7 @@ class TestSubmissionCreate:
         app.dependency_overrides[get_redis] = _override_redis()
         try:
             async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                c.cookies.set("access_token", create_access_token(_PARTICIPANT_ID))
+                c.cookies.set("access_token", create_access_token(str(_PARTICIPANT_ID)))
                 r = await c.post("/api/v1/submissions/", json=self._payload)
             assert r.status_code == 422
             assert r.json()["detail"]["code"] == "VALIDATION_ERROR"
@@ -268,7 +277,7 @@ class TestSubmissionUpdate:
         with _PatchMwRedis(fake_redis):
             try:
                 async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                    c.cookies.set("access_token", create_access_token(_PARTICIPANT_ID))
+                    c.cookies.set("access_token", create_access_token(str(_PARTICIPANT_ID)))
                     r = await c.put(
                         f"/api/v1/submissions/{_SUBMISSION_ID}",
                         json={"title": "수정된 제목"},
@@ -280,13 +289,13 @@ class TestSubmissionUpdate:
 
     async def test_operator_can_update_others_200(self, fake_redis):
         operator = _make_user(_OPERATOR_ID, "OPERATOR")
-        submission = _make_submission(owner_id=_PARTICIPANT_ID)  # owned by participant
+        submission = _make_submission(owner_id=_PARTICIPANT_ID)
         app.dependency_overrides[get_db]    = lambda: _db_for_modify(operator, submission)
         app.dependency_overrides[get_redis] = _override_redis()
         with _PatchMwRedis(fake_redis):
             try:
                 async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                    c.cookies.set("access_token", create_access_token(_OPERATOR_ID))
+                    c.cookies.set("access_token", create_access_token(str(_OPERATOR_ID)))
                     r = await c.put(
                         f"/api/v1/submissions/{_SUBMISSION_ID}",
                         json={"title": "운영자 수정"},
@@ -298,13 +307,13 @@ class TestSubmissionUpdate:
 
     async def test_non_owner_403(self, fake_redis):
         other = _make_user(_OTHER_ID, "PARTICIPANT")
-        submission = _make_submission(owner_id=_PARTICIPANT_ID)  # owned by someone else
+        submission = _make_submission(owner_id=_PARTICIPANT_ID)
         app.dependency_overrides[get_db]    = lambda: _db_for_modify(other, submission)
         app.dependency_overrides[get_redis] = _override_redis()
         with _PatchMwRedis(fake_redis):
             try:
                 async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                    c.cookies.set("access_token", create_access_token(_OTHER_ID))
+                    c.cookies.set("access_token", create_access_token(str(_OTHER_ID)))
                     r = await c.put(
                         f"/api/v1/submissions/{_SUBMISSION_ID}",
                         json={"title": "타인 수정 시도"},
@@ -343,7 +352,7 @@ class TestSubmissionDelete:
         app.dependency_overrides[get_redis] = _override_redis()
         try:
             async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                c.cookies.set("access_token", create_access_token(_PARTICIPANT_ID))
+                c.cookies.set("access_token", create_access_token(str(_PARTICIPANT_ID)))
                 r = await c.delete(f"/api/v1/submissions/{_SUBMISSION_ID}")
             assert r.status_code == 204
             assert submission.deleted_at is not None
@@ -357,7 +366,7 @@ class TestSubmissionDelete:
         app.dependency_overrides[get_redis] = _override_redis()
         try:
             async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                c.cookies.set("access_token", create_access_token(_OPERATOR_ID))
+                c.cookies.set("access_token", create_access_token(str(_OPERATOR_ID)))
                 r = await c.delete(f"/api/v1/submissions/{_SUBMISSION_ID}")
             assert r.status_code == 204
             assert submission.deleted_at is not None
@@ -371,7 +380,7 @@ class TestSubmissionDelete:
         app.dependency_overrides[get_redis] = _override_redis()
         try:
             async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                c.cookies.set("access_token", create_access_token(_OTHER_ID))
+                c.cookies.set("access_token", create_access_token(str(_OTHER_ID)))
                 r = await c.delete(f"/api/v1/submissions/{_SUBMISSION_ID}")
             assert r.status_code == 403
         finally:

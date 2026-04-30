@@ -1,7 +1,6 @@
 """
 Step 7 검증: auth 라우터 + auth_service
 """
-import uuid
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -12,7 +11,7 @@ from app.db.redis import get_redis
 from app.db.session import get_db
 from app.main import app
 
-_USER_ID = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+_USER_ID = 1
 
 
 # ── 공통 픽스처 ─────────────────────────────────────────────────────────────
@@ -20,7 +19,7 @@ _USER_ID = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
 @pytest.fixture
 def mock_user():
     u = MagicMock()
-    u.id = uuid.UUID(_USER_ID)
+    u.id = _USER_ID
     u.email = "test@example.com"
     u.name = "테스트"
     u.profile_image = None
@@ -218,7 +217,7 @@ class TestOAuthCallback:
 
 class TestRefreshEndpoint:
     async def test_refresh_success(self, fake_redis, mock_user):
-        old_refresh = create_refresh_token(_USER_ID)
+        old_refresh = create_refresh_token(str(_USER_ID))
         app.dependency_overrides[get_redis] = _override_redis_factory(fake_redis)
         app.dependency_overrides[get_db] = lambda: _override_db(mock_user)
 
@@ -254,7 +253,7 @@ class TestRefreshEndpoint:
             app.dependency_overrides.clear()
 
     async def test_refresh_reuse_detected_401(self, fake_redis, mock_user):
-        refresh_token = create_refresh_token(_USER_ID)
+        refresh_token = create_refresh_token(str(_USER_ID))
         await fake_redis.setex(f"blacklist:token:{refresh_token}", 3600, "1")
 
         app.dependency_overrides[get_redis] = _override_redis_factory(fake_redis)
@@ -275,7 +274,7 @@ class TestRefreshEndpoint:
             app.dependency_overrides.clear()
 
     async def test_refresh_user_blocked_401(self, fake_redis, mock_user):
-        refresh_token = create_refresh_token(_USER_ID)
+        refresh_token = create_refresh_token(str(_USER_ID))
         await fake_redis.setex(f"blacklist:user:{_USER_ID}", 3600, "1")
 
         app.dependency_overrides[get_redis] = _override_redis_factory(fake_redis)
@@ -375,7 +374,7 @@ class TestMe:
         real_time = __import__("time").time
         fake_t = MagicMock(time=lambda: real_time() - 99999)
         monkeypatch.setattr(sec, "time", fake_t)
-        expired_token = create_access_token(_USER_ID)
+        expired_token = create_access_token(str(_USER_ID))
         monkeypatch.undo()
 
         app.dependency_overrides[get_redis] = _override_redis_factory(fake_redis)

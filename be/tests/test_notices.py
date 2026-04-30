@@ -15,18 +15,18 @@ from app.db.redis import get_redis
 from app.db.session import get_db
 from app.main import app
 
-_OPERATOR_ID    = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"
-_PARTICIPANT_ID = "cccccccc-cccc-cccc-cccc-cccccccccccc"
-_NOTICE_ID      = "dddddddd-dddd-dddd-dddd-dddddddddddd"
+_OPERATOR_ID    = 1
+_PARTICIPANT_ID = 2
+_NOTICE_ID      = 1
 
 _TS = datetime(2026, 6, 1, 9, 0, 0, tzinfo=timezone.utc)
 
 
 # ── 픽스처 헬퍼 ──────────────────────────────────────────────────────────────
 
-def _make_user(user_id: str, role: str) -> MagicMock:
+def _make_user(user_id: int, role: str) -> MagicMock:
     u = MagicMock()
-    u.id = uuid.UUID(user_id)
+    u.id = user_id
     u.email = f"{role.lower()}@test.com"
     u.name = role
     u.profile_image = None
@@ -35,14 +35,14 @@ def _make_user(user_id: str, role: str) -> MagicMock:
     return u
 
 
-def _make_notice(notice_id: str = _NOTICE_ID) -> MagicMock:
+def _make_notice(notice_id: int = _NOTICE_ID) -> MagicMock:
     author = _make_user(_OPERATOR_ID, "OPERATOR")
     n = MagicMock()
-    n.id = uuid.UUID(notice_id)
+    n.id = notice_id
     n.title = "테스트 공지"
     n.content = "<p>내용</p>"
     n.is_pinned = False
-    n.created_by = uuid.UUID(_OPERATOR_ID)
+    n.created_by = _OPERATOR_ID
     n.creator = author
     n.created_at = _TS
     n.updated_at = _TS
@@ -96,7 +96,7 @@ def _db_for_create(user: MagicMock):
     db.flush = AsyncMock()
 
     async def _mock_refresh(obj, attrs=None):
-        obj.id = uuid.uuid4()
+        obj.id = 1
         obj.creator = user
         obj.created_at = _TS
         obj.updated_at = _TS
@@ -191,7 +191,7 @@ class TestNoticeRead:
         app.dependency_overrides[get_redis] = _override_redis()
         try:
             async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                r = await c.get(f"/api/v1/notices/{uuid.uuid4()}")
+                r = await c.get("/api/v1/notices/9999")
             assert r.status_code == 404
             assert r.json()["detail"]["code"] == "NOT_FOUND"
         finally:
@@ -216,7 +216,7 @@ class TestNoticeCreate:
         with _PatchMwRedis(fake_redis):
             try:
                 async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                    c.cookies.set("access_token", create_access_token(_OPERATOR_ID))
+                    c.cookies.set("access_token", create_access_token(str(_OPERATOR_ID)))
                     r = await c.post(
                         "/api/v1/notices/",
                         json=self._payload,
@@ -233,7 +233,7 @@ class TestNoticeCreate:
         with _PatchMwRedis(fake_redis):
             try:
                 async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                    c.cookies.set("access_token", create_access_token(_PARTICIPANT_ID))
+                    c.cookies.set("access_token", create_access_token(str(_PARTICIPANT_ID)))
                     r = await c.post(
                         "/api/v1/notices/",
                         json=self._payload,
@@ -265,7 +265,7 @@ class TestNoticeCreate:
         app.dependency_overrides[get_redis] = _override_redis()
         try:
             async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                c.cookies.set("access_token", create_access_token(_OPERATOR_ID))
+                c.cookies.set("access_token", create_access_token(str(_OPERATOR_ID)))
                 r = await c.post("/api/v1/notices/", json=self._payload)
             assert r.status_code == 422
             assert r.json()["detail"]["code"] == "VALIDATION_ERROR"
@@ -286,7 +286,7 @@ class TestNoticeUpdate:
         with _PatchMwRedis(fake_redis):
             try:
                 async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                    c.cookies.set("access_token", create_access_token(_OPERATOR_ID))
+                    c.cookies.set("access_token", create_access_token(str(_OPERATOR_ID)))
                     r = await c.put(
                         f"/api/v1/notices/{_NOTICE_ID}",
                         json={"title": "수정된 제목"},
@@ -303,7 +303,7 @@ class TestNoticeUpdate:
         with _PatchMwRedis(fake_redis):
             try:
                 async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                    c.cookies.set("access_token", create_access_token(_PARTICIPANT_ID))
+                    c.cookies.set("access_token", create_access_token(str(_PARTICIPANT_ID)))
                     r = await c.put(
                         f"/api/v1/notices/{_NOTICE_ID}",
                         json={"title": "수정"},
@@ -341,7 +341,7 @@ class TestNoticeDelete:
         app.dependency_overrides[get_redis] = _override_redis()
         try:
             async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                c.cookies.set("access_token", create_access_token(_OPERATOR_ID))
+                c.cookies.set("access_token", create_access_token(str(_OPERATOR_ID)))
                 r = await c.delete(f"/api/v1/notices/{_NOTICE_ID}")
             assert r.status_code == 204
             assert notice.deleted_at is not None
@@ -354,7 +354,7 @@ class TestNoticeDelete:
         app.dependency_overrides[get_redis] = _override_redis()
         try:
             async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                c.cookies.set("access_token", create_access_token(_PARTICIPANT_ID))
+                c.cookies.set("access_token", create_access_token(str(_PARTICIPANT_ID)))
                 r = await c.delete(f"/api/v1/notices/{_NOTICE_ID}")
             assert r.status_code == 403
         finally:
@@ -388,7 +388,7 @@ class TestNoticeIdempotency:
         with _PatchMwRedis(fake_redis):
             try:
                 async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-                    c.cookies.set("access_token", create_access_token(_OPERATOR_ID))
+                    c.cookies.set("access_token", create_access_token(str(_OPERATOR_ID)))
                     r1 = await c.post("/api/v1/notices/", json=payload,
                                       headers={"Idempotency-Key": idem_key})
                     r2 = await c.post("/api/v1/notices/", json=payload,
