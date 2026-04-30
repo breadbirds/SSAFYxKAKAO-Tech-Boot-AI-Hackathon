@@ -1,1 +1,1 @@
-### 해커톤 BE 브랜치
+# Hackathon SSAFY Master Branch
