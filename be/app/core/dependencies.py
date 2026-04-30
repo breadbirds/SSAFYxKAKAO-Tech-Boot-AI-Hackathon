@@ -1,5 +1,4 @@
 import time
-import uuid
 from collections.abc import AsyncGenerator
 
 from fastapi import Depends, HTTPException, Request
@@ -40,7 +39,7 @@ async def get_current_user(
     if not payload:
         raise HTTPException(401, detail={"code": "UNAUTHORIZED", "message": "유효하지 않은 토큰입니다."})
 
-    user = await db.get(User, uuid.UUID(payload["sub"]))
+    user = await db.get(User, int(payload["sub"]))
     if not user or not user.is_active:
         raise HTTPException(401, detail={"code": "UNAUTHORIZED", "message": "유효하지 않은 토큰입니다."})
 
@@ -114,7 +113,7 @@ async def rotate_refresh_token(
         )
 
     # ── 사용자 실존 확인 ────────────────────────────────────────────────────────
-    user = await db.get(User, uuid.UUID(user_id))
+    user = await db.get(User, int(user_id))
     if not user or not user.is_active:
         raise HTTPException(
             401,

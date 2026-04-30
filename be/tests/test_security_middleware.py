@@ -22,7 +22,8 @@ from app.core.security import (
     verify_token,
 )
 
-_TEST_USER_ID = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+_TEST_USER_ID = 1
+_TEST_USER_ID_STR = str(_TEST_USER_ID)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -67,29 +68,29 @@ def middleware_app(fake_redis, monkeypatch):
 
 class TestJWT:
     def test_access_token_payload(self):
-        token = create_access_token(_TEST_USER_ID)
+        token = create_access_token(_TEST_USER_ID_STR)
         payload = verify_token(token, token_type="access")
         assert payload is not None
-        assert payload["sub"] == _TEST_USER_ID
+        assert payload["sub"] == _TEST_USER_ID_STR
         assert payload["type"] == "access"
         assert payload["exp"] > int(time.time())
 
     def test_refresh_token_payload(self):
-        token = create_refresh_token(_TEST_USER_ID)
+        token = create_refresh_token(_TEST_USER_ID_STR)
         payload = verify_token(token, token_type="refresh")
         assert payload is not None
-        assert payload["sub"] == _TEST_USER_ID
+        assert payload["sub"] == _TEST_USER_ID_STR
         assert payload["type"] == "refresh"
         # refresh 만료 > access 만료
-        access = create_access_token(_TEST_USER_ID)
+        access = create_access_token(_TEST_USER_ID_STR)
         assert payload["exp"] > verify_token(access, "access")["exp"]
 
     def test_verify_wrong_token_type_returns_none(self):
-        access_token = create_access_token(_TEST_USER_ID)
+        access_token = create_access_token(_TEST_USER_ID_STR)
         assert verify_token(access_token, token_type="refresh") is None
 
     def test_verify_invalid_signature_returns_none(self):
-        token = create_access_token(_TEST_USER_ID)
+        token = create_access_token(_TEST_USER_ID_STR)
         tampered = token[:-4] + "xxxx"
         assert verify_token(tampered, token_type="access") is None
 
@@ -105,7 +106,7 @@ class TestJWT:
         real_time = time.time
         fake_time = MagicMock(time=lambda: real_time() - 99999)
         monkeypatch.setattr(sec_module, "time", fake_time)
-        token = create_access_token(_TEST_USER_ID)
+        token = create_access_token(_TEST_USER_ID_STR)
         monkeypatch.undo()
         assert verify_token(token, token_type="access") is None
 
@@ -163,7 +164,7 @@ class TestCookies:
 
 class TestRotateRefreshToken:
     async def test_success(self, fake_redis, mock_db):
-        old_token = create_refresh_token(_TEST_USER_ID)
+        old_token = create_refresh_token(_TEST_USER_ID_STR)
 
         new_access, new_refresh = await rotate_refresh_token(old_token, fake_redis, mock_db)
 
@@ -176,10 +177,10 @@ class TestRotateRefreshToken:
         refresh_payload = verify_token(new_refresh, token_type="refresh")
         assert access_payload is not None
         assert refresh_payload is not None
-        assert access_payload["sub"] == _TEST_USER_ID
+        assert access_payload["sub"] == _TEST_USER_ID_STR
 
         # 새 토큰의 sub가 동일 user_id임을 확인 (같은 초 내 생성 시 JWT 값이 같을 수 있으므로 != 비교 대신 payload 검증)
-        assert refresh_payload["sub"] == _TEST_USER_ID
+        assert refresh_payload["sub"] == _TEST_USER_ID_STR
 
     async def test_invalid_token_401(self, fake_redis, mock_db):
         from fastapi import HTTPException
@@ -193,7 +194,7 @@ class TestRotateRefreshToken:
         """access token을 refresh 자리에 사용하면 거부."""
         from fastapi import HTTPException
 
-        access_token = create_access_token(_TEST_USER_ID)
+        access_token = create_access_token(_TEST_USER_ID_STR)
         with pytest.raises(HTTPException) as exc:
             await rotate_refresh_token(access_token, fake_redis, mock_db)
         assert exc.value.status_code == 401
@@ -201,8 +202,8 @@ class TestRotateRefreshToken:
     async def test_user_blocked_401(self, fake_redis, mock_db):
         from fastapi import HTTPException
 
-        refresh_token = create_refresh_token(_TEST_USER_ID)
-        await fake_redis.setex(f"blacklist:user:{_TEST_USER_ID}", 3600, "1")
+        refresh_token = create_refresh_token(_TEST_USER_ID_STR)
+        await fake_redis.setex(f"blacklist:user:{_TEST_USER_ID_STR}", 3600, "1")
 
         with pytest.raises(HTTPException) as exc:
             await rotate_refresh_token(refresh_token, fake_redis, mock_db)
@@ -213,7 +214,7 @@ class TestRotateRefreshToken:
         """블랙리스트된 refresh token 재사용 → 401 + user 전체 세션 무효화."""
         from fastapi import HTTPException
 
-        refresh_token = create_refresh_token(_TEST_USER_ID)
+        refresh_token = create_refresh_token(_TEST_USER_ID_STR)
         await fake_redis.setex(f"blacklist:token:{refresh_token}", 3600, "1")
 
         with pytest.raises(HTTPException) as exc:
@@ -223,7 +224,7 @@ class TestRotateRefreshToken:
         assert exc.value.detail["code"] == "TOKEN_REUSE_DETECTED"
 
         # 유저 전체 세션 블랙리스트 등록 확인
-        user_blocked = await fake_redis.get(f"blacklist:user:{_TEST_USER_ID}")
+        user_blocked = await fake_redis.get(f"blacklist:user:{_TEST_USER_ID_STR}")
         assert user_blocked == "1"
 
     async def test_redis_down_on_read_503(self, mock_db):
@@ -233,7 +234,7 @@ class TestRotateRefreshToken:
         mock_redis.get.side_effect = RedisError("connection refused")
 
         with pytest.raises(HTTPException) as exc:
-            await rotate_refresh_token(create_refresh_token(_TEST_USER_ID), mock_redis, mock_db)
+            await rotate_refresh_token(create_refresh_token(_TEST_USER_ID_STR), mock_redis, mock_db)
         assert exc.value.status_code == 503
         assert exc.value.detail["code"] == "SERVICE_UNAVAILABLE"
 
@@ -246,7 +247,7 @@ class TestRotateRefreshToken:
         mock_redis.setex.side_effect = RedisError("write failed")
 
         with pytest.raises(HTTPException) as exc:
-            await rotate_refresh_token(create_refresh_token(_TEST_USER_ID), mock_redis, mock_db)
+            await rotate_refresh_token(create_refresh_token(_TEST_USER_ID_STR), mock_redis, mock_db)
         assert exc.value.status_code == 503
 
     async def test_inactive_user_401(self, fake_redis, mock_user, mock_db):
@@ -254,7 +255,7 @@ class TestRotateRefreshToken:
 
         mock_user.is_active = False
         with pytest.raises(HTTPException) as exc:
-            await rotate_refresh_token(create_refresh_token(_TEST_USER_ID), fake_redis, mock_db)
+            await rotate_refresh_token(create_refresh_token(_TEST_USER_ID_STR), fake_redis, mock_db)
         assert exc.value.status_code == 401
 
 
