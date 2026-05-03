@@ -27,10 +27,9 @@ export default function NoticeEditPage() {
     });
   }, [id]);
 
-  if (!isPending && user?.role !== "OPERATOR") {
-    router.replace("/notice");
-    return null;
-  }
+  useEffect(() => {
+    if (!isPending && user?.role !== "OPERATOR") router.replace("/notice");
+  }, [isPending, user, router]);
 
   if (loading) return null;
 
