@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Header from "../components/Header";
+import { NoticeWriteButton, NoticeItemActions } from "./components/OperatorActions";
 
 interface NoticeItem {
   id: number;
@@ -40,9 +41,14 @@ export default async function NoticePage({
       <Header />
       <main className="pt-16 min-h-screen bg-white">
         {/* Hero */}
-        <section className="py-16 text-center bg-slate-50 border-b border-slate-100">
-          <h1 className="text-4xl font-bold text-slate-900 mb-3">공지사항</h1>
-          <p className="text-slate-500 text-lg">해커톤 관련 공지를 확인하세요</p>
+        <section className="py-16 bg-slate-50 border-b border-slate-100">
+          <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+            <div>
+              <h1 className="text-4xl font-bold text-slate-900 mb-3">공지사항</h1>
+              <p className="text-slate-500 text-lg">해커톤 관련 공지를 확인하세요</p>
+            </div>
+            <NoticeWriteButton />
+          </div>
         </section>
 
         {/* Grid */}
@@ -54,9 +60,8 @@ export default async function NoticePage({
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {data.items.map((notice) => (
-                <Link
+                <div
                   key={notice.id}
-                  href={`/notice/${notice.id}`}
                   className="group flex flex-col rounded-2xl border border-slate-100 bg-white shadow-sm hover:shadow-md hover:border-blue-200 transition-all overflow-hidden"
                 >
                   <div className="h-2 bg-linear-to-r from-blue-600 to-blue-400" />
@@ -66,17 +71,21 @@ export default async function NoticePage({
                         📌 고정
                       </span>
                     )}
-                    <h3 className="flex-1 text-base font-bold text-slate-900 group-hover:text-blue-700 transition-colors line-clamp-2 mb-4">
-                      {notice.title}
-                    </h3>
-                    <div className="flex items-center justify-between text-xs text-slate-400">
-                      <span>{notice.created_by.name}</span>
-                      <span>
-                        {new Date(notice.created_at).toLocaleDateString("ko-KR")}
-                      </span>
+                    <Link href={`/notice/${notice.id}`} className="flex-1 block mb-4">
+                      <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-700 transition-colors line-clamp-2">
+                        {notice.title}
+                      </h3>
+                    </Link>
+                    <div className="flex items-center justify-between">
+                      <div className="text-xs text-slate-400">
+                        <span>{notice.created_by.name}</span>
+                        <span className="mx-1">·</span>
+                        <span>{new Date(notice.created_at).toLocaleDateString("ko-KR")}</span>
+                      </div>
+                      <NoticeItemActions noticeId={notice.id} />
                     </div>
                   </div>
-                </Link>
+                </div>
               ))}
             </div>
           )}

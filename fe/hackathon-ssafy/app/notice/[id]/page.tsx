@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Header from "../../components/Header";
+import { NoticeItemActions } from "../components/OperatorActions";
 
 interface NoticeDetail {
   id: number;
@@ -54,10 +55,13 @@ export default async function NoticeDetailPage({
           <h1 className="text-2xl md:text-3xl font-bold text-slate-900 mb-4">
             {notice.title}
           </h1>
-          <div className="flex items-center gap-3 text-sm text-slate-400 pb-8 mb-10 border-b border-slate-100">
-            <span>{notice.created_by.name}</span>
-            <span>·</span>
-            <span>{new Date(notice.created_at).toLocaleDateString("ko-KR")}</span>
+          <div className="flex items-center justify-between pb-8 mb-10 border-b border-slate-100">
+            <div className="flex items-center gap-3 text-sm text-slate-400">
+              <span>{notice.created_by.name}</span>
+              <span>·</span>
+              <span>{new Date(notice.created_at).toLocaleDateString("ko-KR")}</span>
+            </div>
+            <NoticeItemActions noticeId={notice.id} redirectTo="/notice" />
           </div>
 
           <div
