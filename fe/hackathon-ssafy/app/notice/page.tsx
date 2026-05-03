@@ -18,13 +18,48 @@ interface PagedResponse {
   pages: number;
 }
 
+const MOCK_NOTICES: PagedResponse = {
+  items: [
+    {
+      id: 1,
+      title: "해커톤 일정 및 장소 안내",
+      is_pinned: true,
+      created_by: { id: 1, name: "운영진" },
+      created_at: "2026-05-01T09:00:00+09:00",
+    },
+    {
+      id: 2,
+      title: "산출물 제출 가이드라인 공지",
+      is_pinned: false,
+      created_by: { id: 1, name: "운영진" },
+      created_at: "2026-05-02T14:00:00+09:00",
+    },
+    {
+      id: 3,
+      title: "개발 환경 및 사용 가능한 AWS 리소스 안내",
+      is_pinned: false,
+      created_by: { id: 1, name: "운영진" },
+      created_at: "2026-05-03T10:00:00+09:00",
+    },
+  ],
+  total: 3,
+  page: 1,
+  size: 12,
+  pages: 1,
+};
+
 async function getNotices(page: number): Promise<PagedResponse> {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/v1/notices/?page=${page}&size=12`,
-    { cache: "no-store" }
-  );
-  if (!res.ok) throw new Error("공지사항을 불러오지 못했습니다.");
-  return res.json();
+  try {
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/api/v1/notices/?page=${page}&size=12`,
+      { cache: "no-store" }
+    );
+    if (!res.ok) return MOCK_NOTICES;
+    const data: PagedResponse = await res.json();
+    return data.items.length > 0 ? data : MOCK_NOTICES;
+  } catch {
+    return MOCK_NOTICES;
+  }
 }
 
 export default async function NoticePage({
