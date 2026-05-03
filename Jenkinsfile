@@ -25,7 +25,7 @@ pipeline {
                         git config --global --add safe.directory /home/ubuntu/hackathon
                         cd /home/ubuntu/hackathon
                         git pull https://oauth2:${GIT_PASS}@lab.ssafy.com/ehgud938/hackathon-ssafy.git BE-dev
-                        docker compose up -d --build
+                        docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
                     '''
                 }
             }
