@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Header from "../../components/Header";
@@ -15,10 +15,9 @@ export default function NoticeWritePage() {
   const [isPinned, setIsPinned] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  if (!isPending && user?.role !== "OPERATOR") {
-    router.replace("/notice");
-    return null;
-  }
+  useEffect(() => {
+    if (!isPending && user?.role !== "OPERATOR") router.replace("/notice");
+  }, [isPending, user, router]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
