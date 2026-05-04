@@ -13,6 +13,11 @@ services:
       --requirepass ${REDIS_PASSWORD}
       --save 60 1
       --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
 
   fe:
     restart: always
