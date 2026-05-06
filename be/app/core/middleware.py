@@ -94,7 +94,7 @@ class LoggingMiddleware(BaseHTTPMiddleware):
 
 # (path_prefix, method_or_ANY, limit, window_sec, key_type)
 _RATE_LIMIT_RULES: list[tuple[str, str, int, int, str]] = [
-    ("/api/v1/auth",        "ANY",  10,  60, "ip"),
+    ("/api/v1/auth",        "ANY",  60,  60, "ip"),
     ("/api/v1/submissions", "POST",  5,  60, "user_id"),
     ("/api/v1",             "ANY",  200, 60, "ip"),
 ]
