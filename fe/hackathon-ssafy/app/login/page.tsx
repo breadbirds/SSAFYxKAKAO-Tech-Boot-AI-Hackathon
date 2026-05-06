@@ -51,19 +51,19 @@ function LoginContent() {
 
           <div className="flex flex-col gap-3">
             <a
-              href={`${API_URL}/api/v1/auth/google`}
-              className="flex items-center justify-center gap-3 w-full px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors text-sm font-medium text-slate-700 shadow-sm"
-            >
-              <GoogleIcon />
-              Google로 로그인
-            </a>
-
-            <a
               href={`${API_URL}/api/v1/auth/kakao`}
               className="flex items-center justify-center gap-3 w-full px-4 py-3 rounded-xl bg-[#FEE500] hover:bg-[#F0D800] transition-colors text-sm font-medium text-[#1A1A1A]"
             >
               <KakaoIcon />
               카카오로 로그인
+            </a>
+
+            <a
+              href={`${API_URL}/api/v1/auth/google`}
+              className="flex items-center justify-center gap-3 w-full px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors text-sm font-medium text-slate-700 shadow-sm"
+            >
+              <GoogleIcon />
+              Google로 로그인
             </a>
           </div>
 
