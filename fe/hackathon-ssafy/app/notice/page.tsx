@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Header from "../components/Header";
 import { NoticeWriteButton, NoticeItemActions } from "./components/OperatorActions";
+import { serverBaseUrl } from "@/lib/server-url";
 
 interface NoticeItem {
   id: number;
@@ -51,7 +52,7 @@ const MOCK_NOTICES: PagedResponse = {
 async function getNotices(page: number): Promise<PagedResponse> {
   try {
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/api/v1/notices/?page=${page}&size=12`,
+      `${serverBaseUrl}/api/v1/notices/?page=${page}&size=12`,
       { cache: "no-store" }
     );
     if (!res.ok) return MOCK_NOTICES;

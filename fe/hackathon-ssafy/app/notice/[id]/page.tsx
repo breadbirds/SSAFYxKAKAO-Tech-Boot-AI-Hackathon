@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Header from "../../components/Header";
 import { NoticeItemActions } from "../components/OperatorActions";
+import { serverBaseUrl } from "@/lib/server-url";
 
 interface NoticeDetail {
   id: number;
@@ -15,7 +16,7 @@ interface NoticeDetail {
 
 async function getNotice(id: string): Promise<NoticeDetail | null> {
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/v1/notices/${id}`,
+    `${serverBaseUrl}/api/v1/notices/${id}`,
     { cache: "no-store" }
   );
   if (res.status === 404) return null;
