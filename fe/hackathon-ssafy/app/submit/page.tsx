@@ -52,15 +52,18 @@ const MOCK_SUBMISSIONS: PagedResponse = {
 };
 
 async function getSubmissions(page: number): Promise<PagedResponse> {
+  const baseUrl = process.env.INTERNAL_API_URL ?? process.env.NEXT_PUBLIC_API_URL;
   try {
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/api/v1/submissions/?page=${page}&size=12`,
+      `${baseUrl}/api/v1/submissions/?page=${page}&size=12`,
       { cache: "no-store" }
     );
+    console.log('[submit] status:', res.status);
     if (!res.ok) return MOCK_SUBMISSIONS;
     const data: PagedResponse = await res.json();
-    return data.items.length > 0 ? data : MOCK_SUBMISSIONS;
-  } catch {
+    return data;
+  } catch (e) {
+    console.error('[submit] fetch error:', e);
     return MOCK_SUBMISSIONS;
   }
 }
