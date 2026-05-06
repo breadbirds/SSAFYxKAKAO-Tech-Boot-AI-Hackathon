@@ -8,13 +8,7 @@ pipeline {
     }
 
     stages {
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
-
-        stage('Deploy') {
+        stage('Deploy FE') {
             steps {
                 withCredentials([usernamePassword(
                     credentialsId: 'GitLab-Access-Token',
@@ -25,7 +19,9 @@ pipeline {
                         git config --global --add safe.directory /home/ubuntu/hackathon
                         cd /home/ubuntu/hackathon
                         git pull https://oauth2:${GIT_PASS}@lab.ssafy.com/ehgud938/hackathon-ssafy.git BE-dev
-                        docker compose up -d --build
+                        git fetch https://oauth2:${GIT_PASS}@lab.ssafy.com/ehgud938/hackathon-ssafy.git FE-dev
+                        git checkout FETCH_HEAD -- fe/hackathon-ssafy/
+                        docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build fe
                     '''
                 }
             }
@@ -34,10 +30,10 @@ pipeline {
 
     post {
         success {
-            echo "Build ${BUILD_NUMBER} succeeded."
+            echo "FE Build ${BUILD_NUMBER} succeeded."
         }
         failure {
-            echo "Build ${BUILD_NUMBER} failed."
+            echo "FE Build ${BUILD_NUMBER} failed."
         }
     }
 }
