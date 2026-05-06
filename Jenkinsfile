@@ -25,10 +25,8 @@ pipeline {
                         git config --global --add safe.directory /home/ubuntu/hackathon
                         cd /home/ubuntu/hackathon
                         git pull https://oauth2:${GIT_PASS}@lab.ssafy.com/ehgud938/hackathon-ssafy.git BE-dev
-                        git fetch https://oauth2:${GIT_PASS}@lab.ssafy.com/ehgud938/hackathon-ssafy.git FE-dev
-                        git checkout FETCH_HEAD -- fe/hackathon-ssafy/
-                        docker compose -f docker-compose.yml -f docker-compose.prod.yml down --remove-orphans || true
-                        docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+                        docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build api
+                        docker compose -f docker-compose.yml -f docker-compose.prod.yml restart nginx
                     '''
                 }
             }
