@@ -27,6 +27,8 @@ services:
     build:
       context: ./fe
       dockerfile: Dockerfile
+    environment:
+      INTERNAL_API_URL: http://api:8000
     ports: []  # Nginx가 앞단에서 처리
 
   api:
