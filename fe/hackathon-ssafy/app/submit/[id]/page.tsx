@@ -24,8 +24,9 @@ interface SubmissionDetail {
 }
 
 async function getSubmission(id: string): Promise<SubmissionDetail | null> {
+  const baseUrl = process.env.INTERNAL_API_URL ?? process.env.NEXT_PUBLIC_API_URL;
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/v1/submissions/${id}`,
+    `${baseUrl}/api/v1/submissions/${id}`,
     { cache: "no-store" }
   );
   if (res.status === 404) return null;
