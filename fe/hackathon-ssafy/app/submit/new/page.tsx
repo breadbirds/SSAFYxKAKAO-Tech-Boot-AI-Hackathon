@@ -17,6 +17,7 @@ export default function SubmitNewPage() {
   const [serviceUrl, setServiceUrl] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isPending && !user) router.replace("/login");
@@ -35,6 +36,7 @@ export default function SubmitNewPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSubmitting(true);
+    setError(null);
     try {
       const { data: submission } = await api.post(
         "/api/v1/submissions/",
@@ -56,6 +58,12 @@ export default function SubmitNewPage() {
       }
 
       router.push(`/submit/${submission.id}`);
+    } catch (err: unknown) {
+      const status = (err as { response?: { status: number } })?.response?.status;
+      if (status === 401) setError("로그인이 필요합니다.");
+      else if (status === 403) setError("권한이 없습니다.");
+      else if (status === 413) setError("파일 크기가 너무 큽니다.");
+      else setError("제출에 실패했습니다. 다시 시도해주세요.");
     } finally {
       setSubmitting(false);
     }
@@ -159,6 +167,9 @@ export default function SubmitNewPage() {
                 <span className="ml-3 text-xs text-slate-400">이미지, PDF 업로드 가능</span>
               </div>
             </div>
+            {error && (
+              <p className="text-sm text-red-500">{error}</p>
+            )}
             <div className="flex gap-3 pt-2">
               <button
                 type="submit"

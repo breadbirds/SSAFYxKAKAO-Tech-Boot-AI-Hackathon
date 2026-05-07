@@ -121,7 +121,7 @@ export default async function SubmissionDetailPage({
                 {submission.files.map((file, i) => (
                   <li key={i}>
                     <a
-                      href={file.url}
+                      href={file.url.startsWith("http") ? file.url : `${process.env.NEXT_PUBLIC_API_URL}${file.url}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center justify-between px-4 py-3 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group"
