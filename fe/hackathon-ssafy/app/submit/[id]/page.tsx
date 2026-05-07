@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Header from "../../components/Header";
 import { SubmissionActions } from "../components/SubmissionActions";
+import DownloadButton from "./DownloadButton";
 
 interface FileAttachment {
   name: string;
@@ -118,23 +119,27 @@ export default async function SubmissionDetailPage({
             <div className="border-t border-slate-100 pt-8">
               <h2 className="text-sm font-semibold text-slate-700 mb-4">첨부 파일</h2>
               <ul className="space-y-2">
-                {submission.files.map((file, i) => (
-                  <li key={i}>
-                    <a
-                      href={file.url.startsWith("http") ? file.url : `${process.env.NEXT_PUBLIC_API_URL}${file.url}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between px-4 py-3 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group"
-                    >
-                      <span className="text-sm text-slate-700 group-hover:text-blue-700 truncate">
-                        {file.name}
-                      </span>
-                      <span className="text-xs text-slate-400 ml-4 flex-shrink-0">
-                        {formatFileSize(file.size)}
-                      </span>
-                    </a>
-                  </li>
-                ))}
+                {submission.files.map((file, i) => {
+                  const fileUrl = file.url.startsWith("http") ? file.url : `${process.env.NEXT_PUBLIC_API_URL}${file.url}`;
+                  return (
+                    <li key={i} className="flex items-center gap-2 px-4 py-3 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group">
+                      <a
+                        href={fileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between flex-1 min-w-0"
+                      >
+                        <span className="text-sm text-slate-700 group-hover:text-blue-700 truncate">
+                          {file.name}
+                        </span>
+                        <span className="text-xs text-slate-400 ml-4 shrink-0">
+                          {formatFileSize(file.size)}
+                        </span>
+                      </a>
+                      <DownloadButton url={fileUrl} filename={file.name} />
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
