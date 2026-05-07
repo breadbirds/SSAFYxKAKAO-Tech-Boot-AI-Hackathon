@@ -107,6 +107,7 @@ async def update_submission(
         submission.service_url = data.service_url
 
     await db.flush()
+    await db.refresh(submission)
     return SubmissionDetail.model_validate(submission)
 
 
