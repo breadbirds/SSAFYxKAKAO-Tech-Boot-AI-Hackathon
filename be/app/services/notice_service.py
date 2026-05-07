@@ -99,6 +99,7 @@ async def update_notice(
         notice.is_pinned = data.is_pinned
 
     await db.flush()
+    await db.refresh(notice)
     return NoticeDetail.model_validate(notice)
 
 
