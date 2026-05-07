@@ -18,6 +18,7 @@ export default function SubmissionEditPage() {
   const [serviceUrl, setServiceUrl] = useState("");
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     api.get(`/api/v1/submissions/${id}`).then(({ data }) => {
@@ -38,6 +39,7 @@ export default function SubmissionEditPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSubmitting(true);
+    setError(null);
     try {
       await api.put(
         `/api/v1/submissions/${id}`,
@@ -50,6 +52,11 @@ export default function SubmissionEditPage() {
         { headers: { "Idempotency-Key": crypto.randomUUID() } }
       );
       router.push(`/submit/${id}`);
+    } catch (err: unknown) {
+      const status = (err as { response?: { status: number } })?.response?.status;
+      if (status === 401) setError("로그인이 필요합니다.");
+      else if (status === 403) setError("수정 권한이 없습니다.");
+      else setError("저장에 실패했습니다. 다시 시도해주세요.");
     } finally {
       setSubmitting(false);
     }
@@ -116,6 +123,9 @@ export default function SubmissionEditPage() {
                 className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"
               />
             </div>
+            {error && (
+              <p className="text-sm text-red-500">{error}</p>
+            )}
             <div className="flex gap-3 pt-2">
               <button
                 type="submit"
