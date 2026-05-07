@@ -152,4 +152,5 @@ async def add_file(
     files.append(file_meta.model_dump())
     submission.files = files
     await db.flush()
+    await db.refresh(submission)
     return SubmissionDetail.model_validate(submission)
