@@ -1,21 +1,40 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter, useParams } from "next/navigation";
 import Link from "next/link";
 import Header from "../../../components/Header";
 import { useAuth } from "@/lib/auth";
 import api from "@/lib/axios";
 
+interface FileAttachment {
+  name: string;
+  url: string;
+  size: number;
+  content_type: string;
+}
+
+function formatFileSize(bytes: number) {
+  if (bytes < 1024) return `${bytes}B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)}KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)}MB`;
+}
+
 export default function SubmissionEditPage() {
   const params = useParams();
   const id = params.id as string;
   const { data: user, isPending } = useAuth();
   const router = useRouter();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   const [title, setTitle] = useState("");
   const [teamName, setTeamName] = useState("");
   const [description, setDescription] = useState("");
   const [serviceUrl, setServiceUrl] = useState("");
+  const [existingFiles, setExistingFiles] = useState<FileAttachment[]>([]);
+  const [deletedIndices, setDeletedIndices] = useState<Set<number>>(new Set());
+  const [newFiles, setNewFiles] = useState<File[]>([]);
+
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -26,6 +45,7 @@ export default function SubmissionEditPage() {
       setTeamName(data.team_name);
       setDescription(data.description ?? "");
       setServiceUrl(data.service_url ?? "");
+      setExistingFiles(data.files ?? []);
       setLoading(false);
     });
   }, [id]);
@@ -36,11 +56,40 @@ export default function SubmissionEditPage() {
 
   if (loading) return null;
 
-  async function handleSubmit(e: React.FormEvent) {
+  function markDelete(index: number) {
+    setDeletedIndices((prev) => new Set([...prev, index]));
+  }
+
+  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    if (e.target.files) {
+      setNewFiles((prev) => [...prev, ...Array.from(e.target.files!)]);
+    }
+    e.target.value = "";
+  }
+
+  function removeNewFile(index: number) {
+    setNewFiles((prev) => prev.filter((_, i) => i !== index));
+  }
+
+  async function handleSubmit(e: React.SyntheticEvent) {
     e.preventDefault();
     setSubmitting(true);
     setError(null);
     try {
+      // 높은 인덱스부터 삭제해야 앞쪽 인덱스가 밀리지 않음
+      const sortedDeleted = [...deletedIndices].sort((a, b) => b - a);
+      for (const index of sortedDeleted) {
+        await api.delete(`/api/v1/submissions/${id}/files/${index}`);
+      }
+
+      for (const file of newFiles) {
+        const formData = new FormData();
+        formData.append("file", file);
+        await api.post(`/api/v1/submissions/${id}/files`, formData, {
+          headers: { "Idempotency-Key": crypto.randomUUID() },
+        });
+      }
+
       await api.put(
         `/api/v1/submissions/${id}`,
         {
@@ -51,6 +100,7 @@ export default function SubmissionEditPage() {
         },
         { headers: { "Idempotency-Key": crypto.randomUUID() } }
       );
+
       router.push(`/submit/${id}`);
     } catch (err: unknown) {
       const status = (err as { response?: { status: number } })?.response?.status;
@@ -102,9 +152,7 @@ export default function SubmissionEditPage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                서비스 URL
-              </label>
+              <label className="block text-sm font-medium text-slate-700 mb-2">서비스 URL</label>
               <input
                 type="url"
                 value={serviceUrl}
@@ -123,9 +171,73 @@ export default function SubmissionEditPage() {
                 className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"
               />
             </div>
-            {error && (
-              <p className="text-sm text-red-500">{error}</p>
-            )}
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">파일 첨부</label>
+              <div className="rounded-xl border border-slate-200 p-4">
+                {(existingFiles.length > 0 || newFiles.length > 0) && (
+                  <ul className="mb-3 space-y-2">
+                    {existingFiles.map((file, i) => {
+                      if (deletedIndices.has(i)) return null;
+                      return (
+                        <li
+                          key={`existing-${i}`}
+                          className="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg"
+                        >
+                          <span className="text-sm text-slate-700 truncate">{file.name}</span>
+                          <div className="flex items-center gap-3 ml-3 shrink-0">
+                            <span className="text-xs text-slate-400">{formatFileSize(file.size)}</span>
+                            <button
+                              type="button"
+                              onClick={() => markDelete(i)}
+                              className="text-xs font-medium text-red-400 hover:text-red-600 transition-colors"
+                            >
+                              삭제
+                            </button>
+                          </div>
+                        </li>
+                      );
+                    })}
+                    {newFiles.map((file, i) => (
+                      <li
+                        key={`new-${i}`}
+                        className="flex items-center justify-between bg-blue-50 px-3 py-2 rounded-lg"
+                      >
+                        <span className="text-sm text-blue-700 truncate">{file.name}</span>
+                        <div className="flex items-center gap-3 ml-3 shrink-0">
+                          <span className="text-xs text-slate-400">{formatFileSize(file.size)}</span>
+                          <button
+                            type="button"
+                            onClick={() => removeNewFile(i)}
+                            className="text-xs font-medium text-red-400 hover:text-red-600 transition-colors"
+                          >
+                            삭제
+                          </button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  multiple
+                  accept="image/*,.pdf"
+                  onChange={handleFileChange}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="px-4 py-2 rounded-full border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 transition-colors"
+                >
+                  파일 추가
+                </button>
+                <span className="ml-3 text-xs text-slate-400">이미지, PDF 업로드 가능</span>
+              </div>
+            </div>
+
+            {error && <p className="text-sm text-red-500">{error}</p>}
             <div className="flex gap-3 pt-2">
               <button
                 type="submit"

@@ -26,6 +26,15 @@ services:
       timeout: 3s
       retries: 5
 
+  fe:
+    build:
+      context: ./fe
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
   api:
     build:
       context: ./be

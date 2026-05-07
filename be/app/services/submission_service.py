@@ -107,6 +107,7 @@ async def update_submission(
         submission.service_url = data.service_url
 
     await db.flush()
+    await db.refresh(submission)
     return SubmissionDetail.model_validate(submission)
 
 
@@ -151,4 +152,66 @@ async def add_file(
     files.append(file_meta.model_dump())
     submission.files = files
     await db.flush()
+    await db.refresh(submission)
     return SubmissionDetail.model_validate(submission)
+
+
+async def replace_file(
+    db: AsyncSession,
+    submission_id: int,
+    file_index: int,
+    file_meta: FileAttachment,
+    current_user: User,
+) -> tuple[SubmissionDetail, str]:
+    stmt = select(Submission).where(
+        Submission.id == submission_id, Submission.deleted_at.is_(None)
+    ).options(selectinload(Submission.submitter))
+    submission = (await db.execute(stmt)).scalar_one_or_none()
+    if not submission:
+        raise HTTPException(
+            404,
+            detail={"code": "NOT_FOUND", "message": "제출물을 찾을 수 없습니다."},
+        )
+    _assert_can_modify(submission, current_user)
+    files: list = list(submission.files or [])
+    if file_index < 0 or file_index >= len(files):
+        raise HTTPException(
+            404,
+            detail={"code": "NOT_FOUND", "message": "해당 파일을 찾을 수 없습니다."},
+        )
+    old_url: str = files[file_index].get("url", "")
+    files[file_index] = file_meta.model_dump()
+    submission.files = files
+    await db.flush()
+    await db.refresh(submission)
+    return SubmissionDetail.model_validate(submission), old_url
+
+
+async def remove_file(
+    db: AsyncSession,
+    submission_id: int,
+    file_index: int,
+    current_user: User,
+) -> tuple[SubmissionDetail, str]:
+    stmt = select(Submission).where(
+        Submission.id == submission_id, Submission.deleted_at.is_(None)
+    ).options(selectinload(Submission.submitter))
+    submission = (await db.execute(stmt)).scalar_one_or_none()
+    if not submission:
+        raise HTTPException(
+            404,
+            detail={"code": "NOT_FOUND", "message": "제출물을 찾을 수 없습니다."},
+        )
+    _assert_can_modify(submission, current_user)
+    files: list = list(submission.files or [])
+    if file_index < 0 or file_index >= len(files):
+        raise HTTPException(
+            404,
+            detail={"code": "NOT_FOUND", "message": "해당 파일을 찾을 수 없습니다."},
+        )
+    old_url: str = files[file_index].get("url", "")
+    files.pop(file_index)
+    submission.files = files
+    await db.flush()
+    await db.refresh(submission)
+    return SubmissionDetail.model_validate(submission), old_url

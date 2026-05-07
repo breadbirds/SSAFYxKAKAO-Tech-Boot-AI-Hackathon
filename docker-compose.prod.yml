@@ -1,7 +1,3 @@
-version: "3.9"
-
-# 프로덕션 오버라이드: docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
-
 services:
   db:
     restart: always
@@ -12,11 +8,28 @@ services:
   redis:
     restart: always
     ports: []
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
     command: >
       redis-server
       --requirepass ${REDIS_PASSWORD}
       --save 60 1
       --appendonly yes
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  fe:
+    restart: always
+    build:
+      context: ./fe
+      dockerfile: Dockerfile
+    environment:
+      INTERNAL_API_URL: http://api:8000
+    ports: []  # Nginx가 앞단에서 처리
 
   api:
     restart: always
@@ -42,12 +55,11 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - ./be/nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
       - /etc/letsencrypt:/etc/letsencrypt:ro
-      - certbot-www:/var/www/certbot:ro
     depends_on:
       - api
+      - fe
 
 volumes:
   uploads:
-  certbot-www:
