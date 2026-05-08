@@ -2,15 +2,8 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.schemas.common import FileAttachment
 from app.schemas.notice import AuthorSchema
-
-
-class FileAttachment(BaseModel):
-    name: str = Field(description="파일 이름")
-    url: str = Field(description="파일 접근 URL")
-    size: int = Field(description="파일 크기 (바이트)")
-    content_type: str = Field(default="application/octet-stream", description="MIME 타입 (예: image/png, application/pdf)")
-    model_config = ConfigDict(from_attributes=True)
 
 
 class SubmissionCreate(BaseModel):

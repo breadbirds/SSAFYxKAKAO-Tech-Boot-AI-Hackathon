@@ -1,14 +1,14 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header, Query
+from fastapi import APIRouter, Depends, File, Header, Query, UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.dependencies import get_current_user, require_operator
 from app.db.session import get_db
 from app.models.user import User
-from app.schemas.common import PagedResponse
+from app.schemas.common import FileAttachment, PagedResponse
 from app.schemas.notice import NoticeCreate, NoticeDetail, NoticeListItem, NoticeUpdate
-from app.services import notice_service
+from app.services import notice_service, s3_service
 
 router = APIRouter(tags=["notices"])
 
@@ -150,3 +150,112 @@ async def delete_notice(
     _: User = Depends(require_operator),
 ) -> None:
     await notice_service.delete_notice(db, notice_id)
+
+
+@router.post(
+    "/{notice_id}/files",
+    summary="공지사항에 파일 첨부",
+    description="""
+공지사항에 파일을 첨부합니다. **OPERATOR 권한이 필요합니다.**
+
+`multipart/form-data` 형식으로 요청해야 합니다. 한 번에 파일 1개씩 업로드합니다.
+""",
+    response_model=NoticeDetail,
+    status_code=201,
+    responses={
+        201: {"description": "첨부 성공. 업데이트된 공지사항 상세 정보를 반환합니다."},
+        401: {"description": "로그인 필요"},
+        403: {"description": "OPERATOR 권한 없음"},
+        404: {"description": "해당 공지사항 없음"},
+    },
+)
+async def upload_file(
+    notice_id: int,
+    idempotency_key: Annotated[str, Header(alias="Idempotency-Key", description="요청 중복 방지용 고유 키 (UUID 형식 권장).")],
+    file: UploadFile = File(..., description="첨부할 파일"),
+    db: AsyncSession = Depends(get_db),
+    _: User = Depends(require_operator),
+) -> NoticeDetail:
+    file_bytes = await file.read()
+    url = await s3_service.upload_file(
+        file_bytes=file_bytes,
+        original_filename=file.filename or "upload",
+        content_type=file.content_type or "application/octet-stream",
+        folder="notices",
+    )
+    file_meta = FileAttachment(
+        name=file.filename or "upload",
+        url=url,
+        size=len(file_bytes),
+        content_type=file.content_type or "application/octet-stream",
+    )
+    return await notice_service.add_file(db, notice_id, file_meta)
+
+
+@router.put(
+    "/{notice_id}/files/{file_index}",
+    summary="공지사항 첨부 파일 교체",
+    description="""
+특정 인덱스의 첨부 파일을 새 파일로 교체합니다. **OPERATOR 권한이 필요합니다.**
+
+`file_index`는 `files` 배열의 0부터 시작하는 인덱스입니다.
+""",
+    response_model=NoticeDetail,
+    responses={
+        200: {"description": "교체 성공. 업데이트된 공지사항 상세 정보를 반환합니다."},
+        401: {"description": "로그인 필요"},
+        403: {"description": "OPERATOR 권한 없음"},
+        404: {"description": "해당 공지사항 또는 파일 없음"},
+    },
+)
+async def replace_file(
+    notice_id: int,
+    file_index: int,
+    idempotency_key: Annotated[str, Header(alias="Idempotency-Key", description="요청 중복 방지용 고유 키 (UUID 형식 권장).")],
+    file: UploadFile = File(..., description="교체할 새 파일"),
+    db: AsyncSession = Depends(get_db),
+    _: User = Depends(require_operator),
+) -> NoticeDetail:
+    file_bytes = await file.read()
+    new_url = await s3_service.upload_file(
+        file_bytes=file_bytes,
+        original_filename=file.filename or "upload",
+        content_type=file.content_type or "application/octet-stream",
+        folder="notices",
+    )
+    file_meta = FileAttachment(
+        name=file.filename or "upload",
+        url=new_url,
+        size=len(file_bytes),
+        content_type=file.content_type or "application/octet-stream",
+    )
+    result, old_url = await notice_service.replace_file(db, notice_id, file_index, file_meta)
+    await s3_service.delete_file(old_url)
+    return result
+
+
+@router.delete(
+    "/{notice_id}/files/{file_index}",
+    summary="공지사항 첨부 파일 삭제",
+    description="""
+특정 인덱스의 첨부 파일을 삭제합니다. **OPERATOR 권한이 필요합니다.**
+
+`file_index`는 `files` 배열의 0부터 시작하는 인덱스입니다.
+""",
+    response_model=NoticeDetail,
+    responses={
+        200: {"description": "삭제 성공. 업데이트된 공지사항 상세 정보를 반환합니다."},
+        401: {"description": "로그인 필요"},
+        403: {"description": "OPERATOR 권한 없음"},
+        404: {"description": "해당 공지사항 또는 파일 없음"},
+    },
+)
+async def delete_file(
+    notice_id: int,
+    file_index: int,
+    db: AsyncSession = Depends(get_db),
+    _: User = Depends(require_operator),
+) -> NoticeDetail:
+    result, old_url = await notice_service.remove_file(db, notice_id, file_index)
+    await s3_service.delete_file(old_url)
+    return result

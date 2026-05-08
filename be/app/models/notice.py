@@ -1,7 +1,8 @@
 from datetime import datetime
+from typing import Any
 
-from sqlalchemy import Integer, Boolean, ForeignKey, Index, String, Text, func
-from sqlalchemy.dialects.postgresql import TIMESTAMP
+from sqlalchemy import Integer, Boolean, ForeignKey, Index, String, Text, func, text
+from sqlalchemy.dialects.postgresql import JSONB, TIMESTAMP
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import expression
 
@@ -16,6 +17,9 @@ class Notice(Base):
     content: Mapped[str] = mapped_column(Text, nullable=False)
     is_pinned: Mapped[bool] = mapped_column(
         Boolean, nullable=False, server_default=expression.false()
+    )
+    files: Mapped[list[Any]] = mapped_column(
+        JSONB, nullable=False, server_default=text("'[]'::jsonb")
     )
     created_by: Mapped[int] = mapped_column(
         Integer(), ForeignKey("users.id"), nullable=False
