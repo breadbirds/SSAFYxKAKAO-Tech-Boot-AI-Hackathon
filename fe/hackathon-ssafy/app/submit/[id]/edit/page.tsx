@@ -64,7 +64,6 @@ export default function SubmissionEditPage() {
     if (e.target.files) {
       setNewFiles((prev) => [...prev, ...Array.from(e.target.files!)]);
     }
-    e.target.value = "";
   }
 
   function removeNewFile(index: number) {
