@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth";
@@ -9,25 +9,53 @@ import api from "@/lib/axios";
 export default function NoticeWritePage() {
   const { data: user, isPending } = useAuth();
   const router = useRouter();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [isPinned, setIsPinned] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isPending && user?.role !== "OPERATOR") router.replace("/notice");
   }, [isPending, user, router]);
 
+  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    if (e.target.files) {
+      setFiles((prev) => [...prev, ...Array.from(e.target.files!)]);
+      e.target.value = "";
+    }
+  }
+
+  function removeFile(index: number) {
+    setFiles((prev) => prev.filter((_, i) => i !== index));
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSubmitting(true);
+    setError(null);
     try {
-      await api.post(
+      const { data: notice } = await api.post(
         "/api/v1/notices/",
         { title, content, is_pinned: isPinned },
         { headers: { "Idempotency-Key": crypto.randomUUID() } }
       );
+
+      for (const file of files) {
+        const formData = new FormData();
+        formData.append("file", file);
+        await api.post(`/api/v1/notices/${notice.id}/files`, formData, {
+          headers: { "Idempotency-Key": crypto.randomUUID() },
+        });
+      }
+
       router.push("/notice");
+    } catch (err: unknown) {
+      const status = (err as { response?: { status: number } })?.response?.status;
+      if (status === 413) setError("파일 크기가 너무 큽니다.");
+      else setError("등록에 실패했습니다. 다시 시도해주세요.");
     } finally {
       setSubmitting(false);
     }
@@ -35,7 +63,7 @@ export default function NoticeWritePage() {
 
   return (
     <>
-      <main className="pt-16 min-h-screen bg-white">
+      <main className="pt-20 min-h-screen bg-white">
         <div className="max-w-3xl mx-auto px-6 py-16">
           <Link
             href="/notice"
@@ -46,7 +74,9 @@ export default function NoticeWritePage() {
           <h1 className="text-2xl font-bold text-slate-900 mb-8">공지 작성</h1>
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">제목</label>
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                제목 <span className="text-red-400">*</span>
+              </label>
               <input
                 type="text"
                 required
@@ -57,7 +87,9 @@ export default function NoticeWritePage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">내용</label>
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                내용 <span className="text-red-400">*</span>
+              </label>
               <textarea
                 required
                 value={content}
@@ -79,6 +111,44 @@ export default function NoticeWritePage() {
                 상단 고정
               </label>
             </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">파일 첨부</label>
+              <div className="rounded-xl border border-slate-200 p-4">
+                {files.length > 0 && (
+                  <ul className="mb-3 space-y-2">
+                    {files.map((file, i) => (
+                      <li key={i} className="flex items-center justify-between text-sm text-slate-600 bg-slate-50 px-3 py-2 rounded-lg">
+                        <span className="truncate">{file.name}</span>
+                        <button
+                          type="button"
+                          onClick={() => removeFile(i)}
+                          className="ml-3 text-slate-400 hover:text-red-500 transition-colors shrink-0"
+                        >
+                          ✕
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  multiple
+                  accept="image/*,.pdf"
+                  onChange={handleFileChange}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="px-4 py-2 rounded-full border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 transition-colors"
+                >
+                  파일 선택
+                </button>
+                <span className="ml-3 text-xs text-slate-400">이미지, PDF 업로드 가능</span>
+              </div>
+            </div>
+            {error && <p className="text-sm text-red-500">{error}</p>}
             <div className="flex gap-3 pt-2">
               <button
                 type="submit"
