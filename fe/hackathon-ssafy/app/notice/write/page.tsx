@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Header from "../../components/Header";
 import { useAuth } from "@/lib/auth";
 import api from "@/lib/axios";
 
@@ -36,7 +35,6 @@ export default function NoticeWritePage() {
 
   return (
     <>
-      <Header />
       <main className="pt-16 min-h-screen bg-white">
         <div className="max-w-3xl mx-auto px-6 py-16">
           <Link

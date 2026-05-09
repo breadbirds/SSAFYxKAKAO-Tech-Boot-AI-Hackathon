@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Header from "../components/Header";
 
 interface SubmissionItem {
   id: number;
@@ -79,7 +78,6 @@ export default async function SubmitPage({
 
   return (
     <>
-      <Header />
       <main className="pt-16 min-h-screen bg-white">
         {/* Hero */}
         <section className="py-16 bg-slate-50 border-b border-slate-100">

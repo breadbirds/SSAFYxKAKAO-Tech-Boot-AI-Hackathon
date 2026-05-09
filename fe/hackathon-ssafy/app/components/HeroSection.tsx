@@ -12,14 +12,6 @@ export interface HeroSectionProps {
 }
 
 export default function HeroSection({ headline, subtext, ctaText, ctaHref }: HeroSectionProps) {
-    const [scrolled, setScrolled] = useState(false);
-
-    useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 8);
-        window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
-    }, []);
-
     const [particlesReady, setParticlesReady] = useState(false);
 
     useEffect(() => {
@@ -29,10 +21,10 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
     }, []);
 
     return (
-        <section className="relative min-h-225 pb-48 bg-[#00001E] overflow-visible text-white">
+        <section className="relative min-h-225 pt-19 pb-48 bg-[#00001E] overflow-visible text-white">
             {/* Background image + vignette — clipped separately so bleed image can overflow */}
             <div className="absolute inset-0 overflow-hidden">
-                <Image src="/background.png" alt="" fill className="object-cover object-center" priority />
+                <Image src="/background.png" alt="" fill quality={90} className="object-cover object-center" priority />
                 <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_50%,rgba(6,8,26,0)_0%,rgba(6,8,26,0.55)_75%,rgba(6,8,26,0.92)_100%)]" />
             </div>
 
@@ -59,38 +51,8 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                 />
             )}
 
-            {/* Nav */}
-            <nav
-                className={`relative z-30 flex items-center justify-between px-6 md:px-16 py-7 border-b border-[rgba(150,170,255,0.18)] transition-colors duration-300 ${
-                    scrolled ? 'bg-[#00001E]/90 backdrop-blur-md' : ''
-                }`}
-            >
-                <div className="flex items-center gap-3 font-mono text-[13px] tracking-[0.12em] uppercase text-[#e6ebff]">
-                    <span className="w-2 h-2 shrink-0 rounded-full bg-[#3b5cff] shadow-[0_0_12px_#3b5cff,0_0_24px_#3b5cff]" />
-                    SSAFY × KAKAO · 2026
-                </div>
-                <ul className="hidden md:flex items-center gap-9 text-sm font-medium text-[#8a93b8] list-none m-0 p-0">
-                    {['About', 'Tracks', 'Schedule', 'Prizes', 'FAQ'].map((label, i) => (
-                        <li key={label}>
-                            <a
-                                href="#"
-                                className={i === 0 ? 'text-[#e6ebff]' : 'hover:text-[#e6ebff] transition-colors'}
-                            >
-                                {label}
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-                <a
-                    href={ctaHref}
-                    className="font-mono text-[12px] tracking-[0.12em] uppercase text-[#e6ebff] px-[18px] py-[10px] rounded-full border border-[rgba(150,170,255,0.18)] bg-[rgba(20,25,60,0.4)] backdrop-blur-sm hover:bg-[rgba(20,25,60,0.7)] transition-colors"
-                >
-                    Apply →
-                </a>
-            </nav>
-
             {/* Body */}
-            <div className="relative z-20 px-6 md:px-16 pt-14 pb-16 lg:pb-0 lg:relative">
+            <div className="relative z-20 px-25 pt-14 pb-16 lg:pb-0 lg:relative">
                 <div className="lg:max-w-[560px]">
                     <span className="block font-mono text-[12px] tracking-[0.2em] uppercase text-[#7c8cff] mb-3.5">
                         {subtext}
@@ -101,7 +63,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                 </div>
 
                 {/* Event card — stacked on mobile, absolute on desktop */}
-                <aside className="mt-8 lg:absolute lg:top-8 lg:right-16 lg:w-150 bg-[rgba(10,14,40,0.72)] backdrop-blur-xl border border-[rgba(150,170,255,0.18)] rounded-[22px] p-9 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]">
+                <aside className="mt-8 lg:absolute lg:top-8 lg:right-25 lg:w-150 bg-[rgba(10,14,40,0.72)] backdrop-blur-xl border border-[rgba(150,170,255,0.18)] rounded-[22px] p-9 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]">
                     <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em] uppercase text-[#8a93b8]">
                         <span>Event Details</span>
                         <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80] shadow-[0_0_8px_#4ade80]" />
@@ -144,9 +106,9 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
             </div>
 
             {/* Bleed image — overflows section bottom by 160px on desktop */}
-            <div className="relative z-[4] pointer-events-none mx-6 md:mx-0 mt-8 lg:absolute lg:left-16 lg:top-77 lg:bottom-auto lg:mt-0 w-[min(560px,100%)] lg:w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
+            <div className="hidden lg:block absolute z-[4] pointer-events-none left-25 top-63 w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
                 <Image
-                    src="/hero-3d.png"
+                    src="/hero-3d.webp"
                     alt=""
                     width={720}
                     height={600}
