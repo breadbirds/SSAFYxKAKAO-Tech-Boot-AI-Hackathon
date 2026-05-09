@@ -15,7 +15,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
     const pinned = notices.find((n) => n.badge) ?? notices[0];
 
     return (
-        <section className="bg-white py-16 px-25">
+        <section className="bg-white py-16 px-37.5">
             <div>
                 <FadeIn>
                     <h2 className="text-[2rem] font-bold leading-12 tracking-[-0.025rem] text-gray-900 mb-14">공지사항</h2>

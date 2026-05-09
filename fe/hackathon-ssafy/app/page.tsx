@@ -128,7 +128,7 @@ export default async function Home() {
                 <NoticeSection notices={notices} />
 
                 {/* Stats */}
-                <section className="bg-slate-50 py-16 px-25">
+                <section className="bg-slate-50 py-16 px-37.5">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                         {stats.map((s) => (
                             <div key={s.label} className="text-center">
@@ -140,7 +140,7 @@ export default async function Home() {
                 </section>
 
                 {/* Features */}
-                <section className="bg-white py-16 px-25">
+                <section className="bg-white py-16 px-37.5">
                     <div className="text-center mb-16">
                         <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">왜 이 해커톤인가요?</h2>
                         <p className="text-slate-500 text-lg max-w-xl mx-auto">
@@ -164,7 +164,7 @@ export default async function Home() {
                 </section>
 
                 {/* Schedule */}
-                <section className="bg-slate-50 py-16 px-25">
+                <section className="bg-slate-50 py-16 px-37.5">
                     <div className="text-center mb-16">
                         <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">진행 일정</h2>
                         <p className="text-slate-500 text-lg">해커톤 주요 일정을 확인하세요</p>
@@ -205,7 +205,7 @@ export default async function Home() {
                 </section>
 
                 {/* Organizers */}
-                <section className="bg-white py-16 px-25 text-center">
+                <section className="bg-white py-16 px-37.5 text-center">
                     <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">주최 기관</h2>
                     <p className="text-slate-500 text-lg mb-16">국내 최고의 IT 교육·기술 기관이 함께합니다</p>
                     <div className="flex flex-col sm:flex-row gap-8 justify-center items-center">
@@ -232,7 +232,7 @@ export default async function Home() {
                 </section>
 
                 {/* CTA Banner */}
-                <section className="bg-slate-950 py-16 px-25 text-center">
+                <section className="bg-slate-950 py-16 px-37.5 text-center">
                     <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">지금 바로 참여하세요</h2>
                     <p className="text-slate-400 text-lg mb-10">공지사항을 확인하고 산출물을 제출하세요.</p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
