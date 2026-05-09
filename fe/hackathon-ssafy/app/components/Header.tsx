@@ -71,12 +71,13 @@ export default function Header() {
           {user ? (
             <div className="flex items-center gap-3">
               {user.profile_image && (
-                <Image
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
                   src={user.profile_image}
                   alt={user.name}
                   width={28}
                   height={28}
-                  className="rounded-full object-cover shrink-0"
+                  className="rounded-full object-cover shrink-0 w-7 h-7"
                 />
               )}
               <span className="font-mono text-[12px] tracking-[0.08em] text-[#e6ebff] max-w-30 truncate">
@@ -135,7 +136,8 @@ export default function Header() {
             <>
               <div className="flex items-center gap-2 py-1">
                 {user.profile_image && (
-                  <Image src={user.profile_image} alt={user.name} width={28} height={28} className="rounded-full object-cover" />
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={user.profile_image} alt={user.name} className="rounded-full object-cover shrink-0 w-7 h-7" />
                 )}
                 <span className="text-sm text-[#e6ebff]">{user.name}</span>
               </div>
