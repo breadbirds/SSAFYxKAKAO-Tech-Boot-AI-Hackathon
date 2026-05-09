@@ -41,7 +41,7 @@ export default function RootLayout({
                 <script dangerouslySetInnerHTML={{ __html: 'history.scrollRestoration="manual"' }} />
                 <Providers>
                     <Header />
-                    {children}
+                    <div className="px-25">{children}</div>
                 </Providers>
             </body>
         </html>
