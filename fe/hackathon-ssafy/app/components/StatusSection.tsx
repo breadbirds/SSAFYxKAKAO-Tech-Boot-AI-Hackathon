@@ -18,12 +18,19 @@ function calcRemaining(deadline: string) {
 }
 
 export default function StatusSection({ deadline }: StatusSectionProps) {
-    const [time, setTime] = useState(calcRemaining(deadline));
+    const [time, setTime] = useState<ReturnType<typeof calcRemaining> | null>(null);
 
     useEffect(() => {
         const id = setInterval(() => setTime(calcRemaining(deadline)), 1000);
         return () => clearInterval(id);
     }, [deadline]);
+
+    const units = [
+        { v: time?.d, u: '일' },
+        { v: time?.h, u: '시간' },
+        { v: time?.m, u: '분' },
+        { v: time?.s, u: '초' },
+    ];
 
     return (
         <section className="bg-white min-h-200 flex flex-col items-center justify-center gap-10 py-10">
@@ -34,15 +41,10 @@ export default function StatusSection({ deadline }: StatusSectionProps) {
             </FadeIn>
 
             <FadeIn delay={150} className="flex items-end justify-center gap-8 md:gap-14">
-                {[
-                    { v: time.d, u: '일' },
-                    { v: time.h, u: '시간' },
-                    { v: time.m, u: '분' },
-                    { v: time.s, u: '초' },
-                ].map(({ v, u }) => (
+                {units.map(({ v, u }) => (
                     <div key={u} className="flex items-end gap-0.5">
                         <span className="text-[80px] md:text-[120px] lg:text-[120px] font-bold tracking-tight text-[#00001E] tabular-nums leading-none">
-                            {String(v).padStart(2, '0')}
+                            {v != null ? String(v).padStart(2, '0') : '--'}
                         </span>
                         <span className="text-sm md:text-base font-medium text-gray-300 mb-3 md:mb-5">{u}</span>
                     </div>
