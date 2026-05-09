@@ -38,8 +38,10 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 border-b border-[rgba(150,170,255,0.18)] transition-colors duration-300 ${
-        scrolled ? "bg-[#00001E]/90 backdrop-blur-md" : ""
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
+        scrolled
+          ? "bg-[#00001E]/90 backdrop-blur-md border-[rgba(150,170,255,0.18)]"
+          : "border-transparent"
       }`}
     >
       <div className="flex items-center justify-between px-6 md:px-16 py-7">
