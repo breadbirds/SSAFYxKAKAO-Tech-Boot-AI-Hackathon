@@ -1,16 +1,51 @@
 import Link from 'next/link';
 import HeroSection from './components/HeroSection';
-import NoticeSection from './components/NoticeSection';
+import NoticeSection, { type Notice } from './components/NoticeSection';
+import { serverBaseUrl } from '@/lib/server-url';
 
-const notices = [
+interface NoticeItem {
+    id: number;
+    title: string;
+    is_pinned: boolean;
+    created_at: string;
+}
+
+interface PagedResponse {
+    items: NoticeItem[];
+}
+
+const MOCK_NOTICES: Notice[] = [
     { date: '05.18', title: '킥오프 라이브 — 06.27 09:00 KST 송출 안내', badge: '필독' },
     { date: '05.22', title: '출제 트랙 v1.2 — Multimodal Agent 트랙 신설' },
     { date: '05.25', title: '참가 신청서 첨부 양식 변경 — PDF 포트폴리오 권장' },
     { date: '05.27', title: '법적 동의서(데이터셋 이용 약관) 제출 마감 안내' },
     { date: '06.01', title: '참가자 굿즈 디자인 공개 — 스티커팩 · 후드 · ID 카드' },
-    { date: '06.05', title: '온라인 설명회 (Q&A) — 06.12 19:00 디스코드' },
-    { date: '06.10', title: '팀빌딩 매칭 게시판 오픈 — 테크 스택별 필터' },
 ];
+
+function formatDate(iso: string): string {
+    const d = new Date(iso);
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${mm}.${dd}`;
+}
+
+async function getNotices(): Promise<Notice[]> {
+    try {
+        const res = await fetch(`${serverBaseUrl}/api/v1/notices/?page=1&size=5`, {
+            next: { revalidate: 60 },
+        });
+        if (!res.ok) return MOCK_NOTICES;
+        const data: PagedResponse = await res.json();
+        if (!data.items?.length) return MOCK_NOTICES;
+        return data.items.map((n) => ({
+            title: n.title,
+            date: formatDate(n.created_at),
+            badge: n.is_pinned ? '필독' : undefined,
+        }));
+    } catch {
+        return MOCK_NOTICES;
+    }
+}
 
 const stats = [
     { value: '100+', label: '참가팀' },
@@ -75,22 +110,21 @@ const features = [
     },
 ];
 
-export default function Home() {
+export default async function Home() {
+    const notices = await getNotices();
     return (
         <>
-            <div className="-mx-25">
-                <HeroSection
-                    headline={'AI HACKATHON\n 함께 더 넓은 세상으로'}
-                    subtext="48시간 집중 개발 · 판교 · 2026.06"
-                    ctaText="지금 신청하기"
-                    ctaHref="/submit"
-                />
-            </div>
-            <main className="pt-40 lg:pt-48">
+            <HeroSection
+                headline={'AI HACKATHON\n 함께 더 넓은 세상으로'}
+                subtext="48시간 집중 개발 · 판교 · 2026.06"
+                ctaText="지금 신청하기"
+                ctaHref="/submit"
+            />
+            <main className="pt-20">
                 <NoticeSection notices={notices} />
 
                 {/* Stats */}
-                <section className="bg-slate-50 py-16">
+                <section className="bg-slate-50 py-16 px-25">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                         {stats.map((s) => (
                             <div key={s.label} className="text-center">
@@ -102,7 +136,7 @@ export default function Home() {
                 </section>
 
                 {/* Features */}
-                <section className="bg-white py-16">
+                <section className="bg-white py-16 px-25">
                     <div className="text-center mb-16">
                         <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">왜 이 해커톤인가요?</h2>
                         <p className="text-slate-500 text-lg max-w-xl mx-auto">
@@ -126,7 +160,7 @@ export default function Home() {
                 </section>
 
                 {/* Schedule */}
-                <section className="bg-slate-50 py-16">
+                <section className="bg-slate-50 py-16 px-25">
                     <div className="text-center mb-16">
                         <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">진행 일정</h2>
                         <p className="text-slate-500 text-lg">해커톤 주요 일정을 확인하세요</p>
@@ -167,19 +201,16 @@ export default function Home() {
                 </section>
 
                 {/* Organizers */}
-                <section className="bg-white py-16 text-center">
+                <section className="bg-white py-16 px-25 text-center">
                     <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">주최 기관</h2>
                     <p className="text-slate-500 text-lg mb-16">국내 최고의 IT 교육·기술 기관이 함께합니다</p>
                     <div className="flex flex-col sm:flex-row gap-8 justify-center items-center">
                         {/* SSAFY card */}
                         <div className="w-full max-w-xs p-8 rounded-3xl border-2 border-blue-100 bg-blue-50 hover:border-blue-300 hover:shadow-lg transition-all">
                             <div className="text-5xl font-extrabold text-blue-600 mb-3">SSAFY</div>
-                            <div className="text-sm font-medium text-blue-500 mb-4">
-                                Samsung SW Academy For Youth
-                            </div>
+                            <div className="text-sm font-medium text-blue-500 mb-4">Samsung SW Academy For Youth</div>
                             <p className="text-sm text-slate-500 leading-relaxed">
-                                삼성청년SW아카데미. 소프트웨어 역량을 갖춘 개발자를 양성하는 삼성의 교육
-                                프로그램입니다.
+                                삼성청년SW아카데미. 소프트웨어 역량을 갖춘 개발자를 양성하는 삼성의 교육 프로그램입니다.
                             </p>
                         </div>
 
@@ -197,7 +228,7 @@ export default function Home() {
                 </section>
 
                 {/* CTA Banner */}
-                <section className="bg-slate-950 py-16 text-center">
+                <section className="bg-slate-950 py-16 px-25 text-center">
                     <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">지금 바로 참여하세요</h2>
                     <p className="text-slate-400 text-lg mb-10">공지사항을 확인하고 산출물을 제출하세요.</p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -217,7 +248,7 @@ export default function Home() {
                 </section>
 
                 {/* Footer */}
-                <footer className="bg-slate-950 border-t border-slate-800 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+                <footer className="bg-slate-950 border-t border-slate-800 py-10 px-25 flex flex-col md:flex-row items-center justify-between gap-4">
                     <div className="flex items-center gap-2 text-slate-400 text-sm">
                         <span className="font-bold text-blue-400">SSAFY</span>
                         <span className="text-slate-600">×</span>

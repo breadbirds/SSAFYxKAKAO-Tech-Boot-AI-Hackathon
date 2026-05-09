@@ -36,12 +36,15 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${KakaoBigSans.variable} h-full antialiased`}>
+        <html
+            lang="en"
+            className={`${geistSans.variable} ${geistMono.variable} ${KakaoBigSans.variable} h-full antialiased`}
+        >
             <body className="min-h-full flex flex-col">
                 <script dangerouslySetInnerHTML={{ __html: 'history.scrollRestoration="manual"' }} />
                 <Providers>
                     <Header />
-                    <div className="px-25">{children}</div>
+                    {children}
                 </Providers>
             </body>
         </html>
