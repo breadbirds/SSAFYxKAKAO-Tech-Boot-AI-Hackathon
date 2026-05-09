@@ -73,20 +73,18 @@ export default async function NoticePage({
 
   return (
     <>
-      <main className="pt-16 min-h-screen bg-white">
+      <main className="min-h-screen bg-white pt-20">
         {/* Hero */}
-        <section className="py-16 bg-slate-50 border-b border-slate-100">
-          <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-            <div>
-              <h1 className="text-4xl font-bold text-slate-900 mb-3">공지사항</h1>
-              <p className="text-slate-500 text-lg">해커톤 관련 공지를 확인하세요</p>
-            </div>
-            <NoticeWriteButton />
+        <section className="bg-slate-50 border-b border-slate-100 py-16 px-37.5 flex items-center justify-between">
+          <div>
+            <h1 className="text-4xl font-bold text-slate-900 mb-3">공지사항</h1>
+            <p className="text-slate-500 text-lg">해커톤 관련 공지를 확인하세요</p>
           </div>
+          <NoticeWriteButton />
         </section>
 
         {/* Grid */}
-        <section className="max-w-7xl mx-auto px-6 py-16">
+        <section className="px-37.5 py-16">
           {data.items.length === 0 ? (
             <p className="text-center text-slate-400 py-24 text-lg">
               등록된 공지사항이 없습니다.
