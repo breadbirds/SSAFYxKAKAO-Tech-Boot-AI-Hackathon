@@ -106,7 +106,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
             </div>
 
             {/* Bleed image — overflows section bottom by 160px on desktop */}
-            <div className="relative z-[4] pointer-events-none mx-6 md:mx-0 mt-8 lg:absolute lg:left-16 lg:top-63 lg:bottom-auto lg:mt-0 w-[min(560px,100%)] lg:w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
+            <div className="hidden lg:block absolute z-[4] pointer-events-none left-16 top-63 w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
                 <Image
                     src="/hero-3d.webp"
                     alt=""
