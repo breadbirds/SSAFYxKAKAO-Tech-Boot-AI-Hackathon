@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Header from "./components/Header";
+import HeroSection from "./components/HeroSection";
 
 const stats = [
   { value: "100+", label: "참가팀" },
@@ -67,58 +67,14 @@ const features = [
 export default function Home() {
   return (
     <>
-      <Header />
-      <main className="pt-16">
-        {/* Hero */}
-        <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-950">
-          {/* Background grid */}
-          <div
-            className="absolute inset-0 opacity-20"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(59,130,246,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.3) 1px, transparent 1px)",
-              backgroundSize: "60px 60px",
-            }}
-          />
-          {/* Glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-150 rounded-full bg-blue-600/20 blur-[100px]" />
-
-          <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm text-slate-300 mb-8">
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              참가 신청 진행 중
-            </div>
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-white leading-tight tracking-tight mb-6">
-              <span className="block sm:inline text-blue-400">SSAFY</span>
-              <span className="hidden sm:inline text-slate-400 font-light mx-3">×</span>
-              <span className="block sm:inline text-yellow-400">KakaoTech</span>
-              <br className="hidden sm:block" />
-              <span>Hackathon 2025</span>
-            </h1>
-            <p className="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-              혁신적인 아이디어로 미래를 만들어가는 개발자들의 축제.
-              <br className="hidden md:block" />
-              48시간, 당신의 코드로 세상을 바꿔보세요.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/notice"
-                className="px-8 py-4 rounded-full bg-blue-600 text-white font-semibold text-base hover:bg-blue-500 transition-colors"
-              >
-                공지사항 보기
-              </Link>
-              <Link
-                href="/submit"
-                className="px-8 py-4 rounded-full border border-white/30 text-white font-semibold text-base hover:bg-white/10 transition-colors"
-              >
-                산출물 제출 →
-              </Link>
-            </div>
-          </div>
-
-          {/* Bottom fade */}
-          <div className="absolute bottom-0 left-0 right-0 h-32 bg-linear-to-t from-slate-50 to-transparent" />
-        </section>
+      <HeroSection
+        headline={"SSAFY × KakaoTech\nHackathon 2026"}
+        subtext="48시간 집중 개발 · 판교 · 2026.06"
+        ctaText="지금 신청하기"
+        ctaHref="/submit"
+      />
+      <main className="pt-40 lg:pt-48">
+        {/* Stats */}
 
         {/* Stats */}
         <section className="bg-slate-50 py-16">
