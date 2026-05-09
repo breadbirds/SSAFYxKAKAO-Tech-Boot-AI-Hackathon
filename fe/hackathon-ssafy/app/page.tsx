@@ -31,15 +31,11 @@ function formatDate(iso: string): string {
 }
 
 async function getNotices(): Promise<Notice[]> {
-    if (!serverBaseUrl) {
-        console.warn('[getNotices] serverBaseUrl is empty, using mock data');
-        return MOCK_NOTICES;
-    }
+    if (!serverBaseUrl) return MOCK_NOTICES;
     try {
-        const url = `${serverBaseUrl}/api/v1/notices/?page=1&size=5`;
-        console.log('[getNotices] fetching', url);
-        const res = await fetch(url, { next: { revalidate: 60 } });
-        console.log('[getNotices] status', res.status);
+        const res = await fetch(`${serverBaseUrl}/api/v1/notices/?page=1&size=5`, {
+            next: { revalidate: 60 },
+        });
         if (!res.ok) return MOCK_NOTICES;
         const data: PagedResponse = await res.json();
         if (!data.items?.length) return MOCK_NOTICES;
@@ -48,8 +44,7 @@ async function getNotices(): Promise<Notice[]> {
             date: formatDate(n.created_at),
             badge: n.is_pinned ? '필독' : undefined,
         }));
-    } catch (e) {
-        console.error('[getNotices] error:', e);
+    } catch {
         return MOCK_NOTICES;
     }
 }
