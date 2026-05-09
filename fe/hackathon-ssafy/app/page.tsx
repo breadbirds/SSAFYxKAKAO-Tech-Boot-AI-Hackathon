@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import HeroSection from './components/HeroSection';
 import NoticeSection, { type Notice } from './components/NoticeSection';
+import StatusSection from './components/StatusSection';
 import { serverBaseUrl } from '@/lib/server-url';
 
 interface NoticeItem {
@@ -31,9 +32,10 @@ function formatDate(iso: string): string {
 }
 
 async function getNotices(): Promise<Notice[]> {
+    if (!serverBaseUrl) return MOCK_NOTICES;
     try {
         const res = await fetch(`${serverBaseUrl}/api/v1/notices/?page=1&size=5`, {
-            next: { revalidate: 60 },
+            cache: 'no-store',
         });
         if (!res.ok) return MOCK_NOTICES;
         const data: PagedResponse = await res.json();
@@ -122,6 +124,7 @@ export default async function Home() {
                 ctaHref="/submit"
             />
             <main className="pt-20">
+                <StatusSection deadline="2026-06-29T23:59:00+09:00" />
                 <NoticeSection notices={notices} />
 
                 {/* Stats */}
