@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Header from "../components/Header";
 import { NoticeWriteButton, NoticeItemActions } from "./components/OperatorActions";
 import { serverBaseUrl } from "@/lib/server-url";
 
@@ -74,7 +73,6 @@ export default async function NoticePage({
 
   return (
     <>
-      <Header />
       <main className="pt-16 min-h-screen bg-white">
         {/* Hero */}
         <section className="py-16 bg-slate-50 border-b border-slate-100">

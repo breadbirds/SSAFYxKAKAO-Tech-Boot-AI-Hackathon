@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import Image from "next/image";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuth, logout } from "@/lib/auth";
@@ -14,9 +15,17 @@ const navItems = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { data: user, isPending } = useAuth();
+  const { data: user } = useAuth();
+
+  useEffect(() => {
+    window.history.scrollRestoration = "manual";
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   async function handleLogout() {
     try {
@@ -28,64 +37,67 @@ export default function Header() {
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-slate-100 shadow-sm">
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-[rgba(150,170,255,0.18)] transition-colors duration-300 ${
+        scrolled ? "bg-[#00001E]/90 backdrop-blur-md" : ""
+      }`}
+    >
+      <div className="flex items-center justify-between px-6 md:px-16 py-7">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex items-center gap-1">
-            <span className="text-lg font-bold text-blue-600">SSAFY</span>
-            <span className="text-slate-400 font-light">×</span>
-            <span className="text-lg font-bold text-yellow-500">KakaoTech</span>
-          </div>
-          <span className="hidden sm:block text-sm font-medium text-slate-500 ml-1">
-            Hackathon
-          </span>
+        <Link
+          href="/"
+          className="flex items-center gap-3 font-mono text-[13px] tracking-[0.12em] uppercase text-[#e6ebff]"
+        >
+          <span className="w-2 h-2 shrink-0 rounded-full bg-[#3b5cff] shadow-[0_0_12px_#3b5cff,0_0_24px_#3b5cff]" />
+          SSAFY × KAKAO · 2026
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
+        <div className="hidden md:flex items-center gap-6">
+          <ul className="flex items-center gap-9 text-sm font-medium text-[#8a93b8] list-none m-0 p-0">
+            {navItems.map(({ label, href }) => (
+              <li key={href}>
+                <Link href={href} className="hover:text-[#e6ebff] transition-colors">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
 
-          {!isPending && (
-            user ? (
-              <div className="flex items-center gap-3">
-                {user.profile_image && (
-                  <img
-                    src={user.profile_image}
-                    alt={user.name}
-                    className="w-8 h-8 rounded-full object-cover"
-                  />
-                )}
-                <span className="text-sm font-medium text-slate-700">{user.name}</span>
-                <button
-                  onClick={handleLogout}
-                  className="text-sm font-semibold px-4 py-2 rounded-full border border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors"
-                >
-                  로그아웃
-                </button>
-              </div>
-            ) : (
-              <Link
-                href="/login"
-                className="text-sm font-semibold px-4 py-2 rounded-full bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+          {user ? (
+            <div className="flex items-center gap-3">
+              {user.profile_image && (
+                <Image
+                  src={user.profile_image}
+                  alt={user.name}
+                  width={32}
+                  height={32}
+                  className="rounded-full object-cover"
+                />
+              )}
+              <span className="font-mono text-[12px] tracking-[0.12em] text-[#e6ebff]">
+                {user.name}
+              </span>
+              <button
+                onClick={handleLogout}
+                className="font-mono text-[12px] tracking-[0.12em] uppercase text-[#e6ebff] px-4.5 py-2.5 rounded-full border border-[rgba(150,170,255,0.18)] bg-[rgba(20,25,60,0.4)] backdrop-blur-sm hover:bg-[rgba(20,25,60,0.7)] transition-colors"
               >
-                로그인
-              </Link>
-            )
+                로그아웃
+              </button>
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className="font-mono text-[12px] tracking-[0.12em] uppercase text-[#e6ebff] px-4.5 py-2.5 rounded-full border border-[rgba(150,170,255,0.18)] bg-[rgba(20,25,60,0.4)] backdrop-blur-sm hover:bg-[rgba(20,25,60,0.7)] transition-colors"
+            >
+              로그인
+            </Link>
           )}
-        </nav>
+        </div>
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
+          className="md:hidden p-2 text-[#e6ebff]"
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="메뉴 열기"
         >
@@ -103,47 +115,41 @@ export default function Header() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-white border-t border-slate-100 px-6 py-4 flex flex-col gap-4">
-          {navItems.map((item) => (
+        <div className="md:hidden bg-[#00001E]/95 backdrop-blur-md border-t border-[rgba(150,170,255,0.18)] px-6 py-4 flex flex-col gap-4">
+          {navItems.map(({ label, href }) => (
             <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
+              key={href}
+              href={href}
+              className="text-sm font-medium text-[#8a93b8] hover:text-[#e6ebff] transition-colors"
               onClick={() => setMenuOpen(false)}
             >
-              {item.label}
+              {label}
             </Link>
           ))}
 
-          {!isPending && (
-            user ? (
-              <>
-                <div className="flex items-center gap-2 py-1">
-                  {user.profile_image && (
-                    <img
-                      src={user.profile_image}
-                      alt={user.name}
-                      className="w-7 h-7 rounded-full object-cover"
-                    />
-                  )}
-                  <span className="text-sm font-medium text-slate-700">{user.name}</span>
-                </div>
-                <button
-                  onClick={() => { setMenuOpen(false); handleLogout(); }}
-                  className="text-sm font-semibold px-4 py-2 rounded-full border border-slate-200 text-slate-600 text-center hover:bg-slate-100 transition-colors"
-                >
-                  로그아웃
-                </button>
-              </>
-            ) : (
-              <Link
-                href="/login"
-                className="text-sm font-semibold px-4 py-2 rounded-full bg-blue-600 text-white text-center hover:bg-blue-700 transition-colors"
-                onClick={() => setMenuOpen(false)}
+          {user ? (
+            <>
+              <div className="flex items-center gap-2 py-1">
+                {user.profile_image && (
+                  <Image src={user.profile_image} alt={user.name} width={28} height={28} className="rounded-full object-cover" />
+                )}
+                <span className="text-sm text-[#e6ebff]">{user.name}</span>
+              </div>
+              <button
+                onClick={() => { setMenuOpen(false); handleLogout(); }}
+                className="text-sm text-[#e6ebff] px-4 py-2 rounded-full border border-[rgba(150,170,255,0.18)] text-center"
               >
-                로그인
-              </Link>
-            )
+                로그아웃
+              </button>
+            </>
+          ) : (
+            <Link
+              href="/login"
+              className="text-sm text-[#e6ebff] px-4 py-2 rounded-full border border-[rgba(150,170,255,0.18)] bg-[rgba(20,25,60,0.4)] text-center"
+              onClick={() => setMenuOpen(false)}
+            >
+              로그인
+            </Link>
           )}
         </div>
       )}
