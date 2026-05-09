@@ -100,15 +100,11 @@ export default async function SubmitPage({
               제출된 산출물이 없습니다.
             </p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {data.items.map((item) => (
-                <Link
-                  key={item.id}
-                  href={`/submit/${item.id}`}
-                  className="group flex flex-col rounded-2xl border border-slate-100 bg-white shadow-sm hover:shadow-md hover:border-blue-200 transition-all overflow-hidden"
-                >
+                <Link key={item.id} href={`/submit/${item.id}`} className="group flex flex-col">
                   {/* Thumbnail */}
-                  <div className="h-40 bg-slate-100 overflow-hidden">
+                  <div className="rounded-2xl overflow-hidden aspect-364/218 mb-4">
                     {item.thumbnail_url ? (
                       <img
                         src={item.thumbnail_url}
@@ -116,23 +112,18 @@ export default async function SubmitPage({
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (
-                      <div className="w-full h-full bg-linear-to-br from-blue-50 to-slate-100 flex items-center justify-center">
-                        <span className="text-4xl">🚀</span>
+                      <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
+                        <img src="/favicon-2.png" alt="" className="w-24 h-24 object-contain" />
                       </div>
                     )}
                   </div>
-                  <div className="flex flex-col flex-1 p-6">
-                    <span className="text-xs font-semibold text-blue-600 mb-2">
-                      {item.team_name}
-                    </span>
-                    <h3 className="flex-1 text-base font-bold text-slate-900 group-hover:text-blue-700 transition-colors line-clamp-2 mb-4">
-                      {item.title}
-                    </h3>
-                    <div className="flex items-center justify-between text-xs text-slate-400">
-                      <span>{item.submitted_by.name}</span>
-                      <span>{new Date(item.created_at).toLocaleDateString("ko-KR")}</span>
-                    </div>
-                  </div>
+                  {/* Text */}
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 mb-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-slate-400">
+                    {item.team_name} · {new Date(item.created_at).toLocaleDateString("ko-KR")}
+                  </p>
                 </Link>
               ))}
             </div>
