@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import HeroSection from './components/HeroSection';
 import NoticeSection, { type Notice } from './components/NoticeSection';
 import { serverBaseUrl } from '@/lib/server-url';
@@ -248,23 +249,17 @@ export default async function Home() {
                 </section>
 
                 {/* Footer */}
-                <footer className="bg-slate-950 border-t border-slate-800 py-10 px-25 flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div className="flex items-center gap-2 text-slate-400 text-sm">
-                        <span className="font-bold text-blue-400">SSAFY</span>
-                        <span className="text-slate-600">×</span>
-                        <span className="font-bold text-yellow-400">KakaoTech</span>
-                        <span className="ml-2">Hackathon 2025</span>
+                <footer className="bg-[#00001E] border-t border-[rgba(150,170,255,0.18)] py-10 px-25 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div className="flex items-center gap-3 font-mono text-[13px] tracking-[0.12em] uppercase">
+                        <Image src="/favicon-4.png" alt="logo" width={20} height={20} className="shrink-0" />
+                        <span className="text-[#3b5cff]">SSAFY</span>
+                        <span className="text-[#e6ebff]">×</span>
+                        <span className="text-[#FFF287]">Kakao Tech Bootcamp</span>
                     </div>
-                    <div className="flex gap-6 text-sm text-slate-500">
-                        <Link href="/notice" className="hover:text-slate-300 transition-colors">
-                            공지사항
-                        </Link>
-                        <Link href="/submit" className="hover:text-slate-300 transition-colors">
-                            산출물 제출
-                        </Link>
-                        <Link href="/login" className="hover:text-slate-300 transition-colors">
-                            로그인
-                        </Link>
+                    <div className="flex gap-9 font-mono text-[13px] tracking-[0.12em] uppercase text-[#8a93b8]">
+                        <Link href="/notice" className="hover:text-[#e6ebff] transition-colors">공지사항</Link>
+                        <Link href="/submit" className="hover:text-[#e6ebff] transition-colors">산출물 제출</Link>
+                        <Link href="/login" className="hover:text-[#e6ebff] transition-colors">로그인</Link>
                     </div>
                 </footer>
             </main>

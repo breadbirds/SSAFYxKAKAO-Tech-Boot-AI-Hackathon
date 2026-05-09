@@ -44,14 +44,16 @@ export default function Header() {
           : "border-transparent"
       }`}
     >
-      <div className="flex items-center justify-between px-6 md:px-16 py-7">
+      <div className="flex items-center justify-between px-25 py-7">
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-3 font-mono text-[13px] tracking-[0.12em] uppercase text-[#e6ebff]"
+          className="flex items-center gap-3 font-mono text-[13px] tracking-[0.12em] uppercase"
         >
-          <span className="w-2 h-2 shrink-0 rounded-full bg-[#3b5cff] shadow-[0_0_12px_#3b5cff,0_0_24px_#3b5cff]" />
-          SSAFY × KAKAO · 2026
+          <Image src="/favicon-4.png" alt="logo" width={24} height={24} className="shrink-0" />
+          <span className="text-[#3b5cff]">SSAFY</span>
+          <span className="text-[#e6ebff]">×</span>
+          <span className="text-[#FFF287]">Kakao Tech Bootcamp</span>
         </Link>
 
         {/* Desktop Nav */}
