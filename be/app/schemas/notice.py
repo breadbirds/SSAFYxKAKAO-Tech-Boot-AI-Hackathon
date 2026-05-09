@@ -2,6 +2,8 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.schemas.common import FileAttachment
+
 
 class AuthorSchema(BaseModel):
     id: int
@@ -56,6 +58,7 @@ class NoticeListItem(BaseModel):
 
 class NoticeDetail(NoticeListItem):
     content: str = Field(description="공지사항 본문 (HTML)")
+    files: list[FileAttachment] = Field(default_factory=list, description="첨부 파일 목록")
 
     model_config = ConfigDict(
         from_attributes=True,

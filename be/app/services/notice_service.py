@@ -7,8 +7,8 @@ from sqlalchemy.orm import selectinload
 
 from app.models.notice import Notice
 from app.models.user import User
+from app.schemas.common import FileAttachment, PagedResponse
 from app.schemas.notice import NoticeCreate, NoticeDetail, NoticeListItem, NoticeUpdate
-from app.schemas.common import PagedResponse
 
 _ALLOWED_TAGS = ["p", "br", "strong", "em", "ul", "ol", "li", "a", "h2", "h3"]
 
@@ -101,6 +101,82 @@ async def update_notice(
     await db.flush()
     await db.refresh(notice)
     return NoticeDetail.model_validate(notice)
+
+
+async def add_file(
+    db: AsyncSession,
+    notice_id: int,
+    file_meta: FileAttachment,
+) -> NoticeDetail:
+    from fastapi import HTTPException
+
+    stmt = (
+        select(Notice)
+        .where(Notice.id == notice_id, Notice.deleted_at.is_(None))
+        .options(selectinload(Notice.creator))
+    )
+    notice = (await db.execute(stmt)).scalar_one_or_none()
+    if not notice:
+        raise HTTPException(404, detail={"code": "NOT_FOUND", "message": "공지사항을 찾을 수 없습니다."})
+    files: list = list(notice.files or [])
+    files.append(file_meta.model_dump())
+    notice.files = files
+    await db.flush()
+    await db.refresh(notice)
+    return NoticeDetail.model_validate(notice)
+
+
+async def replace_file(
+    db: AsyncSession,
+    notice_id: int,
+    file_index: int,
+    file_meta: FileAttachment,
+) -> tuple[NoticeDetail, str]:
+    from fastapi import HTTPException
+
+    stmt = (
+        select(Notice)
+        .where(Notice.id == notice_id, Notice.deleted_at.is_(None))
+        .options(selectinload(Notice.creator))
+    )
+    notice = (await db.execute(stmt)).scalar_one_or_none()
+    if not notice:
+        raise HTTPException(404, detail={"code": "NOT_FOUND", "message": "공지사항을 찾을 수 없습니다."})
+    files: list = list(notice.files or [])
+    if file_index < 0 or file_index >= len(files):
+        raise HTTPException(404, detail={"code": "NOT_FOUND", "message": "해당 파일을 찾을 수 없습니다."})
+    old_url: str = files[file_index].get("url", "")
+    files[file_index] = file_meta.model_dump()
+    notice.files = files
+    await db.flush()
+    await db.refresh(notice)
+    return NoticeDetail.model_validate(notice), old_url
+
+
+async def remove_file(
+    db: AsyncSession,
+    notice_id: int,
+    file_index: int,
+) -> tuple[NoticeDetail, str]:
+    from fastapi import HTTPException
+
+    stmt = (
+        select(Notice)
+        .where(Notice.id == notice_id, Notice.deleted_at.is_(None))
+        .options(selectinload(Notice.creator))
+    )
+    notice = (await db.execute(stmt)).scalar_one_or_none()
+    if not notice:
+        raise HTTPException(404, detail={"code": "NOT_FOUND", "message": "공지사항을 찾을 수 없습니다."})
+    files: list = list(notice.files or [])
+    if file_index < 0 or file_index >= len(files):
+        raise HTTPException(404, detail={"code": "NOT_FOUND", "message": "해당 파일을 찾을 수 없습니다."})
+    old_url: str = files[file_index].get("url", "")
+    files.pop(file_index)
+    notice.files = files
+    await db.flush()
+    await db.refresh(notice)
+    return NoticeDetail.model_validate(notice), old_url
 
 
 async def delete_notice(db: AsyncSession, notice_id: int) -> None:
