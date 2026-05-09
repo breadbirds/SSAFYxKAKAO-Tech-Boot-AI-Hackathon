@@ -29,7 +29,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
     }, []);
 
     return (
-        <section className="relative min-h-225 pb-48 bg-[#00001E] overflow-visible text-white">
+        <section className="relative min-h-225 pt-19 pb-48 bg-[#00001E] overflow-visible text-white">
             {/* Background image + vignette — clipped separately so bleed image can overflow */}
             <div className="absolute inset-0 overflow-hidden">
                 <Image src="/background.png" alt="" fill className="object-cover object-center" priority />
@@ -61,7 +61,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
 
             {/* Nav */}
             <nav
-                className={`relative z-30 flex items-center justify-between px-6 md:px-16 py-7 border-b border-[rgba(150,170,255,0.18)] transition-colors duration-300 ${
+                className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-16 py-7 border-b border-[rgba(150,170,255,0.18)] transition-colors duration-300 ${
                     scrolled ? 'bg-[#00001E]/90 backdrop-blur-md' : ''
                 }`}
             >
