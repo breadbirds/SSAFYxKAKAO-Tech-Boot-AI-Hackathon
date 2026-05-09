@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuth, logout } from "@/lib/auth";
 
@@ -15,12 +15,18 @@ const navItems = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
   const queryClient = useQueryClient();
+  const isHome = pathname === "/";
   const { data: user } = useAuth();
 
   useEffect(() => {
     window.history.scrollRestoration = "manual";
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   async function handleLogout() {
@@ -33,7 +39,13 @@ export default function Header() {
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#00001E] border-b border-[rgba(150,170,255,0.18)]">
+    <header className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
+      isHome
+        ? scrolled
+          ? "bg-[#00001E]/95 backdrop-blur-md border-[rgba(150,170,255,0.18)]"
+          : "bg-transparent border-transparent"
+        : "bg-[#00001E] backdrop-blur-md border-[rgba(150,170,255,0.18)]"
+    }`}>
       <div className="flex items-center justify-between px-25 py-7">
         {/* Logo */}
         <Link

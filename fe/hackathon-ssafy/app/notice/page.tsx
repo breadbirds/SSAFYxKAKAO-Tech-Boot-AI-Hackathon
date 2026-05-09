@@ -79,7 +79,7 @@ export default async function NoticePage({
     <>
       <main className="min-h-screen bg-white pt-20">
         {/* Hero */}
-        <section className="bg-slate-50 border-b border-slate-100 py-16 px-37.5 flex items-center justify-between">
+        <section className="bg-white border-b border-slate-100 py-16 px-37.5 flex items-center justify-between">
           <div>
             <h1 className="text-4xl font-bold text-slate-900 mb-3">공지사항</h1>
             <p className="text-slate-500 text-lg">해커톤 관련 공지를 확인하세요</p>
