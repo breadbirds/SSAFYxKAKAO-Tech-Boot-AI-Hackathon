@@ -74,12 +74,12 @@ export default function Header() {
                 <Image
                   src={user.profile_image}
                   alt={user.name}
-                  width={32}
-                  height={32}
-                  className="rounded-full object-cover"
+                  width={28}
+                  height={28}
+                  className="rounded-full object-cover shrink-0"
                 />
               )}
-              <span className="font-mono text-[12px] tracking-[0.12em] text-[#e6ebff]">
+              <span className="font-mono text-[12px] tracking-[0.08em] text-[#e6ebff] max-w-30 truncate">
                 {user.name}
               </span>
               <button
