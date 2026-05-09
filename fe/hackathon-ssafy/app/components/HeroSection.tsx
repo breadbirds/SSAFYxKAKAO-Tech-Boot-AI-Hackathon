@@ -1,6 +1,8 @@
 'use client';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
+import Particles, { initParticlesEngine } from '@tsparticles/react';
+import { loadSlim } from '@tsparticles/slim';
 
 export interface HeroSectionProps {
     headline: string;
@@ -18,13 +20,44 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
+    const [particlesReady, setParticlesReady] = useState(false);
+
+    useEffect(() => {
+        initParticlesEngine(async (engine) => {
+            await loadSlim(engine);
+        }).then(() => setParticlesReady(true));
+    }, []);
+
     return (
-        <section className="relative min-h-[760px] bg-[#00001E] overflow-visible text-white">
+        <section className="relative min-h-225 pb-48 bg-[#00001E] overflow-visible text-white">
             {/* Background image + vignette — clipped separately so bleed image can overflow */}
             <div className="absolute inset-0 overflow-hidden">
                 <Image src="/background.png" alt="" fill className="object-cover object-center" priority />
                 <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_50%,rgba(6,8,26,0)_0%,rgba(6,8,26,0.55)_75%,rgba(6,8,26,0.92)_100%)]" />
             </div>
+
+            {/* Bottom fade — outside overflow:hidden so it can be tall enough */}
+            <div className="absolute bottom-0 left-0 right-0 h-50 pointer-events-none z-3 bg-[linear-gradient(to_top,white_0%,rgba(255,255,255,0.9)_18%,rgba(255,255,255,0.6)_38%,rgba(255,255,255,0.25)_58%,rgba(255,255,255,0.05)_78%,transparent_100%)]" />
+
+            {/* Particles */}
+            {particlesReady && (
+                <Particles
+                    id="hero-particles"
+                    className="absolute inset-0 z-1"
+                    options={{
+                        fullScreen: { enable: false },
+                        particles: {
+                            number: { value: 60 },
+                            color: { value: ['#7c8cff', '#e6ebff', '#4ade80'] },
+                            opacity: { value: { min: 0.1, max: 0.5 } },
+                            size: { value: { min: 1, max: 2.5 } },
+                            move: { enable: true, speed: 0.4, direction: 'none', random: true, outModes: 'out' },
+                            links: { enable: true, color: '#7c8cff', opacity: 0.15, distance: 120, width: 1 },
+                        },
+                        detectRetina: true,
+                    }}
+                />
+            )}
 
             {/* Nav */}
             <nav
@@ -111,7 +144,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
             </div>
 
             {/* Bleed image — overflows section bottom by 160px on desktop */}
-            <div className="relative z-[4] pointer-events-none mx-6 md:mx-0 mt-8 lg:absolute lg:left-16 lg:bottom-[-120px] lg:top-auto lg:mt-0 w-[min(560px,100%)] lg:w-[720px] drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)]">
+            <div className="relative z-[4] pointer-events-none mx-6 md:mx-0 mt-8 lg:absolute lg:left-16 lg:top-77 lg:bottom-auto lg:mt-0 w-[min(560px,100%)] lg:w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
                 <Image
                     src="/hero-3d.png"
                     alt=""
