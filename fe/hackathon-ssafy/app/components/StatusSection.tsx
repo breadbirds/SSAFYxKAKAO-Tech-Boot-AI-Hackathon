@@ -28,7 +28,8 @@ export default function StatusSection({ deadline }: StatusSectionProps) {
     const pad = (v: number) => String(v).padStart(2, '0');
 
     return (
-        <section className="bg-white pb-20 px-6 text-center border-b border-[#e5e7eb]">
+        <section className="bg-white border-b border-[#e5e7eb]">
+            <div className="site-container pt-5 pb-50 text-center">
             <FadeIn>
                 <p className="text-[22px] font-bold tracking-[-0.01em] text-[#061E91] mb-6">제출 마감까지</p>
             </FadeIn>
@@ -53,6 +54,7 @@ export default function StatusSection({ deadline }: StatusSectionProps) {
                     <span suppressHydrationWarning>{pad(time.s)}</span>
                 </div>
             </FadeIn>
+            </div>
         </section>
     );
 }

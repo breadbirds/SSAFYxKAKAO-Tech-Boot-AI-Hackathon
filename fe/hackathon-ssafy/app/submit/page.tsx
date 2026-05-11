@@ -91,21 +91,24 @@ export default async function SubmitPage({
     <>
       <main className="min-h-screen bg-white pt-20">
         {/* Hero */}
-        <section className="bg-white border-b border-slate-100 py-16 px-37.5 flex items-center justify-between">
-          <div>
-            <h1 className="text-4xl font-bold text-slate-900 mb-3">산출물 제출</h1>
-            <p className="text-slate-500 text-lg">팀의 결과물을 제출하고 확인하세요</p>
+        <section className="bg-white border-b border-slate-100 py-16">
+          <div className="site-container flex items-center justify-between">
+            <div>
+              <h1 className="text-4xl font-bold text-slate-900 mb-3">산출물 제출</h1>
+              <p className="text-slate-500 text-lg">팀의 결과물을 제출하고 확인하세요</p>
+            </div>
+            <Link
+              href="/submit/new"
+              className="px-5 py-2.5 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-500 transition-colors"
+            >
+              + 제출하기
+            </Link>
           </div>
-          <Link
-            href="/submit/new"
-            className="px-5 py-2.5 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-500 transition-colors"
-          >
-            + 제출하기
-          </Link>
         </section>
 
         {/* Grid */}
-        <section className="px-37.5 py-16">
+        <section className="py-16">
+          <div className="site-container">
           {data.items.length === 0 ? (
             <p className="text-center text-slate-400 py-24 text-lg">
               제출된 산출물이 없습니다.
@@ -163,6 +166,7 @@ export default async function SubmitPage({
               ))}
             </div>
           )}
+          </div>
         </section>
       </main>
     </>

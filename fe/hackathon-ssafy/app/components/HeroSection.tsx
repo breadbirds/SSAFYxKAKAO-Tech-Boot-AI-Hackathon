@@ -52,7 +52,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
             )}
 
             {/* Body */}
-            <div className="relative z-20 px-25 pt-14 pb-16 lg:pb-0 lg:relative">
+            <div className="relative z-20 max-w-360 mx-auto px-25 pt-14 pb-16 lg:pb-0 lg:relative">
                 <div className="lg:max-w-[560px]">
                     <span className="block font-mono text-[12px] tracking-[0.2em] uppercase text-[#7c8cff] mb-3.5">
                         {subtext}
@@ -106,16 +106,20 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
             </div>
 
             {/* Bleed image — overflows section bottom by 160px on desktop */}
-            <div className="hidden lg:block absolute z-[4] pointer-events-none left-25 top-63 w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
-                <Image
-                    src="/hero-3d.webp"
-                    alt=""
-                    width={720}
-                    height={600}
-                    className="object-contain object-left"
-                    style={{ width: '100%', height: 'auto' }}
-                    priority
-                />
+            <div className="hidden lg:block absolute inset-0 pointer-events-none z-4">
+                <div className="max-w-360 mx-auto relative h-full">
+                    <div className="absolute left-19 top-63 w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
+                        <Image
+                            src="/hero-3d.webp"
+                            alt=""
+                            width={720}
+                            height={600}
+                            className="object-contain object-left"
+                            style={{ width: '100%', height: 'auto' }}
+                            priority
+                        />
+                    </div>
+                </div>
             </div>
         </section>
     );
