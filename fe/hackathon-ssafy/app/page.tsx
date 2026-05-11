@@ -5,6 +5,7 @@ import Image from 'next/image';
 import HeroSection from './components/HeroSection';
 import NoticeSection, { type Notice } from './components/NoticeSection';
 import StatusSection from './components/StatusSection';
+import OrganizersSection from './components/OrganizersSection';
 import { serverBaseUrl } from '@/lib/server-url';
 
 interface NoticeItem {
@@ -139,30 +140,7 @@ export default async function Home() {
                     </div>
                 </section>
 
-                {/* Organizers */}
-                <section className="bg-white py-16">
-                    <div className="site-container text-center">
-                        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">주최 기관</h2>
-                        <p className="text-slate-500 text-lg mb-16">국내 최고의 IT 교육·기술 기관이 함께합니다</p>
-                        <div className="flex flex-col sm:flex-row gap-8 justify-center items-center">
-                            <div className="w-full max-w-xs p-8 rounded-3xl border-2 border-blue-100 bg-blue-50 hover:border-blue-300 hover:shadow-lg transition-all">
-                                <div className="text-5xl font-extrabold text-blue-600 mb-3">SSAFY</div>
-                                <div className="text-sm font-medium text-blue-500 mb-4">Samsung SW Academy For Youth</div>
-                                <p className="text-sm text-slate-500 leading-relaxed">
-                                    삼성청년SW아카데미. 소프트웨어 역량을 갖춘 개발자를 양성하는 삼성의 교육 프로그램입니다.
-                                </p>
-                            </div>
-                            <div className="text-3xl text-slate-300 font-light hidden sm:block">×</div>
-                            <div className="w-full max-w-xs p-8 rounded-3xl border-2 border-yellow-100 bg-yellow-50 hover:border-yellow-300 hover:shadow-lg transition-all">
-                                <div className="text-5xl font-extrabold text-yellow-500 mb-3">Kakao</div>
-                                <div className="text-sm font-medium text-yellow-600 mb-4">KakaoTech Bootcamp</div>
-                                <p className="text-sm text-slate-500 leading-relaxed">
-                                    카카오의 현직 엔지니어링 기술과 인프라를 활용한 실전형 IT 교육 프로그램입니다.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                <OrganizersSection />
 
                 {/* CTA Banner */}
                 <section className="bg-slate-950 py-16">
