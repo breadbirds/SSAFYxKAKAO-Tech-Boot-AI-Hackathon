@@ -72,11 +72,11 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                         해커톤 세부 사항
                     </h2>
                     {[
-                        { k: 'Date', v: '2026.06.27 — 06.29' },
-                        { k: 'Venue', v: 'Kakao 판교 아지트' },
-                        { k: 'Prize Pool', v: '₩ 50,000,000' },
-                        { k: 'Slots', v: '120 teams' },
-                        { k: 'Apply by', v: '06.10 23:59' },
+                        { k: '날짜', v: '06.13(토) - 06.14(일) · 무박 2일' },
+                        { k: '장소', v: '카카오 AI 캠퍼스' },
+                        { k: '주제', v: 'AI 민생 10대 프로젝트' },
+                        { k: '참가 팀', v: 'SSAFY 6팀 + Kakao Tech Bootcamp 6팀 · 총 12팀' },
+                        { k: '참가 특전', v: '삼성전자 · 카카오 대표상' },
                     ].map(({ k, v }) => (
                         <div
                             key={k}
@@ -88,18 +88,12 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                             <span className="text-[18px] font-semibold text-[#e6ebff] text-right">{v}</span>
                         </div>
                     ))}
-                    <div className="flex flex-wrap gap-2.5 mt-[22px]">
+                    <div className="mt-5.5">
                         <a
                             href={ctaHref}
                             className="inline-flex items-center gap-2 px-[22px] py-[14px] rounded-full bg-[#3b5cff] text-[#0a0d22] font-semibold text-[15px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06),0_12px_30px_-12px_rgba(59,92,255,0.7)] hover:brightness-110 transition-all"
                         >
                             {ctaText} <span className="font-mono">→</span>
-                        </a>
-                        <a
-                            href="#"
-                            className="inline-flex items-center px-[22px] py-[14px] rounded-full border border-[rgba(150,170,255,0.18)] bg-white/[0.06] backdrop-blur-sm text-[#e6ebff] font-semibold text-[15px] hover:bg-white/10 transition-colors"
-                        >
-                            안내 PDF
                         </a>
                     </div>
                 </aside>

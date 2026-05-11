@@ -90,9 +90,9 @@ export default async function Home() {
     return (
         <>
             <HeroSection
-                headline={'AI HACKATHON\n 함께 더 넓은 세상으로'}
-                subtext="48시간 집중 개발 · 판교 · 2026.06"
-                ctaText="지금 신청하기"
+                headline={'AI Hackathon\n함께 더 넓은 세상으로'}
+                subtext="정부 선정 AI 민생 10대 프로젝트 · 2026.06"
+                ctaText="산출물 제출하기"
                 ctaHref="/submit"
             />
             <main className="pt-20">
