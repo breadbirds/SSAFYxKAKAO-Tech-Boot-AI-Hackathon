@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { NoticeWriteButton, NoticeItemActions } from "./components/OperatorActions";
 import { serverBaseUrl } from "@/lib/server-url";
+import Footer from "@/app/components/Footer";
 
 interface NoticeFile {
   name: string;
@@ -171,6 +172,7 @@ export default async function NoticePage({
           </div>
         </section>
       </main>
+      <Footer />
     </>
   );
 }

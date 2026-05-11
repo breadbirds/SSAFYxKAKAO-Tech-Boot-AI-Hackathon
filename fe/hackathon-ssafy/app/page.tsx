@@ -1,11 +1,10 @@
 export const dynamic = 'force-dynamic';
 
-import Link from 'next/link';
-import Image from 'next/image';
 import HeroSection from './components/HeroSection';
 import NoticeSection, { type Notice } from './components/NoticeSection';
 import StatusSection from './components/StatusSection';
 import OrganizersSection from './components/OrganizersSection';
+import Footer from './components/Footer';
 import { serverBaseUrl } from '@/lib/server-url';
 
 interface NoticeItem {
@@ -142,44 +141,7 @@ export default async function Home() {
 
                 <OrganizersSection />
 
-                {/* CTA Banner */}
-                <section className="bg-slate-950 py-16">
-                    <div className="site-container text-center">
-                        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">지금 바로 참여하세요</h2>
-                        <p className="text-slate-400 text-lg mb-10">공지사항을 확인하고 산출물을 제출하세요.</p>
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <Link
-                                href="/notice"
-                                className="px-8 py-4 rounded-full bg-blue-600 text-white font-semibold hover:bg-blue-500 transition-colors"
-                            >
-                                공지사항 확인
-                            </Link>
-                            <Link
-                                href="/login"
-                                className="px-8 py-4 rounded-full border border-slate-600 text-slate-300 font-semibold hover:bg-slate-800 transition-colors"
-                            >
-                                로그인
-                            </Link>
-                        </div>
-                    </div>
-                </section>
-
-                {/* Footer */}
-                <footer className="bg-[#00001E] border-t border-[rgba(150,170,255,0.18)] py-10">
-                    <div className="site-container flex flex-col md:flex-row items-center justify-between gap-4">
-                        <div className="flex items-center gap-3 font-mono text-[13px] tracking-[0.12em] uppercase">
-                            <Image src="/favicon-4.png" alt="logo" width={20} height={20} className="shrink-0" />
-                            <span className="text-[#3b5cff]">SSAFY</span>
-                            <span className="text-[#e6ebff]">×</span>
-                            <span className="text-[#FFF287]">Kakao Tech Bootcamp</span>
-                        </div>
-                        <div className="flex gap-9 font-mono text-[13px] tracking-[0.12em] uppercase text-[#8a93b8]">
-                            <Link href="/notice" className="hover:text-[#e6ebff] transition-colors">공지사항</Link>
-                            <Link href="/submit" className="hover:text-[#e6ebff] transition-colors">산출물 제출</Link>
-                            <Link href="/login" className="hover:text-[#e6ebff] transition-colors">로그인</Link>
-                        </div>
-                    </div>
-                </footer>
+                <Footer />
             </main>
         </>
     );

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Footer from "@/app/components/Footer";
 
 interface SubmissionFile {
   name: string;
@@ -169,6 +170,7 @@ export default async function SubmitPage({
           </div>
         </section>
       </main>
+      <Footer />
     </>
   );
 }
