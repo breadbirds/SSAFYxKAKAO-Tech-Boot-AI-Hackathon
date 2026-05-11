@@ -2,11 +2,19 @@ import Link from "next/link";
 import { NoticeWriteButton, NoticeItemActions } from "./components/OperatorActions";
 import { serverBaseUrl } from "@/lib/server-url";
 
+interface NoticeFile {
+  name: string;
+  url: string;
+  size: number;
+  content_type: string;
+}
+
 interface NoticeItem {
   id: number;
   title: string;
   is_pinned: boolean;
   thumbnail_url: string | null;
+  files: NoticeFile[];
   created_by: { id: number; name: string };
   created_at: string;
 }
@@ -26,6 +34,7 @@ const MOCK_NOTICES: PagedResponse = {
       title: "해커톤 일정 및 장소 안내",
       is_pinned: true,
       thumbnail_url: null,
+      files: [],
       created_by: { id: 1, name: "운영진" },
       created_at: "2026-05-01T09:00:00+09:00",
     },
@@ -34,6 +43,7 @@ const MOCK_NOTICES: PagedResponse = {
       title: "산출물 제출 가이드라인 공지",
       is_pinned: false,
       thumbnail_url: null,
+      files: [],
       created_by: { id: 1, name: "운영진" },
       created_at: "2026-05-02T14:00:00+09:00",
     },
@@ -42,6 +52,7 @@ const MOCK_NOTICES: PagedResponse = {
       title: "개발 환경 및 사용 가능한 AWS 리소스 안내",
       is_pinned: false,
       thumbnail_url: null,
+      files: [],
       created_by: { id: 1, name: "운영진" },
       created_at: "2026-05-03T10:00:00+09:00",
     },
@@ -98,19 +109,24 @@ export default async function NoticePage({
               {data.items.map((notice) => (
                 <Link key={notice.id} href={`/notice/${notice.id}`} className="group flex flex-col">
                   {/* Thumbnail */}
-                  <div className="rounded-2xl overflow-hidden aspect-364/218 mb-4">
-                    {notice.thumbnail_url ? (
-                      <img
-                        src={notice.thumbnail_url}
-                        alt={notice.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
-                        <img src="/favicon-1.png" alt="" className="w-24 h-24 object-contain" />
+                  {(() => {
+                    const imgUrl = notice.thumbnail_url ?? notice.files.find((f) => f.content_type.startsWith("image/"))?.url ?? null;
+                    return (
+                      <div className="rounded-2xl overflow-hidden aspect-364/218 mb-4">
+                        {imgUrl ? (
+                          <img
+                            src={imgUrl}
+                            alt={notice.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
+                            <img src="/favicon-1.png" alt="" className="w-24 h-24 object-contain" />
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
+                    );
+                  })()}
                   {/* Text */}
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex-1">
