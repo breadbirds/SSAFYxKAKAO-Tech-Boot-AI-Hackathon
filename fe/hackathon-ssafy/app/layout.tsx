@@ -14,6 +14,18 @@ const KakaoBigSans = localFont({
     variable: '--font-kakao',
 });
 
+const Pretendard = localFont({
+    src: [
+        { path: '../public/fonts/Pretendard-Light.woff2', weight: '300' },
+        { path: '../public/fonts/Pretendard-Regular.woff2', weight: '400' },
+        { path: '../public/fonts/Pretendard-Medium.woff2', weight: '500' },
+        { path: '../public/fonts/Pretendard-SemiBold.woff2', weight: '600' },
+        { path: '../public/fonts/Pretendard-Bold.woff2', weight: '700' },
+        { path: '../public/fonts/Pretendard-ExtraBold.woff2', weight: '800' },
+    ],
+    variable: '--font-pretendard',
+});
+
 const geistSans = Geist({
     variable: '--font-geist-sans',
     subsets: ['latin'],
@@ -38,11 +50,10 @@ export default function RootLayout({
     return (
         <html
             lang="en"
-            className={`${geistSans.variable} ${geistMono.variable} ${KakaoBigSans.variable} h-full antialiased`}
+            className={`${geistSans.variable} ${geistMono.variable} ${KakaoBigSans.variable} ${Pretendard.variable} h-full antialiased`}
         >
             <body className="min-h-full flex flex-col">
-                <script dangerouslySetInnerHTML={{ __html: 'history.scrollRestoration="manual"' }} />
-                <Providers>
+<Providers>
                     <Header />
                     {children}
                 </Providers>

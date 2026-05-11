@@ -18,38 +18,44 @@ function calcRemaining(deadline: string) {
 }
 
 export default function StatusSection({ deadline }: StatusSectionProps) {
-    const [time, setTime] = useState<ReturnType<typeof calcRemaining> | null>(null);
+    const [time, setTime] = useState(() => calcRemaining(deadline));
 
     useEffect(() => {
         const id = setInterval(() => setTime(calcRemaining(deadline)), 1000);
         return () => clearInterval(id);
     }, [deadline]);
 
-    const units = [
-        { v: time?.d, u: '일' },
-        { v: time?.h, u: '시간' },
-        { v: time?.m, u: '분' },
-        { v: time?.s, u: '초' },
-    ];
+    const pad = (v: number) => String(v).padStart(2, '0');
 
     return (
-        <section className="bg-white min-h-200 flex flex-col items-center justify-center gap-10 py-10">
+        <section className="bg-white py-16 px-6 text-center border-b border-[#e5e7eb]">
             <FadeIn>
-                <span className="text-2xl md:text-4xl font-bold tracking-[0.15em] uppercase text-[#3b5cff]">
+                <p className="text-[22px] font-bold tracking-[-0.01em] text-[#061E91] mb-6">
                     제출 마감까지
-                </span>
+                </p>
             </FadeIn>
 
-            <FadeIn delay={150} className="flex items-end justify-center gap-8 md:gap-14">
-                {units.map(({ v, u }) => (
-                    <div key={u} className="flex items-end gap-0.5">
-                        <span className="text-[80px] md:text-[120px] lg:text-[120px] font-bold tracking-tight text-[#00001E] tabular-nums leading-none">
-                            {v != null ? String(v).padStart(2, '0') : '--'}
-                        </span>
-                        <span className="text-sm md:text-base font-medium text-gray-300 mb-3 md:mb-5">{u}</span>
-                    </div>
-                ))}
+            <FadeIn delay={100}>
+                <div
+                    className="inline-flex items-baseline gap-4.5 font-(family-name:--font-geist-sans) font-bold text-[48px] sm:text-[64px] md:text-[72px] leading-none tracking-[-0.03em] tabular-nums text-[#111827]"
+                    aria-label="마감까지 남은 시간"
+                >
+                    <span>
+                        <span className="text-[#061E91]">D-</span>
+                        <span suppressHydrationWarning>{time.d}</span>
+                    </span>
+                    <span
+                        className="inline-block w-px h-10 md:h-14 bg-[#e5e7eb] -translate-y-1 mx-1"
+                        aria-hidden="true"
+                    />
+                    <span suppressHydrationWarning>{pad(time.h)}</span>
+                    <span className="text-[#e5e7eb] font-normal">:</span>
+                    <span suppressHydrationWarning>{pad(time.m)}</span>
+                    <span className="text-[#e5e7eb] font-normal">:</span>
+                    <span suppressHydrationWarning>{pad(time.s)}</span>
+                </div>
             </FadeIn>
+
         </section>
     );
 }

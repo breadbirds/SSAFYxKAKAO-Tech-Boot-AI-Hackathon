@@ -59,39 +59,6 @@ const stats = [
     { value: '3', label: '시상 부문' },
 ];
 
-const schedule = [
-    {
-        date: 'D-30',
-        title: '참가 신청 마감',
-        desc: '팀 구성 및 참가 신청서 제출',
-        done: false,
-    },
-    {
-        date: 'D-7',
-        title: '사전 OT',
-        desc: '주제 공개 및 규칙 안내, 개발 환경 점검',
-        done: false,
-    },
-    {
-        date: 'D-Day',
-        title: '해커톤 시작',
-        desc: '48시간 집중 개발 시작',
-        done: false,
-    },
-    {
-        date: 'D+2',
-        title: '산출물 제출 & 발표',
-        desc: '최종 결과물 제출 및 심사위원 발표',
-        done: false,
-    },
-    {
-        date: 'D+2',
-        title: '시상식',
-        desc: '최우수상·우수상·장려상 시상',
-        done: false,
-    },
-];
-
 const features = [
     {
         icon: '💡',
@@ -126,7 +93,7 @@ export default async function Home() {
                 ctaHref="/submit"
             />
             <main className="pt-20">
-                <StatusSection deadline="2026-06-29T23:59:00+09:00" />
+                <StatusSection deadline="2026-06-14T12:00:00+09:00" />
                 <NoticeSection notices={notices} />
 
                 {/* Stats */}
@@ -162,47 +129,6 @@ export default async function Home() {
                                 <p className="text-sm text-slate-500 leading-relaxed">{f.desc}</p>
                             </div>
                         ))}
-                    </div>
-                </section>
-
-                {/* Schedule */}
-                <section className="bg-slate-50 py-16 px-37.5">
-                    <div className="text-center mb-16">
-                        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">진행 일정</h2>
-                        <p className="text-slate-500 text-lg">해커톤 주요 일정을 확인하세요</p>
-                    </div>
-                    <div className="relative">
-                        {/* Line */}
-                        <div className="absolute left-6 top-0 bottom-0 w-px bg-slate-200 md:left-1/2" />
-                        <div className="space-y-10">
-                            {schedule.map((item, i) => (
-                                <div
-                                    key={i}
-                                    className={`relative flex items-start gap-6 md:gap-0 ${
-                                        i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-                                    }`}
-                                >
-                                    {/* Dot */}
-                                    <div className="absolute left-6 -translate-x-1/2 w-3 h-3 rounded-full bg-blue-600 border-2 border-white shadow md:left-1/2" />
-                                    {/* Card */}
-                                    <div
-                                        className={`ml-12 md:ml-0 w-full md:w-5/12 ${
-                                            i % 2 === 0 ? 'md:pr-12' : 'md:pl-12'
-                                        }`}
-                                    >
-                                        <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-                                            <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-full">
-                                                {item.date}
-                                            </span>
-                                            <h3 className="text-base font-bold text-slate-900 mt-3 mb-1">
-                                                {item.title}
-                                            </h3>
-                                            <p className="text-sm text-slate-500">{item.desc}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
                     </div>
                 </section>
 
