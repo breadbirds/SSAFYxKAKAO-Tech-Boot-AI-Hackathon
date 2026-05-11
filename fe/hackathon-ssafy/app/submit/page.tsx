@@ -1,10 +1,18 @@
 import Link from "next/link";
 
+interface SubmissionFile {
+  name: string;
+  url: string;
+  size: number;
+  content_type: string;
+}
+
 interface SubmissionItem {
   id: number;
   title: string;
   team_name: string;
   thumbnail_url: string | null;
+  files: SubmissionFile[];
   submitted_by: { id: number; name: string };
   created_at: string;
 }
@@ -24,6 +32,7 @@ const MOCK_SUBMISSIONS: PagedResponse = {
       title: "AI 기반 일정 관리 서비스",
       team_name: "팀 클로드",
       thumbnail_url: null,
+      files: [],
       submitted_by: { id: 1, name: "김철수" },
       created_at: "2026-05-01T09:00:00+09:00",
     },
@@ -32,6 +41,7 @@ const MOCK_SUBMISSIONS: PagedResponse = {
       title: "카카오 API 활용 맛집 추천 앱",
       team_name: "팀 맛있다",
       thumbnail_url: null,
+      files: [],
       submitted_by: { id: 2, name: "이영희" },
       created_at: "2026-05-02T10:00:00+09:00",
     },
@@ -40,6 +50,7 @@ const MOCK_SUBMISSIONS: PagedResponse = {
       title: "실시간 협업 코드 에디터",
       team_name: "팀 코딩왕",
       thumbnail_url: null,
+      files: [],
       submitted_by: { id: 3, name: "박민준" },
       created_at: "2026-05-03T11:00:00+09:00",
     },
@@ -104,19 +115,24 @@ export default async function SubmitPage({
               {data.items.map((item) => (
                 <Link key={item.id} href={`/submit/${item.id}`} className="group flex flex-col">
                   {/* Thumbnail */}
-                  <div className="rounded-2xl overflow-hidden aspect-364/218 mb-4">
-                    {item.thumbnail_url ? (
-                      <img
-                        src={item.thumbnail_url}
-                        alt={item.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
-                        <img src="/favicon-2.png" alt="" className="w-24 h-24 object-contain" />
+                  {(() => {
+                    const imgUrl = item.thumbnail_url ?? item.files.find((f) => f.content_type.startsWith("image/"))?.url ?? null;
+                    return (
+                      <div className="rounded-2xl overflow-hidden aspect-364/218 mb-4">
+                        {imgUrl ? (
+                          <img
+                            src={imgUrl}
+                            alt={item.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
+                            <img src="/favicon-2.png" alt="" className="w-24 h-24 object-contain" />
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
+                    );
+                  })()}
                   {/* Text */}
                   <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 mb-1">
                     {item.title}
