@@ -37,6 +37,7 @@ class NoticeListItem(BaseModel):
     id: int = Field(description="공지사항 ID")
     title: str = Field(description="공지사항 제목")
     is_pinned: bool = Field(description="상단 고정 여부")
+    files: list[FileAttachment] = Field(default_factory=list, description="첨부 파일 목록")
     created_by: AuthorSchema = Field(validation_alias="creator", description="작성자 정보")
     created_at: datetime = Field(description="작성 시각")
     updated_at: datetime = Field(description="마지막 수정 시각")
@@ -58,7 +59,6 @@ class NoticeListItem(BaseModel):
 
 class NoticeDetail(NoticeListItem):
     content: str = Field(description="공지사항 본문 (HTML)")
-    files: list[FileAttachment] = Field(default_factory=list, description="첨부 파일 목록")
 
     model_config = ConfigDict(
         from_attributes=True,
