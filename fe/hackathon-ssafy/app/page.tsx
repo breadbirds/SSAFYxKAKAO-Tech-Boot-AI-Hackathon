@@ -4,6 +4,7 @@ import HeroSection from './components/HeroSection';
 import NoticeSection, { type Notice } from './components/NoticeSection';
 import StatusSection from './components/StatusSection';
 import OrganizersSection from './components/OrganizersSection';
+import BenefitsSection from './components/BenefitsSection';
 import Footer from './components/Footer';
 import { serverBaseUrl } from '@/lib/server-url';
 
@@ -62,28 +63,6 @@ const stats = [
     { value: '3', label: '시상 부문' },
 ];
 
-const features = [
-    {
-        icon: '💡',
-        title: '혁신적인 아이디어',
-        desc: '실생활 문제를 해결하는 창의적인 기술 솔루션을 개발하세요.',
-    },
-    {
-        icon: '🤝',
-        title: '전문가 멘토링',
-        desc: 'SSAFY와 KakaoTech 현직 개발자들의 실시간 멘토링을 받을 수 있습니다.',
-    },
-    {
-        icon: '🏆',
-        title: '풍성한 시상',
-        desc: '최우수팀에게는 상금과 함께 채용 연계 혜택이 제공됩니다.',
-    },
-    {
-        icon: '🚀',
-        title: '인프라 지원',
-        desc: 'AWS·카카오 클라우드 크레딧 및 개발 도구를 무상으로 지원합니다.',
-    },
-];
 
 export default async function Home() {
     const notices = await getNotices();
@@ -113,31 +92,7 @@ export default async function Home() {
                     </div>
                 </section>
 
-                {/* Features */}
-                <section className="bg-white py-16">
-                    <div className="site-container">
-                        <div className="text-center mb-16">
-                            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">왜 이 해커톤인가요?</h2>
-                            <p className="text-slate-500 text-lg max-w-xl mx-auto">
-                                SSAFY와 KakaoTech가 함께 만드는 특별한 개발자 경험
-                            </p>
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                            {features.map((f) => (
-                                <div
-                                    key={f.title}
-                                    className="p-6 rounded-2xl bg-slate-50 hover:bg-blue-50 hover:shadow-md transition-all group"
-                                >
-                                    <div className="text-4xl mb-4">{f.icon}</div>
-                                    <h3 className="text-base font-bold text-slate-900 mb-2 group-hover:text-blue-700">
-                                        {f.title}
-                                    </h3>
-                                    <p className="text-sm text-slate-500 leading-relaxed">{f.desc}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                <BenefitsSection />
 
                 <OrganizersSection />
 
