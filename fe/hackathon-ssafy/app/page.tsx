@@ -12,6 +12,7 @@ interface NoticeItem {
     title: string;
     is_pinned: boolean;
     created_at: string;
+    thumbnail_url?: string | null;
 }
 
 interface PagedResponse {
@@ -19,11 +20,11 @@ interface PagedResponse {
 }
 
 const MOCK_NOTICES: Notice[] = [
-    { date: '05.18', title: '킥오프 라이브 — 06.27 09:00 KST 송출 안내', badge: '필독' },
-    { date: '05.22', title: '출제 트랙 v1.2 — Multimodal Agent 트랙 신설' },
-    { date: '05.25', title: '참가 신청서 첨부 양식 변경 — PDF 포트폴리오 권장' },
-    { date: '05.27', title: '법적 동의서(데이터셋 이용 약관) 제출 마감 안내' },
-    { date: '06.01', title: '참가자 굿즈 디자인 공개 — 스티커팩 · 후드 · ID 카드' },
+    { id: 1, date: '05.18', title: '[공지] 킥오프 라이브 — 06.27 09:00 KST 송출 안내', badge: '필독' },
+    { id: 2, date: '05.22', title: '[안내] 출제 트랙 v1.2 — Multimodal Agent 트랙 신설' },
+    { id: 3, date: '05.25', title: '[안내] 참가 신청서 첨부 양식 변경 — PDF 포트폴리오 권장' },
+    { id: 4, date: '05.27', title: '[안내] 법적 동의서(데이터셋 이용 약관) 제출 마감 안내' },
+    { id: 5, date: '06.01', title: '[안내] 참가자 굿즈 디자인 공개 — 스티커팩 · 후드 · ID 카드' },
 ];
 
 function formatDate(iso: string): string {
@@ -43,9 +44,11 @@ async function getNotices(): Promise<Notice[]> {
         const data: PagedResponse = await res.json();
         if (!data.items?.length) return MOCK_NOTICES;
         return data.items.map((n) => ({
+            id: n.id,
             title: n.title,
             date: formatDate(n.created_at),
             badge: n.is_pinned ? '필독' : undefined,
+            thumbnail_url: n.thumbnail_url ?? null,
         }));
     } catch {
         return MOCK_NOTICES;

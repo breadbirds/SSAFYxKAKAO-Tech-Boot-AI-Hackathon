@@ -28,11 +28,9 @@ export default function StatusSection({ deadline }: StatusSectionProps) {
     const pad = (v: number) => String(v).padStart(2, '0');
 
     return (
-        <section className="bg-white py-16 px-6 text-center border-b border-[#e5e7eb]">
+        <section className="bg-white pb-20 px-6 text-center border-b border-[#e5e7eb]">
             <FadeIn>
-                <p className="text-[22px] font-bold tracking-[-0.01em] text-[#061E91] mb-6">
-                    제출 마감까지
-                </p>
+                <p className="text-[22px] font-bold tracking-[-0.01em] text-[#061E91] mb-6">제출 마감까지</p>
             </FadeIn>
 
             <FadeIn delay={100}>
@@ -55,7 +53,6 @@ export default function StatusSection({ deadline }: StatusSectionProps) {
                     <span suppressHydrationWarning>{pad(time.s)}</span>
                 </div>
             </FadeIn>
-
         </section>
     );
 }

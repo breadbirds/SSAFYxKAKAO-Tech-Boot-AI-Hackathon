@@ -2,79 +2,106 @@ import Link from 'next/link';
 import FadeIn from './FadeIn';
 
 export interface Notice {
+    id?: number;
     title: string;
     date: string;
     badge?: string;
+    thumbnail_url?: string | null;
 }
 
 export interface NoticeSectionProps {
     notices: Notice[];
 }
 
+function SplitTitle({ title, badgeClass, textClass }: { title: string; badgeClass: string; textClass: string }) {
+    const match = title.match(/^(\[.*?\])\s*(.*)/);
+    if (!match) return <span className={textClass}>{title}</span>;
+    return (
+        <>
+            <span className={badgeClass}>{match[1]} </span>
+            <span className={textClass}>{match[2]}</span>
+        </>
+    );
+}
+
 export default function NoticeSection({ notices }: NoticeSectionProps) {
-    const pinned = notices.find((n) => n.badge) ?? notices[0];
+    const featured = notices[0] ?? null;
+    const list = notices.slice(0, 4);
 
     return (
-        <section className="bg-white py-16 px-37.5">
-            <div>
+        <section className="bg-[#00001E] py-16 px-37.5">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+                {/* Left: 공지사항 */}
                 <FadeIn>
-                    <h2 className="text-[2rem] font-bold leading-12 tracking-[-0.025rem] text-gray-900 mb-14">공지사항</h2>
+                    <div className="flex items-center justify-between mb-8">
+                        <h2 className="text-[22px] font-bold text-white">공지사항</h2>
+                        <Link href="/notice" className="text-sm text-[#8a93b8] hover:text-white transition-colors">
+                            더보기 +
+                        </Link>
+                    </div>
+                    <div>
+                        {list.map((n, i) => (
+                            <Link
+                                key={i}
+                                href={n.id ? `/notice/${n.id}` : '/notice'}
+                                className="group block border-t border-[rgba(150,170,255,0.15)] py-4"
+                            >
+                                <p className="font-mono text-[12px] text-[#8a93b8] mb-1.5">{n.date}</p>
+                                <div className="flex items-center justify-between gap-3">
+                                    <span className="text-[15px] leading-snug truncate">
+                                        <SplitTitle
+                                            title={n.title}
+                                            badgeClass="text-[#64D0FF]"
+                                            textClass="text-white/85 group-hover:text-white transition-colors"
+                                        />
+                                    </span>
+                                    <span className="text-[#8a93b8] text-base shrink-0">›</span>
+                                </div>
+                            </Link>
+                        ))}
+                        <div className="border-t border-[rgba(150,170,255,0.15)]" />
+                    </div>
                 </FadeIn>
 
-                <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-5 lg:gap-8 items-start">
-                    {/* Pinned card */}
-                    {pinned && (
-                        <FadeIn delay={100}>
-                            <div className="relative bg-[#00001E] rounded-[22px] p-8 min-h-72 flex flex-col justify-between overflow-hidden">
-                                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(100,130,255,0.12),transparent_60%)] pointer-events-none" />
-
-                                <div className="relative">
-                                    <div className="flex items-center gap-2 mb-5">
-                                        <span className="flex items-center gap-1.5 bg-white/10 text-white/80 text-xs font-semibold tracking-wide px-3 py-1.5 rounded-full">
-                                            <span className="w-1.5 h-1.5 rounded-full bg-[#FFF287]" />
-                                            PINNED · {pinned.badge ?? '필독'}
-                                        </span>
+                {/* Right: 새소식 */}
+                <FadeIn delay={150}>
+                    <div className="flex items-center justify-between mb-8">
+                        <h2 className="text-[22px] font-bold text-white">새소식</h2>
+                        <Link href="/notice" className="text-sm text-[#8a93b8] hover:text-white transition-colors">
+                            더보기 +
+                        </Link>
+                    </div>
+                    {featured && (
+                        <Link href={featured.id ? `/notice/${featured.id}` : '/notice'} className="group block">
+                            <div className="rounded-2xl overflow-hidden aspect-video mb-4 bg-[#e8eaef] flex items-center justify-center">
+                                {featured.thumbnail_url ? (
+                                    <img
+                                        src={featured.thumbnail_url}
+                                        alt={featured.title}
+                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                    />
+                                ) : (
+                                    <div className="flex flex-col items-center gap-2 text-[#aaa]">
+                                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                                            <circle cx="8.5" cy="8.5" r="1.5" />
+                                            <path d="m21 15-5-5L5 21" />
+                                        </svg>
+                                        <span className="text-xs">새소식 이미지 / 로고</span>
                                     </div>
-                                    <p className="text-xs text-white/40 font-mono mb-3">{pinned.date} · 운영팀</p>
-                                    <h3 className="text-2xl lg:text-[26px] font-bold text-white leading-snug">
-                                        {pinned.title}
-                                    </h3>
-                                </div>
-
-                                <div className="relative flex items-center justify-between mt-8">
-                                    <span className="text-xs font-mono text-white/40">D-31 · 마감까지</span>
-                                    <Link
-                                        href="/notice"
-                                        className="text-sm font-semibold text-white/70 hover:text-white transition-colors"
-                                    >
-                                        바로가기 →
-                                    </Link>
-                                </div>
+                                )}
                             </div>
-                        </FadeIn>
+                            <p className="font-mono text-[12px] text-[#8a93b8] mb-2">{featured.date}</p>
+                            <p className="text-[15px] leading-snug font-bold">
+                                <SplitTitle
+                                    title={featured.title}
+                                    badgeClass="text-[#64D0FF]"
+                                    textClass="text-white group-hover:text-white/80 transition-colors"
+                                />
+                            </p>
+                        </Link>
                     )}
-
-                    {/* Notice list */}
-                    <FadeIn delay={200}>
-                        <div className="divide-y divide-gray-100 ml-12.5 px-5 pb-5">
-                            {notices.slice(0, 5).map((n, i) => (
-                                <Link
-                                    key={i}
-                                    href="/notice"
-                                    className="flex items-center gap-4 py-4 px-2 -mx-2 rounded-lg hover:bg-gray-50 transition-colors group"
-                                >
-                                    <span className="w-12 shrink-0 text-sm text-gray-400 font-mono tabular-nums">
-                                        {n.date}
-                                    </span>
-                                    <span className="flex-1 text-[15px] text-gray-700 group-hover:text-gray-900 truncate transition-colors">
-                                        {n.title}
-                                    </span>
-                                    {n.badge && <span className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />}
-                                </Link>
-                            ))}
-                        </div>
-                    </FadeIn>
-                </div>
+                </FadeIn>
             </div>
         </section>
     );
