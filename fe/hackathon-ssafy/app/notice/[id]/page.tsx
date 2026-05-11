@@ -3,11 +3,25 @@ import Link from "next/link";
 import { NoticeItemActions } from "../components/OperatorActions";
 import { serverBaseUrl } from "@/lib/server-url";
 
+interface FileAttachment {
+  name: string;
+  url: string;
+  size: number;
+  content_type: string;
+}
+
+function formatFileSize(bytes: number) {
+  if (bytes < 1024) return `${bytes}B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)}KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)}MB`;
+}
+
 interface NoticeDetail {
   id: number;
   title: string;
   is_pinned: boolean;
   content: string;
+  files: FileAttachment[];
   created_by: { id: number; name: string };
   created_at: string;
   updated_at: string;
@@ -67,6 +81,31 @@ export default async function NoticeDetailPage({
             className="text-slate-700 leading-relaxed [&_p]:mb-4 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:mt-6 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_li]:mb-1 [&_a]:text-blue-600 [&_a]:underline [&_strong]:font-semibold"
             dangerouslySetInnerHTML={{ __html: notice.content }}
           />
+
+          {notice.files.length > 0 && (
+            <div className="mt-10 pt-8 border-t border-slate-100">
+              <h2 className="text-sm font-semibold text-slate-500 mb-3">첨부 파일</h2>
+              <ul className="space-y-2">
+                {notice.files.map((file, i) => (
+                  <li key={i}>
+                    <a
+                      href={file.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between bg-slate-50 hover:bg-slate-100 px-4 py-3 rounded-xl transition-colors group"
+                    >
+                      <span className="text-sm text-slate-700 truncate group-hover:text-blue-600 transition-colors">
+                        {file.name}
+                      </span>
+                      <span className="text-xs text-slate-400 ml-4 shrink-0">
+                        {formatFileSize(file.size)}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </main>
     </>
