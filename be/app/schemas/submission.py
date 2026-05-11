@@ -45,6 +45,7 @@ class SubmissionListItem(BaseModel):
     title: str = Field(description="제출물 제목")
     team_name: str = Field(description="팀 이름")
     thumbnail_url: str | None = Field(default=None, description="대표 썸네일 URL. 별도로 설정하지 않으면 null입니다.")
+    files: list[FileAttachment] = Field(default_factory=list, description="첨부 파일 목록")
     submitted_by: AuthorSchema = Field(validation_alias="submitter", description="제출자 정보")
     created_at: datetime = Field(description="제출 시각")
     model_config = ConfigDict(
@@ -66,7 +67,6 @@ class SubmissionListItem(BaseModel):
 class SubmissionDetail(SubmissionListItem):
     description: str | None = Field(description="제출물 설명")
     service_url: str | None = Field(description="배포된 서비스 URL")
-    files: list[FileAttachment] = Field(description="첨부 파일 목록")
     updated_at: datetime = Field(description="마지막 수정 시각")
 
     model_config = ConfigDict(
