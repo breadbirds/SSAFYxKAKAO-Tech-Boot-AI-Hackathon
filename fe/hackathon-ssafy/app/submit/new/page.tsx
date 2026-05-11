@@ -23,9 +23,9 @@ export default function SubmitNewPage() {
   }, [isPending, user, router]);
 
   function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    if (e.target.files) {
-      setFiles(Array.from(e.target.files));
-    }
+    const selected = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    if (selected.length) setFiles((prev) => [...prev, ...selected]);
   }
 
   function removeFile(index: number) {

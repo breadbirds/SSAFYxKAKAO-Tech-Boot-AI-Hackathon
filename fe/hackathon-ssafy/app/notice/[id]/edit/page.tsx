@@ -58,10 +58,9 @@ export default function NoticeEditPage() {
   }
 
   function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    if (e.target.files) {
-      setNewFiles((prev) => [...prev, ...Array.from(e.target.files!)]);
-      e.target.value = "";
-    }
+    const selected = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    if (selected.length) setNewFiles((prev) => [...prev, ...selected]);
   }
 
   function removeNewFile(index: number) {
