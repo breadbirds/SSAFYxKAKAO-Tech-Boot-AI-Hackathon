@@ -32,7 +32,7 @@ export default function NoticeWritePage() {
     setFiles((prev) => prev.filter((_, i) => i !== index));
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.SyntheticEvent) {
     e.preventDefault();
     setSubmitting(true);
     setError(null);
@@ -54,8 +54,13 @@ export default function NoticeWritePage() {
       router.push("/notice");
     } catch (err: unknown) {
       const status = (err as { response?: { status: number } })?.response?.status;
-      if (status === 413) setError("파일 크기가 너무 큽니다.");
-      else setError("등록에 실패했습니다. 다시 시도해주세요.");
+      if (status === 413) {
+        setError("파일 크기가 너무 큽니다.");
+      } else if (status === 401 || status === 403) {
+        setError("등록 권한이 없습니다.");
+      } else {
+        setError("등록에 실패했습니다. 다시 시도해주세요.");
+      }
     } finally {
       setSubmitting(false);
     }
