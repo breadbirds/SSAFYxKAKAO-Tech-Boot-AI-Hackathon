@@ -112,29 +112,29 @@ export default async function NoticePage({
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {data.items.map((notice) => (
-                <Link key={notice.id} href={`/notice/${notice.id}`} className="group flex flex-col p-3 -m-3 rounded-2xl transition-colors hover:bg-slate-50">
-                  {/* Thumbnail */}
-                  {(() => {
-                    const imgUrl = notice.thumbnail_url ?? notice.files.find((f) => f.content_type.startsWith("image/"))?.url ?? null;
-                    return (
-                      <div className="rounded-2xl overflow-hidden aspect-364/218 mb-4">
-                        {imgUrl ? (
-                          <img
-                            src={imgUrl}
-                            alt={notice.title}
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
-                            <img src="/favicon-1.png" alt="" className="w-24 h-24 object-contain" />
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })()}
-                  {/* Text */}
-                  <div className="flex flex-col gap-2 px-2">
-                    <div>
+                <div key={notice.id} className="group flex flex-col p-3 -m-3 rounded-2xl transition-colors hover:bg-slate-50">
+                  <Link href={`/notice/${notice.id}`} className="flex flex-col">
+                    {/* Thumbnail */}
+                    {(() => {
+                      const imgUrl = notice.thumbnail_url ?? notice.files.find((f) => f.content_type.startsWith("image/"))?.url ?? null;
+                      return (
+                        <div className="rounded-2xl overflow-hidden aspect-364/218 mb-4">
+                          {imgUrl ? (
+                            <img
+                              src={imgUrl}
+                              alt={notice.title}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
+                              <img src="/favicon-1.png" alt="" className="w-24 h-24 object-contain" />
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
+                    {/* Text */}
+                    <div className="px-2 mb-2">
                       <div className="flex items-center justify-between gap-2 mb-1.5">
                         <p className="text-sm text-slate-400">
                           {new Date(notice.created_at).toLocaleDateString("ko-KR")} · {notice.created_by.name}
@@ -147,11 +147,11 @@ export default async function NoticePage({
                         {notice.title}
                       </h3>
                     </div>
-                    <div className="flex justify-end">
-                      <NoticeItemActions noticeId={notice.id} />
-                    </div>
+                  </Link>
+                  <div className="flex justify-end px-2">
+                    <NoticeItemActions noticeId={notice.id} redirectTo="/notice" />
                   </div>
-                </Link>
+                </div>
               ))}
             </div>
           )}
