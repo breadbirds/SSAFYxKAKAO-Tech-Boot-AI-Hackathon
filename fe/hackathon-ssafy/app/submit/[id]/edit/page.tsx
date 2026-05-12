@@ -164,7 +164,7 @@ export default function SubmissionEditPage() {
               <MarkdownEditor
                 value={description}
                 onChange={setDescription}
-                rows={8}
+                rows={12}
                 placeholder="프로젝트 설명을 입력하세요"
               />
             </div>
