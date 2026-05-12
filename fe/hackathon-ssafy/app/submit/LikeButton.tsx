@@ -31,7 +31,10 @@ export function LikeButton({
   const count = data?.count ?? 0;
 
   const { mutate, isPending } = useMutation({
-    mutationFn: () => api.post(`/api/v1/submissions/${submissionId}/likes`),
+    mutationFn: () =>
+      api.post(`/api/v1/submissions/${submissionId}/likes`, undefined, {
+        headers: { "Idempotency-Key": crypto.randomUUID() },
+      }),
     onMutate: async () => {
       await queryClient.cancelQueries({ queryKey: ["likes", submissionId] });
       const prev = queryClient.getQueryData<LikeStatus>(["likes", submissionId]);
