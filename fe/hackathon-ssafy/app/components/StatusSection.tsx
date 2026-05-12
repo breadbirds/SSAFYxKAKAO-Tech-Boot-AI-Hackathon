@@ -41,10 +41,10 @@ export default function StatusSection({ deadline }: StatusSectionProps) {
                 >
                     <span>
                         <span className="text-[#061E91]">D-</span>
-                        <span suppressHydrationWarning>{time.d}</span>
+                        <span className="text-[#061E91]" suppressHydrationWarning>{time.d}</span>
                     </span>
                     <span
-                        className="inline-block w-px h-10 md:h-14 bg-[#e5e7eb] -translate-y-1 mx-1"
+                        className="self-center inline-block w-px h-10 md:h-14 bg-[#e5e7eb] mx-1"
                         aria-hidden="true"
                     />
                     <span suppressHydrationWarning>{pad(time.h)}</span>
