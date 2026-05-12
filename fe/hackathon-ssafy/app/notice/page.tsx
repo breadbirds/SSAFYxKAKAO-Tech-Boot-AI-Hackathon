@@ -133,8 +133,8 @@ export default async function NoticePage({
                     );
                   })()}
                   {/* Text */}
-                  <div className="flex items-start justify-between gap-2 px-2">
-                    <div className="flex-1">
+                  <div className="flex flex-col gap-2 px-2">
+                    <div>
                       <div className="flex items-center justify-between gap-2 mb-1.5">
                         <p className="text-sm text-slate-400">
                           {new Date(notice.created_at).toLocaleDateString("ko-KR")} · {notice.created_by.name}
@@ -147,7 +147,9 @@ export default async function NoticePage({
                         {notice.title}
                       </h3>
                     </div>
-                    <NoticeItemActions noticeId={notice.id} />
+                    <div className="flex justify-end">
+                      <NoticeItemActions noticeId={notice.id} />
+                    </div>
                   </div>
                 </Link>
               ))}
