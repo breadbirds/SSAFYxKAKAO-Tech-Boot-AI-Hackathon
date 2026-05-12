@@ -135,13 +135,15 @@ app.add_middleware(
 # Logging → RateLimit → Idempotency
 setup_middleware(app)
 
-from app.models import User, Notice, Submission  # noqa: F401 — populate SQLAlchemy mapper registry
-from app.api.v1 import auth, health, notices, submissions
+from app.models import User, Notice, Submission, Like, Question  # noqa: F401 — populate SQLAlchemy mapper registry
+from app.api.v1 import auth, health, likes, notices, questions, submissions
 
 app.include_router(health.router,      prefix="/api/v1")
 app.include_router(auth.router,        prefix="/api/v1/auth")
 app.include_router(notices.router,     prefix="/api/v1/notices")
 app.include_router(submissions.router, prefix="/api/v1/submissions")
+app.include_router(likes.router,       prefix="/api/v1/submissions")
+app.include_router(questions.router,   prefix="/api/v1/submissions")
 
 # S3 미설정 시 로컬 업로드 디렉토리를 정적 파일로 서빙
 _upload_dir = Path(settings.UPLOAD_DIR)
