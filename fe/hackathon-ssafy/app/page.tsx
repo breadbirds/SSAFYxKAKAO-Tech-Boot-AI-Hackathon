@@ -5,6 +5,7 @@ import NoticeSection, { type Notice } from './components/NoticeSection';
 import StatusSection from './components/StatusSection';
 import OrganizersSection from './components/OrganizersSection';
 import BenefitsSection from './components/BenefitsSection';
+import ScheduleSection from './components/ScheduleSection';
 import Footer from './components/Footer';
 import { serverBaseUrl } from '@/lib/server-url';
 
@@ -84,6 +85,7 @@ export default async function Home() {
             <main className="pt-20 grow">
                 <StatusSection deadline="2026-06-14T12:00:00+09:00" />
                 <NoticeSection notices={notices} />
+                <ScheduleSection />
 
                 {/* Stats */}
                 <section className="bg-slate-50 py-16">
