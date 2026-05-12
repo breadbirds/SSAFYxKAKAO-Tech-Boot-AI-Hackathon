@@ -97,7 +97,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                         {featured && (
                             <Link
                                 href={featured.id ? `/notice/${featured.id}` : '/notice'}
-                                className="group relative flex flex-col flex-1 min-h-0 rounded-2xl overflow-hidden"
+                                className="group relative flex flex-col flex-1 min-h-56 lg:min-h-0 rounded-2xl overflow-hidden"
                             >
                                 {featured.thumbnail_url ? (
                                     <img
