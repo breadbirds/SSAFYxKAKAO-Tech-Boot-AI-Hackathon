@@ -84,8 +84,8 @@ export default async function NoticeDetailPage({
 
   return (
     <>
-    <main className="pt-20 bg-white grow">
-      <div className="max-w-2xl mx-auto px-6 py-16">
+    <main className="pt-20 bg-white grow flex flex-col">
+      <div className="max-w-2xl w-full mx-auto px-6 py-16 flex flex-col grow">
         <Link
           href="/notice"
           className="inline-block text-sm text-slate-400 hover:text-blue-600 transition-colors"
@@ -161,7 +161,7 @@ export default async function NoticeDetailPage({
 
         {/* 이전글 / 다음글 */}
         {(adjacent.prev || adjacent.next) && (
-          <div className="pt-10 grid grid-cols-2 gap-4">
+          <div className="mt-auto pt-10 grid grid-cols-2 gap-4">
             {adjacent.prev ? (
               <Link
                 href={`/notice/${adjacent.prev.id}`}

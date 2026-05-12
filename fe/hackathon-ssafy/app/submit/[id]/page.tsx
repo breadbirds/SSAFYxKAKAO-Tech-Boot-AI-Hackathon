@@ -56,8 +56,8 @@ export default async function SubmissionDetailPage({
 
   return (
     <>
-    <main className="pt-20 bg-white grow">
-      <div className="max-w-2xl mx-auto px-6 py-16">
+    <main className="pt-20 bg-white grow flex flex-col">
+      <div className="max-w-2xl w-full mx-auto px-6 py-16 flex flex-col grow">
         <Link
           href="/submit"
           className="inline-block text-sm text-slate-400 hover:text-blue-600 transition-colors"
@@ -108,7 +108,7 @@ export default async function SubmissionDetailPage({
 
         {/* 서비스 URL + 첨부 파일 */}
         {(submission.service_url || submission.files.length > 0) && (
-          <div className="border-t border-slate-100 pt-8 space-y-8">
+          <div className="mt-auto border-t border-slate-100 pt-8 space-y-8">
             {submission.service_url && (
               <div>
                 <h2 className="text-sm font-semibold text-slate-700 mb-4">서비스 URL</h2>
