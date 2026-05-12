@@ -5,6 +5,7 @@ import { useRouter, useParams } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth";
 import api from "@/lib/axios";
+import { MarkdownEditor } from "@/app/components/MarkdownEditor";
 
 interface FileAttachment {
   name: string;
@@ -160,12 +161,11 @@ export default function SubmissionEditPage() {
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-2">내용</label>
-              <textarea
+              <MarkdownEditor
                 value={description}
-                onChange={(e) => setDescription(e.target.value)}
+                onChange={setDescription}
                 rows={8}
                 placeholder="프로젝트 설명을 입력하세요"
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"
               />
             </div>
 

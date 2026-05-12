@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth";
 import api from "@/lib/axios";
+import { MarkdownEditor } from "@/app/components/MarkdownEditor";
 
 export default function NoticeWritePage() {
   const { data: user, isPending } = useAuth();
@@ -94,13 +95,12 @@ export default function NoticeWritePage() {
               <label className="block text-sm font-medium text-slate-700 mb-2">
                 내용 <span className="text-red-400">*</span>
               </label>
-              <textarea
+              <MarkdownEditor
                 required
                 value={content}
-                onChange={(e) => setContent(e.target.value)}
+                onChange={setContent}
                 rows={12}
                 placeholder="공지 내용을 입력하세요"
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"
               />
             </div>
             <div className="flex items-center gap-3">

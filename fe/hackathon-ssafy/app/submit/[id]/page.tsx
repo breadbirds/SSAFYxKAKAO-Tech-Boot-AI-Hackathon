@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { SubmissionActions } from '../components/SubmissionActions';
 import { LikeButton } from '../LikeButton';
 import Footer from '@/app/components/Footer';
+import { MarkdownContent } from '@/app/components/MarkdownContent';
 
 interface FileAttachment {
     name: string;
@@ -98,8 +99,8 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
 
                     {/* 설명 */}
                     {submission.description && (
-                        <div className="text-slate-700 leading-relaxed whitespace-pre-wrap mb-10">
-                            {submission.description}
+                        <div className="mb-10">
+                            <MarkdownContent content={submission.description} />
                         </div>
                     )}
 

@@ -4,6 +4,7 @@ import { NoticeItemActions } from "../components/OperatorActions";
 import { serverBaseUrl } from "@/lib/server-url";
 import Footer from "@/app/components/Footer";
 import { NoticeBadge } from "@/app/components/NoticeBadge";
+import { MarkdownContent } from "@/app/components/MarkdownContent";
 
 interface FileAttachment {
   name: string;
@@ -127,10 +128,7 @@ export default async function NoticeDetailPage({
         })()}
 
         {/* 본문 */}
-        <div
-          className="text-slate-700 leading-relaxed [&_p]:mb-4 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:mt-6 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_li]:mb-1 [&_a]:text-blue-600 [&_a]:underline [&_strong]:font-semibold"
-          dangerouslySetInnerHTML={{ __html: notice.content }}
-        />
+        <MarkdownContent content={notice.content} />
 
         {/* 첨부 파일 */}
         {notice.files.length > 0 && (
