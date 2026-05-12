@@ -86,19 +86,22 @@ export default async function NoticeDetailPage({
     <>
     <main className="pt-20 bg-white grow flex flex-col">
       <div className="max-w-3xl w-full mx-auto px-6 py-16 flex flex-col grow">
-        <Link
-          href="/notice"
-          className="self-start text-sm text-slate-500 px-3 py-1.5 rounded-lg transition-colors hover:bg-slate-100"
-        >
-          ← 공지사항 목록
-        </Link>
+        <div className="flex items-center justify-between">
+          <Link
+            href="/notice"
+            className="text-sm text-slate-500 px-3 py-2.5 rounded-lg transition-colors hover:bg-slate-100"
+          >
+            ← 공지사항 목록
+          </Link>
+          <NoticeItemActions noticeId={notice.id} redirectTo="/notice" />
+        </div>
 
         {/* 중앙 정렬 헤더 */}
         <header className="mt-8 mb-10 text-center relative">
           {notice.is_pinned && (
-            <div className="absolute top-0 right-0">
-              <span className="inline-block text-xs font-semibold text-[#B8A800] bg-[#FFF287]/20 px-3 py-1 rounded-full">
-                📌 고정
+            <div className="absolute bottom-0 right-0">
+              <span className="inline-block text-xs font-semibold text-[#FFA0C3] bg-[#FFA0C3]/15 px-3 py-1 rounded-full">
+                중요
               </span>
             </div>
           )}
@@ -109,9 +112,6 @@ export default async function NoticeDetailPage({
             <span>{notice.created_by.name}</span>
             <span>·</span>
             <span>{formattedDate}</span>
-          </div>
-          <div className="flex justify-center mt-4">
-            <NoticeItemActions noticeId={notice.id} redirectTo="/notice" />
           </div>
         </header>
 

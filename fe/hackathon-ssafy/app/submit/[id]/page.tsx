@@ -55,12 +55,19 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
         <>
             <main className="pt-20 bg-white grow flex flex-col">
                 <div className="max-w-3xl w-full mx-auto px-6 py-16 flex flex-col grow">
-                    <Link
-                        href="/submit"
-                        className="self-start text-sm text-slate-500 px-4 py-2.5 rounded-lg transition-colors hover:bg-slate-100"
-                    >
-                        ← 산출물 목록
-                    </Link>
+                    <div className="flex items-center justify-between">
+                        <Link
+                            href="/submit"
+                            className="text-sm text-slate-500 px-4 py-2.5 rounded-lg transition-colors hover:bg-slate-100"
+                        >
+                            ← 산출물 목록
+                        </Link>
+                        <SubmissionActions
+                            submissionId={submission.id}
+                            submittedById={submission.submitted_by.id}
+                            redirectTo="/submit"
+                        />
+                    </div>
 
                     {/* 중앙 정렬 헤더 */}
                     <header className="mt-8 mb-10 text-center">
@@ -74,13 +81,6 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                             <div className="absolute right-0">
                                 <LikeButton submissionId={submission.id} showCount />
                             </div>
-                        </div>
-                        <div className="flex justify-center mt-3">
-                            <SubmissionActions
-                                submissionId={submission.id}
-                                submittedById={submission.submitted_by.id}
-                                redirectTo="/submit"
-                            />
                         </div>
                     </header>
 
