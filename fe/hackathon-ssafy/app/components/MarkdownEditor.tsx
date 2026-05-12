@@ -13,7 +13,7 @@ interface MarkdownEditorProps {
 export function MarkdownEditor({ value, onChange, placeholder, required }: MarkdownEditorProps) {
     const [tab, setTab] = useState<'write' | 'preview'>('write');
 
-    const areaStyle = { height: '480px', resize: 'none' as const };
+    const areaStyle = { height: '600px', resize: 'none' as const };
 
     return (
         <div className="rounded-xl border border-slate-200 focus-within:ring-2 focus-within:ring-blue-500">
@@ -53,7 +53,7 @@ export function MarkdownEditor({ value, onChange, placeholder, required }: Markd
                 }`}
             />
             {tab === 'preview' && (
-                <div style={areaStyle} className="px-4 py-3 overflow-y-auto rounded-b-xl">
+                <div style={areaStyle} className="px-4 py-3 overflow-y-auto overflow-x-hidden rounded-b-xl">
                     {value ? (
                         <MarkdownContent content={value} />
                     ) : (
