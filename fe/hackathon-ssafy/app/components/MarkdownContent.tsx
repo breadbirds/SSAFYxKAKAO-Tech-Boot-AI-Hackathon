@@ -1,8 +1,21 @@
 'use client';
 
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+
+const wrapStyle: CSSProperties = {
+  minWidth: 0,
+  maxWidth: "100%",
+  overflowWrap: "anywhere",
+  wordBreak: "break-word",
+  whiteSpace: "normal",
+};
+
+const linkStyle: CSSProperties = {
+  ...wrapStyle,
+  wordBreak: "break-all",
+};
 
 function renderBreakableText(value: ReactNode): ReactNode {
   if (typeof value !== "string") return value;
@@ -28,12 +41,18 @@ function renderBreakableChildren(children: ReactNode): ReactNode {
 }
 
 const components: Components = {
+  p(props) {
+    const { node, style, ...paragraphProps } = props;
+    void node;
+
+    return <p {...paragraphProps} style={{ ...wrapStyle, ...style }} />;
+  },
   a(props) {
-    const { node, children, ...anchorProps } = props;
+    const { node, children, style, ...anchorProps } = props;
     void node;
 
     return (
-      <a {...anchorProps}>
+      <a {...anchorProps} style={{ ...linkStyle, ...style }}>
         {renderBreakableChildren(children)}
       </a>
     );
@@ -42,7 +61,7 @@ const components: Components = {
 
 export function MarkdownContent({ content }: { content: string }) {
   return (
-    <div className="markdown-content">
+    <div className="markdown-content" style={wrapStyle}>
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
         {content}
       </ReactMarkdown>
