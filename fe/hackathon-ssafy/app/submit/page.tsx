@@ -137,17 +137,15 @@ export default async function SubmitPage({
                     </Link>
                     {/* Title + 좋아요 */}
                     <div className="px-2">
-                      <div className="flex items-start justify-between gap-2 mb-1">
-                        <Link href={`/submit/${item.id}`} className="flex-1 min-w-0">
-                          <h3 className="text-lg font-bold text-slate-900 line-clamp-2">
-                            {item.title}
-                          </h3>
-                        </Link>
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <p className="text-sm text-slate-400">{item.team_name}</p>
                         <LikeButton submissionId={item.id} />
                       </div>
-                      <p className="text-xs text-slate-400">
-                        {item.team_name} · {new Date(item.created_at).toLocaleDateString("ko-KR")}
-                      </p>
+                      <Link href={`/submit/${item.id}`} className="block">
+                        <h3 className="text-lg font-bold text-slate-900 line-clamp-2">
+                          {item.title}
+                        </h3>
+                      </Link>
                     </div>
                   </div>
                 );

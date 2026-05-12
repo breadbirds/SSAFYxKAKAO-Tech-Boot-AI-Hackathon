@@ -135,17 +135,17 @@ export default async function NoticePage({
                   {/* Text */}
                   <div className="flex items-start justify-between gap-2 px-2">
                     <div className="flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-lg font-bold text-slate-900 line-clamp-2">
-                          {notice.title}
-                        </h3>
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <p className="text-sm text-slate-400">
+                          {new Date(notice.created_at).toLocaleDateString("ko-KR")} · {notice.created_by.name}
+                        </p>
                         {notice.is_pinned && (
-                          <NoticeBadge className="text-xs px-2 py-0.5 shrink-0">고정</NoticeBadge>
+                          <NoticeBadge className="text-xs px-2 py-0.5 shrink-0">중요</NoticeBadge>
                         )}
                       </div>
-                      <p className="text-xs text-slate-400 mt-1.5">
-                        {notice.created_by.name} · {new Date(notice.created_at).toLocaleDateString("ko-KR")}
-                      </p>
+                      <h3 className="text-lg font-bold text-slate-900 line-clamp-2">
+                        {notice.title}
+                      </h3>
                     </div>
                     <NoticeItemActions noticeId={notice.id} />
                   </div>
