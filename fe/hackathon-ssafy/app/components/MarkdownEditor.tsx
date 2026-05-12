@@ -16,7 +16,7 @@ export function MarkdownEditor({ value, onChange, placeholder, required, rows = 
 
     return (
         <div className="rounded-xl border border-slate-200 focus-within:ring-2 focus-within:ring-blue-500">
-            <div className="flex border-b border-slate-200 bg-slate-50 rounded-t-xl">
+            <div className="flex border-b border-slate-200 bg-slate-50 rounded-t-xl overflow-hidden">
                 <button
                     type="button"
                     onClick={() => setTab('write')}
