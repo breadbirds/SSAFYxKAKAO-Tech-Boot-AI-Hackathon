@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { NoticeItemActions } from "../components/OperatorActions";
 import { serverBaseUrl } from "@/lib/server-url";
+import Footer from "@/app/components/Footer";
 
 interface FileAttachment {
   name: string;
@@ -82,8 +83,9 @@ export default async function NoticeDetailPage({
   );
 
   return (
-    <main className="pt-16 min-h-screen bg-white">
-      <div className="max-w-2xl mx-auto px-6 py-12">
+    <>
+    <main className="pt-20 bg-white grow">
+      <div className="max-w-2xl mx-auto px-6 py-16">
         <Link
           href="/notice"
           className="inline-block text-sm text-slate-400 hover:text-blue-600 transition-colors"
@@ -92,11 +94,13 @@ export default async function NoticeDetailPage({
         </Link>
 
         {/* 중앙 정렬 헤더 */}
-        <header className="mt-8 mb-10 text-center">
+        <header className="mt-8 mb-10 text-center relative">
           {notice.is_pinned && (
-            <span className="inline-block text-xs font-semibold text-[#B8A800] bg-[#FFF287]/20 px-3 py-1 rounded-full mb-3">
-              📌 고정
-            </span>
+            <div className="absolute top-0 right-0">
+              <span className="inline-block text-xs font-semibold text-[#B8A800] bg-[#FFF287]/20 px-3 py-1 rounded-full">
+                📌 고정
+              </span>
+            </div>
           )}
           <h1 className="text-2xl md:text-3xl font-bold text-slate-900 leading-snug mb-5">
             {notice.title}
@@ -157,7 +161,7 @@ export default async function NoticeDetailPage({
 
         {/* 이전글 / 다음글 */}
         {(adjacent.prev || adjacent.next) && (
-          <div className="mt-10 pt-8 border-t border-slate-100 grid grid-cols-2 gap-4">
+          <div className="pt-10 grid grid-cols-2 gap-4">
             {adjacent.prev ? (
               <Link
                 href={`/notice/${adjacent.prev.id}`}
@@ -188,5 +192,7 @@ export default async function NoticeDetailPage({
         )}
       </div>
     </main>
+    <Footer />
+    </>
   );
 }

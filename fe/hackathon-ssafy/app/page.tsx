@@ -74,7 +74,7 @@ export default async function Home() {
                 ctaText="산출물 제출하기"
                 ctaHref="/submit"
             />
-            <main className="pt-20">
+            <main className="pt-20 grow">
                 <StatusSection deadline="2026-06-14T12:00:00+09:00" />
                 <NoticeSection notices={notices} />
 

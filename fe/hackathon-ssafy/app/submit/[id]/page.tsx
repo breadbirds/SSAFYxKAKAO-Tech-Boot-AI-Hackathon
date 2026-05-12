@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SubmissionActions } from "../components/SubmissionActions";
-import DownloadButton from "./DownloadButton";
 import { LikeButton } from "../LikeButton";
+import Footer from "@/app/components/Footer";
 
 interface FileAttachment {
   name: string;
@@ -55,8 +55,9 @@ export default async function SubmissionDetailPage({
   );
 
   return (
-    <main className="pt-16 min-h-screen bg-white">
-      <div className="max-w-2xl mx-auto px-6 py-12">
+    <>
+    <main className="pt-20 bg-white grow">
+      <div className="max-w-2xl mx-auto px-6 py-16">
         <Link
           href="/submit"
           className="inline-block text-sm text-slate-400 hover:text-blue-600 transition-colors"
@@ -98,21 +99,6 @@ export default async function SubmissionDetailPage({
           ) : null;
         })()}
 
-        {/* 서비스 URL */}
-        {submission.service_url && (
-          <div className="mb-8 p-4 rounded-xl bg-blue-50 border border-blue-100">
-            <p className="text-xs font-medium text-blue-500 mb-1">서비스 URL</p>
-            <a
-              href={submission.service_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-blue-700 underline break-all hover:text-blue-900 transition-colors"
-            >
-              {submission.service_url}
-            </a>
-          </div>
-        )}
-
         {/* 설명 */}
         {submission.description && (
           <div className="text-slate-700 leading-relaxed whitespace-pre-wrap mb-10">
@@ -120,41 +106,58 @@ export default async function SubmissionDetailPage({
           </div>
         )}
 
-        {/* 첨부 파일 */}
-        {submission.files.length > 0 && (
-          <div className="border-t border-slate-100 pt-8">
-            <h2 className="text-sm font-semibold text-slate-700 mb-4">첨부 파일</h2>
-            <ul className="space-y-2">
-              {submission.files.map((file, i) => {
-                const fileUrl = file.url.startsWith("http")
-                  ? file.url
-                  : `${process.env.NEXT_PUBLIC_API_URL}${file.url}`;
-                return (
-                  <li
-                    key={i}
-                    className="flex items-center gap-2 px-4 py-3 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group"
-                  >
-                    <a
-                      href={fileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between flex-1 min-w-0"
-                    >
-                      <span className="text-sm text-slate-700 group-hover:text-blue-700 truncate">
-                        {file.name}
-                      </span>
-                      <span className="text-xs text-slate-400 ml-4 shrink-0">
-                        {formatFileSize(file.size)}
-                      </span>
-                    </a>
-                    <DownloadButton url={fileUrl} filename={file.name} />
-                  </li>
-                );
-              })}
-            </ul>
+        {/* 서비스 URL + 첨부 파일 */}
+        {(submission.service_url || submission.files.length > 0) && (
+          <div className="border-t border-slate-100 pt-8 space-y-8">
+            {submission.service_url && (
+              <div>
+                <h2 className="text-sm font-semibold text-slate-700 mb-4">서비스 URL</h2>
+                <a
+                  href={submission.service_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between bg-slate-50 hover:bg-slate-100 px-4 py-3 rounded-xl transition-colors group"
+                >
+                  <span className="text-sm text-slate-700 group-hover:text-blue-600 truncate transition-colors">
+                    {submission.service_url}
+                  </span>
+                </a>
+              </div>
+            )}
+            {submission.files.length > 0 && (
+              <div>
+                <h2 className="text-sm font-semibold text-slate-700 mb-4">첨부 파일</h2>
+                <ul className="space-y-2">
+                  {submission.files.map((file, i) => {
+                    const fileUrl = file.url.startsWith("http")
+                      ? file.url
+                      : `${process.env.NEXT_PUBLIC_API_URL}${file.url}`;
+                    return (
+                      <li key={i}>
+                        <a
+                          href={fileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-between bg-slate-50 hover:bg-slate-100 px-4 py-3 rounded-xl transition-colors group"
+                        >
+                          <span className="text-sm text-slate-700 group-hover:text-blue-600 truncate transition-colors">
+                            {file.name}
+                          </span>
+                          <span className="text-xs text-slate-400 ml-4 shrink-0">
+                            {formatFileSize(file.size)}
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
           </div>
         )}
       </div>
     </main>
+    <Footer />
+    </>
   );
 }
