@@ -21,15 +21,12 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
     }, []);
 
     return (
-        <section className="relative min-h-225 pt-19 pb-48 bg-[#00001E] overflow-visible text-white">
-            {/* Background image + vignette — clipped separately so bleed image can overflow */}
+        <section className="relative min-h-225 pt-19 bg-[#00001E] overflow-visible text-white">
+            {/* Background image */}
             <div className="absolute inset-0 overflow-hidden">
                 <Image src="/background.png" alt="" fill quality={90} className="object-cover object-center" priority />
-                <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_50%,rgba(6,8,26,0)_0%,rgba(6,8,26,0.55)_75%,rgba(6,8,26,0.92)_100%)]" />
+                <div className="absolute bottom-0 left-0 right-0 h-40 bg-[linear-gradient(to_top,#00001E_0%,transparent_100%)]" />
             </div>
-
-            {/* Bottom fade — outside overflow:hidden so it can be tall enough */}
-            <div className="absolute bottom-0 left-0 right-0 h-50 pointer-events-none z-3 bg-[linear-gradient(to_top,white_0%,rgba(255,255,255,0.9)_18%,rgba(255,255,255,0.6)_38%,rgba(255,255,255,0.25)_58%,rgba(255,255,255,0.05)_78%,transparent_100%)]" />
 
             {/* Particles */}
             {particlesReady && (

@@ -1,11 +1,21 @@
 import FadeIn from './FadeIn';
 
 const phases = [
-    { dates: '05.01 – 05.31', label: '모집·접수', active: true },
-    { dates: '06.01 – 06.10', label: '본선 선발', active: false },
-    { dates: '06.13 – 06.14', label: '본선 해커톤', active: true },
-    { dates: '06.16 – 06.20', label: '결과·시상', active: false },
+    { dates: '05.01 – 05.31', label: '모집·접수', active: true, start: '2026-05-01', end: '2026-05-31' },
+    { dates: '06.01 – 06.10', label: '본선 선발', active: false, start: '2026-06-01', end: '2026-06-10' },
+    { dates: '06.13 – 06.14', label: '본선 해커톤', active: true, start: '2026-06-13', end: '2026-06-14' },
+    { dates: '06.16 – 06.20', label: '결과·시상', active: false, start: '2026-06-16', end: '2026-06-20' },
 ];
+
+function getCurrentPhaseIndex(): number {
+    const now = new Date();
+    return phases.findIndex((p) => {
+        const start = new Date(p.start);
+        const end = new Date(p.end);
+        end.setHours(23, 59, 59);
+        return now >= start && now <= end;
+    });
+}
 
 interface ScheduleItem {
     time: string;
@@ -42,10 +52,10 @@ function DayCard({ date, weekday, subtitle, items }: { date: string; weekday: st
             <div className="border-t border-gray-200 mt-4 mb-2" />
             {items.map((item) => (
                 <div key={item.time} className="flex items-center gap-6 py-3 border-b border-gray-100 last:border-0">
-                    <span className={`font-mono text-[14px] w-12 shrink-0 ${item.highlight ? 'font-bold text-brand-blue' : 'text-gray-500'}`}>
+                    <span className={`font-mono text-[14px] w-12 shrink-0 ${item.highlight ? 'font-bold text-[#061E91]' : 'text-gray-500'}`}>
                         {item.time}
                     </span>
-                    <span className={`text-[15px] ${item.highlight ? 'font-bold text-brand-blue' : 'text-gray-700'}`}>
+                    <span className={`text-[15px] ${item.highlight ? 'font-bold text-[#061E91]' : 'text-gray-700'}`}>
                         {item.title}
                     </span>
                 </div>
@@ -55,15 +65,14 @@ function DayCard({ date, weekday, subtitle, items }: { date: string; weekday: st
 }
 
 export default function ScheduleSection() {
+    const currentIndex = getCurrentPhaseIndex();
+
     return (
-        <section className="bg-white py-24">
+        <section className="bg-white py-32">
             <div className="site-container">
                 <FadeIn className="text-center mb-16">
-                    <p className="text-xs tracking-[0.2em] uppercase text-brand-blue font-semibold mb-4">
-                        SCHEDULE · 2026
-                    </p>
-                    <h2 className="text-[40px] font-bold text-gray-900 mb-3">
-                        해커톤 <span className="text-brand-blue">일정 안내</span>
+                    <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
+                        해커톤 <span className="text-[#061E91]">일정 안내</span>
                     </h2>
                     <p className="text-[15px] text-gray-500">참가 신청부터 시상까지의 여정을 한눈에 확인하세요.</p>
                 </FadeIn>
@@ -72,15 +81,23 @@ export default function ScheduleSection() {
                 <FadeIn delay={100} className="mb-16">
                     <div className="relative flex items-start justify-between">
                         <div className="absolute top-[11px] left-0 right-0 h-px bg-gray-200" />
-                        {phases.map((phase, i) => (
-                            <div key={i} className="relative flex flex-col items-center gap-3 flex-1">
-                                <div className={`w-5 h-5 rounded-full border-2 z-10 ${phase.active ? 'bg-brand-blue border-brand-blue' : 'bg-white border-gray-300'}`} />
-                                <p className="font-mono text-[12px] text-gray-400 absolute -top-6">{phase.dates}</p>
-                                <p className={`text-[14px] font-semibold mt-2 ${phase.active ? 'text-brand-blue' : 'text-gray-500'}`}>
-                                    {phase.label}
-                                </p>
-                            </div>
-                        ))}
+                        {phases.map((phase, i) => {
+                            const isCurrent = i === currentIndex;
+                            return (
+                                <div key={i} className="relative flex flex-col items-center gap-3 flex-1">
+                                    <div className="relative z-10 w-5 h-5">
+                                        {isCurrent && (
+                                            <span className="absolute inset-0 rounded-full bg-[#061E91] animate-ping opacity-60" />
+                                        )}
+                                        <span className={`absolute inset-0 rounded-full border-2 ${phase.active ? 'bg-[#061E91] border-[#061E91]' : 'bg-white border-gray-300'}`} />
+                                    </div>
+                                    <p className="font-mono text-[12px] text-gray-400 absolute -top-6">{phase.dates}</p>
+                                    <p className={`text-[14px] font-semibold mt-2 ${phase.active ? 'text-[#061E91]' : 'text-gray-500'}`}>
+                                        {phase.label}
+                                    </p>
+                                </div>
+                            );
+                        })}
                     </div>
                 </FadeIn>
 

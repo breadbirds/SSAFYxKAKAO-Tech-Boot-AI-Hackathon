@@ -21,7 +21,7 @@ function SplitTitle({ title, textClass }: { title: string; textClass: string }) 
     return (
         <>
             {badge && (
-                <span className="shrink-0 text-[12px] font-semibold text-[#64D0FF] border border-[#64D0FF]/40 rounded px-2 py-0.5">
+                <span className="shrink-0 text-[12px] font-semibold text-[#061E91] border border-[#061E91]/30 rounded px-2 py-0.5">
                     {badge}
                 </span>
             )}
@@ -35,16 +35,16 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
     const list = notices.slice(0, 5);
 
     return (
-        <section className="bg-[#00001E] py-20">
+        <section className="bg-white py-32 rounded-t-3xl">
             <div className="site-container">
                 <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12 lg:gap-24">
                     {/* Left: 공지사항 */}
                     <FadeIn className="flex flex-col min-w-0">
                         <div className="flex items-center justify-between mb-8">
-                            <h2 className="text-[28px] font-bold text-white">공지사항</h2>
+                            <h2 className="text-[28px] font-bold text-slate-900">공지사항</h2>
                             <Link
                                 href="/notice"
-                                className="text-sm text-[#8a93b8] px-4 py-2.5 rounded-lg transition-colors hover:bg-white/10"
+                                className="text-sm text-slate-400 px-4 py-2.5 rounded-lg transition-colors hover:bg-slate-100"
                             >
                                 더보기 +
                             </Link>
@@ -54,11 +54,11 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                 const slots = Array.from({ length: 5 }, (_, i) => list[i] ?? null);
                                 let counter = 0;
                                 return slots.map((n, i) => (
-                                    <div key={i} className="border-t border-[rgba(150,170,255,0.15)]">
+                                    <div key={i} className="border-t border-slate-200">
                                         {n ? (
                                             <Link
                                                 href={n.id ? `/notice/${n.id}` : '/notice'}
-                                                className="group block py-4 px-3 -mx-3 rounded-xl transition-colors hover:bg-white/5"
+                                                className="group block py-4 px-3 -mx-3 rounded-xl transition-colors hover:bg-slate-50"
                                             >
                                                 <div className="flex items-center justify-between gap-3">
                                                     <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -67,16 +67,16 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                                                 {n.badge}
                                                             </NoticeBadge>
                                                         ) : (
-                                                            <span className="shrink-0 w-10 inline-flex items-center justify-center font-mono text-[13px] text-[#8a93b8]">
+                                                            <span className="shrink-0 w-10 inline-flex items-center justify-center font-mono text-[13px] text-slate-400">
                                                                 {String(++counter).padStart(2, '0')}
                                                             </span>
                                                         )}
                                                         <SplitTitle
                                                             title={n.title}
-                                                            textClass="text-[17px] leading-snug text-white/85"
+                                                            textClass="text-[17px] leading-snug text-slate-800"
                                                         />
                                                     </div>
-                                                    <span className="font-mono text-[13px] text-[#8a93b8] shrink-0">
+                                                    <span className="font-mono text-[13px] text-slate-400 shrink-0">
                                                         {n.date}
                                                     </span>
                                                 </div>
@@ -92,14 +92,14 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                     </div>
                                 ));
                             })()}
-                            <div className="border-t border-[rgba(150,170,255,0.15)]" />
+                            <div className="border-t border-slate-200" />
                         </div>
                     </FadeIn>
 
                     {/* Right: 새소식 */}
                     <FadeIn delay={150} className="flex flex-col min-w-0">
                         <div className="mb-8">
-                            <h2 className="text-[28px] font-bold text-white">새소식</h2>
+                            <h2 className="text-[28px] font-bold text-slate-900">새소식</h2>
                         </div>
                         {featured && (
                             <Link

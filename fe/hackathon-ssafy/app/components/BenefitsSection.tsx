@@ -21,28 +21,29 @@ const benefits = [
     },
 ];
 
+import FadeIn from './FadeIn';
+
 export default function BenefitsSection() {
     return (
-        <section className="bg-white py-16">
+        <section className="bg-white py-32">
             <div className="site-container">
-                <div className="text-center mb-16">
+                <FadeIn className="text-center mb-16">
                     <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">참가자 특전</h2>
                     <p className="text-slate-500 text-lg max-w-xl mx-auto">
                         본선 진출팀에게 주어지는 특별한 혜택
                     </p>
-                </div>
+                </FadeIn>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {benefits.map((b) => (
-                        <div
-                            key={b.title}
-                            className="p-6 rounded-2xl bg-slate-50 hover:bg-blue-50 hover:shadow-md transition-all group"
-                        >
-                            <div className="text-4xl mb-4">{b.icon}</div>
-                            <h3 className="text-base font-bold text-slate-900 mb-2 group-hover:text-blue-700">
-                                {b.title}
-                            </h3>
-                            <p className="text-sm text-slate-500 leading-relaxed">{b.desc}</p>
-                        </div>
+                    {benefits.map((b, i) => (
+                        <FadeIn key={b.title} delay={i * 100}>
+                            <div className="p-6 rounded-2xl bg-slate-50 hover:bg-blue-50 hover:shadow-md transition-all group h-full">
+                                <div className="text-4xl mb-4">{b.icon}</div>
+                                <h3 className="text-base font-bold text-slate-900 mb-2 group-hover:text-blue-700">
+                                    {b.title}
+                                </h3>
+                                <p className="text-sm text-slate-500 leading-relaxed">{b.desc}</p>
+                            </div>
+                        </FadeIn>
                     ))}
                 </div>
             </div>

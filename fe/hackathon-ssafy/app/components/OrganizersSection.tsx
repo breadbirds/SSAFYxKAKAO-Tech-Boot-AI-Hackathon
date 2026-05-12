@@ -8,7 +8,7 @@ const marqueeItems = [...half, ...half];
 
 export default function OrganizersSection() {
     return (
-        <section className="bg-[#f5f5f3] py-20">
+        <section className="bg-slate-50 py-32">
             <div className="site-container flex flex-col items-center gap-14">
                 <h2 className="text-3xl md:text-4xl font-bold text-slate-900">주최 기관</h2>
 

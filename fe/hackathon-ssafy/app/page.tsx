@@ -64,13 +64,6 @@ async function getNotices(): Promise<Notice[]> {
     }
 }
 
-const stats = [
-    { value: '100+', label: '참가팀' },
-    { value: '300+', label: '참가자' },
-    { value: '48H', label: '해커톤 시간' },
-    { value: '3', label: '시상 부문' },
-];
-
 
 export default async function Home() {
     const notices = await getNotices();
@@ -82,24 +75,10 @@ export default async function Home() {
                 ctaText="산출물 제출하기"
                 ctaHref="/submit"
             />
-            <main className="pt-20 grow">
+            <main className="grow bg-[#00001E]">
                 <StatusSection deadline="2026-06-14T12:00:00+09:00" />
                 <NoticeSection notices={notices} />
                 <ScheduleSection />
-
-                {/* Stats */}
-                <section className="bg-slate-50 py-16">
-                    <div className="site-container">
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                            {stats.map((s) => (
-                                <div key={s.label} className="text-center">
-                                    <div className="text-4xl font-extrabold text-blue-600 mb-1">{s.value}</div>
-                                    <div className="text-sm text-slate-500 font-medium">{s.label}</div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
 
                 <BenefitsSection />
 
