@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SubmissionActions } from "../components/SubmissionActions";
 import DownloadButton from "./DownloadButton";
+import { LikeButton } from "../LikeButton";
 
 interface FileAttachment {
   name: string;
@@ -64,7 +65,7 @@ export default async function SubmissionDetailPage({
         </Link>
 
         {/* 중앙 정렬 헤더 */}
-        <header className="mt-8 mb-10 text-center">
+        <header className="mt-8 mb-10 text-center relative">
           <h1 className="text-2xl md:text-3xl font-bold text-slate-900 leading-snug mb-5">
             {submission.title}
           </h1>
@@ -79,6 +80,9 @@ export default async function SubmissionDetailPage({
               submittedById={submission.submitted_by.id}
               redirectTo="/submit"
             />
+          </div>
+          <div className="absolute top-0 right-0">
+            <LikeButton submissionId={submission.id} showCount />
           </div>
         </header>
 

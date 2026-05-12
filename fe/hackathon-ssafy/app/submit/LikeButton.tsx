@@ -1,34 +1,62 @@
 "use client";
 
-import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/lib/axios";
 
-export function LikeButton({ submissionId }: { submissionId: number }) {
-  const [liked, setLiked] = useState(false);
-  const [pending, setPending] = useState(false);
+interface LikeStatus {
+  liked: boolean;
+  count: number;
+}
 
-  async function handleClick(e: React.MouseEvent) {
+async function fetchLikes(submissionId: number): Promise<LikeStatus> {
+  const { data } = await api.get(`/api/v1/submissions/${submissionId}/likes`);
+  return data;
+}
+
+export function LikeButton({
+  submissionId,
+  showCount = false,
+}: {
+  submissionId: number;
+  showCount?: boolean;
+}) {
+  const queryClient = useQueryClient();
+
+  const { data } = useQuery({
+    queryKey: ["likes", submissionId],
+    queryFn: () => fetchLikes(submissionId),
+  });
+
+  const liked = data?.liked ?? false;
+  const count = data?.count ?? 0;
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: () => api.post(`/api/v1/submissions/${submissionId}/likes`),
+    onMutate: async () => {
+      await queryClient.cancelQueries({ queryKey: ["likes", submissionId] });
+      const prev = queryClient.getQueryData<LikeStatus>(["likes", submissionId]);
+      queryClient.setQueryData<LikeStatus>(["likes", submissionId], (old) => ({
+        liked: !old?.liked,
+        count: old?.liked ? (old.count - 1) : (old?.count ?? 0) + 1,
+      }));
+      return { prev };
+    },
+    onSuccess: ({ data }) => {
+      queryClient.setQueryData(["likes", submissionId], data);
+    },
+  });
+
+  function handleClick(e: React.MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
-    if (pending) return;
-
-    setLiked((prev) => !prev);
-    setPending(true);
-
-    try {
-      const { data } = await api.post(`/api/v1/submissions/${submissionId}/likes`);
-      setLiked(data.liked);
-    } catch {
-      // API 실패해도 UI 상태 유지
-    } finally {
-      setPending(false);
-    }
+    if (isPending) return;
+    mutate();
   }
 
   return (
     <button
       onClick={handleClick}
-      className="shrink-0 mt-0.5"
+      className="flex items-center gap-1.5 shrink-0"
       aria-label={liked ? "좋아요 취소" : "좋아요"}
     >
       <svg
@@ -44,6 +72,9 @@ export function LikeButton({ submissionId }: { submissionId: number }) {
       >
         <path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
       </svg>
+      {showCount && (
+        <span className="text-sm font-medium text-[#FFA0C3]">{count}</span>
+      )}
     </button>
   );
 }
