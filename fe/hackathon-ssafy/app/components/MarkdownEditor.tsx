@@ -22,10 +22,10 @@ export function MarkdownEditor({ value, onChange, placeholder, required, rows = 
                 <button
                     type="button"
                     onClick={() => setTab('write')}
-                    className={`px-4 py-2 text-sm font-medium transition-colors ${
+                    className={`px-4 py-2 text-sm font-medium transition-colors border-b-2 -mb-px ${
                         tab === 'write'
-                            ? 'text-slate-900 bg-white border-b-2 border-blue-500 -mb-px'
-                            : 'text-slate-400 hover:text-slate-700'
+                            ? 'text-slate-900 bg-white border-blue-500'
+                            : 'text-slate-400 hover:text-slate-700 border-transparent'
                     }`}
                 >
                     작성
@@ -33,10 +33,10 @@ export function MarkdownEditor({ value, onChange, placeholder, required, rows = 
                 <button
                     type="button"
                     onClick={() => setTab('preview')}
-                    className={`px-4 py-2 text-sm font-medium transition-colors ${
+                    className={`px-4 py-2 text-sm font-medium transition-colors border-b-2 -mb-px ${
                         tab === 'preview'
-                            ? 'text-slate-900 bg-white border-b-2 border-blue-500 -mb-px'
-                            : 'text-slate-400 hover:text-slate-700'
+                            ? 'text-slate-900 bg-white border-blue-500'
+                            : 'text-slate-400 hover:text-slate-700 border-transparent'
                     }`}
                 >
                     미리보기
