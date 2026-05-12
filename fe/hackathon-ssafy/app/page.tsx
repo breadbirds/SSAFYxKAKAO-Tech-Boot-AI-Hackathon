@@ -8,12 +8,18 @@ import BenefitsSection from './components/BenefitsSection';
 import Footer from './components/Footer';
 import { serverBaseUrl } from '@/lib/server-url';
 
+interface NoticeFile {
+    content_type: string;
+    url: string;
+}
+
 interface NoticeItem {
     id: number;
     title: string;
     is_pinned: boolean;
     created_at: string;
     thumbnail_url?: string | null;
+    files: NoticeFile[];
 }
 
 interface PagedResponse {
@@ -50,7 +56,7 @@ async function getNotices(): Promise<Notice[]> {
             title: n.title,
             date: formatDate(n.created_at),
             badge: n.is_pinned ? '중요' : undefined,
-            thumbnail_url: n.thumbnail_url ?? null,
+            thumbnail_url: n.thumbnail_url ?? n.files?.find((f) => f.content_type.startsWith('image/'))?.url ?? null,
         }));
     } catch {
         return MOCK_NOTICES;

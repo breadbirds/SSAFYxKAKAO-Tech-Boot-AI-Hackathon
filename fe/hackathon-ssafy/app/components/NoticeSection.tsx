@@ -39,7 +39,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
             <div className="site-container">
                 <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12 lg:gap-24">
                     {/* Left: 공지사항 */}
-                    <FadeIn className="flex flex-col">
+                    <FadeIn className="flex flex-col min-w-0">
                         <div className="flex items-center justify-between mb-8">
                             <h2 className="text-[28px] font-bold text-white">공지사항</h2>
                             <Link
@@ -49,7 +49,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                 더보기 +
                             </Link>
                         </div>
-                        <div className="flex-1">
+                        <div>
                             {(() => {
                                 let counter = 0;
                                 return list.map((n, i) => {
@@ -90,7 +90,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                     </FadeIn>
 
                     {/* Right: 새소식 */}
-                    <FadeIn delay={150} className="flex flex-col">
+                    <FadeIn delay={150} className="flex flex-col min-w-0">
                         <div className="mb-8">
                             <h2 className="text-[28px] font-bold text-white">새소식</h2>
                         </div>
@@ -99,7 +99,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                 href={featured.id ? `/notice/${featured.id}` : '/notice'}
                                 className="group flex flex-col flex-1 min-h-0 p-3 -m-3 rounded-2xl transition-colors hover:bg-white/5"
                             >
-                                <div className="rounded-2xl overflow-hidden flex-1 min-h-0 mb-4">
+                                <div className="rounded-2xl overflow-hidden h-40 mb-4">
                                     {featured.thumbnail_url ? (
                                         <img
                                             src={featured.thumbnail_url}
@@ -112,7 +112,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                         </div>
                                     )}
                                 </div>
-                                <div>
+                                <div className="mt-auto">
                                     <p className="font-mono text-[13px] text-[#8a93b8] mb-2">{featured.date}</p>
                                     <h3 className="text-[20px] font-bold text-white line-clamp-2">{featured.title}</h3>
                                 </div>
