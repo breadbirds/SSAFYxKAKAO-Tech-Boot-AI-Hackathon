@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Footer from "@/app/components/Footer";
+import { LikeButton } from "./LikeButton";
 
 interface SubmissionFile {
   name: string;
@@ -116,36 +117,39 @@ export default async function SubmitPage({
             </p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {data.items.map((item) => (
-                <Link key={item.id} href={`/submit/${item.id}`} className="group flex flex-col">
-                  {/* Thumbnail */}
-                  {(() => {
-                    const imgUrl = item.thumbnail_url ?? item.files.find((f) => f.content_type.startsWith("image/"))?.url ?? null;
-                    return (
-                      <div className="rounded-2xl overflow-hidden aspect-364/218 mb-4">
-                        {imgUrl ? (
-                          <img
-                            src={imgUrl}
-                            alt={item.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          />
-                        ) : (
-                          <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
-                            <img src="/favicon-2.png" alt="" className="w-24 h-24 object-contain" />
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })()}
-                  {/* Text */}
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 mb-1">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-slate-400">
-                    {item.team_name} · {new Date(item.created_at).toLocaleDateString("ko-KR")}
-                  </p>
-                </Link>
-              ))}
+              {data.items.map((item) => {
+                const imgUrl = item.thumbnail_url ?? item.files.find((f) => f.content_type.startsWith("image/"))?.url ?? null;
+                return (
+                  <div key={item.id} className="group flex flex-col">
+                    {/* Thumbnail */}
+                    <Link href={`/submit/${item.id}`} className="block rounded-2xl overflow-hidden aspect-364/218 mb-4">
+                      {imgUrl ? (
+                        <img
+                          src={imgUrl}
+                          alt={item.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
+                          <img src="/favicon-2.png" alt="" className="w-24 h-24 object-contain" />
+                        </div>
+                      )}
+                    </Link>
+                    {/* Title + 좋아요 */}
+                    <div className="flex items-start justify-between gap-2 mb-1">
+                      <Link href={`/submit/${item.id}`} className="flex-1 min-w-0">
+                        <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2">
+                          {item.title}
+                        </h3>
+                      </Link>
+                      <LikeButton submissionId={item.id} />
+                    </div>
+                    <p className="text-xs text-slate-400">
+                      {item.team_name} · {new Date(item.created_at).toLocaleDateString("ko-KR")}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           )}
 
