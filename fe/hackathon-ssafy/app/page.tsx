@@ -21,7 +21,7 @@ interface PagedResponse {
 }
 
 const MOCK_NOTICES: Notice[] = [
-    { id: 1, date: '05.18', title: '[공지] 킥오프 라이브 — 06.27 09:00 KST 송출 안내', badge: '필독' },
+    { id: 1, date: '05.18', title: '[공지] 킥오프 라이브 — 06.27 09:00 KST 송출 안내', badge: '중요' },
     { id: 2, date: '05.22', title: '[안내] 출제 트랙 v1.2 — Multimodal Agent 트랙 신설' },
     { id: 3, date: '05.25', title: '[안내] 참가 신청서 첨부 양식 변경 — PDF 포트폴리오 권장' },
     { id: 4, date: '05.27', title: '[안내] 법적 동의서(데이터셋 이용 약관) 제출 마감 안내' },
@@ -30,9 +30,10 @@ const MOCK_NOTICES: Notice[] = [
 
 function formatDate(iso: string): string {
     const d = new Date(iso);
+    const yyyy = d.getFullYear();
     const mm = String(d.getMonth() + 1).padStart(2, '0');
     const dd = String(d.getDate()).padStart(2, '0');
-    return `${mm}.${dd}`;
+    return `${yyyy}.${mm}.${dd}`;
 }
 
 async function getNotices(): Promise<Notice[]> {
@@ -48,7 +49,7 @@ async function getNotices(): Promise<Notice[]> {
             id: n.id,
             title: n.title,
             date: formatDate(n.created_at),
-            badge: n.is_pinned ? '필독' : undefined,
+            badge: n.is_pinned ? '중요' : undefined,
             thumbnail_url: n.thumbnail_url ?? null,
         }));
     } catch {

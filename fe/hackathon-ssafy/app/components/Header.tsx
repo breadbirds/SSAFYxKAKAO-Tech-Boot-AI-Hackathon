@@ -46,7 +46,7 @@ export default function Header() {
           : "bg-transparent border-transparent"
         : "bg-[#00001E] backdrop-blur-md border-[rgba(150,170,255,0.18)]"
     }`}>
-      <div className="site-container flex items-center justify-between h-20">
+      <div className="site-container px-25 flex items-center justify-between h-20">
         {/* Logo */}
         <Link
           href="/"

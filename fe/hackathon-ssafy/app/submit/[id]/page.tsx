@@ -57,7 +57,7 @@ export default async function SubmissionDetailPage({
   return (
     <>
     <main className="pt-20 bg-white grow flex flex-col">
-      <div className="max-w-2xl w-full mx-auto px-6 py-16 flex flex-col grow">
+      <div className="max-w-3xl w-full mx-auto px-6 py-16 flex flex-col grow">
         <Link
           href="/submit"
           className="inline-block text-sm text-slate-400 hover:text-blue-600 transition-colors"
