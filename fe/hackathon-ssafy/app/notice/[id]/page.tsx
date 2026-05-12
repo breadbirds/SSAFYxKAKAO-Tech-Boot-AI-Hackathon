@@ -88,7 +88,7 @@ export default async function NoticeDetailPage({
       <div className="max-w-3xl w-full mx-auto px-6 py-16 flex flex-col grow">
         <Link
           href="/notice"
-          className="inline-block text-sm text-slate-400 hover:text-blue-600 transition-colors"
+          className="self-start text-sm text-slate-500 px-3 py-1.5 rounded-lg transition-colors hover:bg-slate-100"
         >
           ← 공지사항 목록
         </Link>

@@ -41,7 +41,10 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                     <FadeIn className="flex flex-col">
                         <div className="flex items-center justify-between mb-8">
                             <h2 className="text-[28px] font-bold text-white">공지사항</h2>
-                            <Link href="/notice" className="text-sm text-[#8a93b8] hover:text-white transition-colors">
+                            <Link
+                                href="/notice"
+                                className="text-sm text-[#8a93b8] px-4 py-2.5 rounded-lg transition-colors hover:bg-white/10"
+                            >
                                 더보기 +
                             </Link>
                         </div>
@@ -69,7 +72,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                                         )}
                                                         <SplitTitle
                                                             title={n.title}
-                                                            textClass="text-[17px] leading-snug text-white/85 group-hover:text-white transition-colors"
+                                                            textClass="text-[17px] leading-snug text-white/85"
                                                         />
                                                     </div>
                                                     <span className="font-mono text-[13px] text-[#8a93b8] shrink-0">
@@ -110,9 +113,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                 </div>
                                 <div>
                                     <p className="font-mono text-[13px] text-[#8a93b8] mb-2">{featured.date}</p>
-                                    <h3 className="text-[20px] font-bold text-white group-hover:text-white/80 transition-colors line-clamp-2">
-                                        {featured.title}
-                                    </h3>
+                                    <h3 className="text-[20px] font-bold text-white line-clamp-2">{featured.title}</h3>
                                 </div>
                             </Link>
                         )}

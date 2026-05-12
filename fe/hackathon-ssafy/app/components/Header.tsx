@@ -60,10 +60,10 @@ export default function Header() {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-6">
-          <ul className="flex items-center gap-9 text-sm font-medium text-[#8a93b8] list-none m-0 p-0">
+          <ul className="flex items-center gap-1 text-sm font-medium text-[#8a93b8] list-none m-0 p-0">
             {navItems.map(({ label, href }) => (
               <li key={href}>
-                <Link href={href} className="hover:text-[#e6ebff] transition-colors">
+                <Link href={href} className="px-4 py-2.5 rounded-lg transition-colors hover:bg-white/10">
                   {label}
                 </Link>
               </li>

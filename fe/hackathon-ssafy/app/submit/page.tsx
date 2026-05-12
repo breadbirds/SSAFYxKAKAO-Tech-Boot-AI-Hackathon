@@ -120,14 +120,14 @@ export default async function SubmitPage({
               {data.items.map((item) => {
                 const imgUrl = item.thumbnail_url ?? item.files.find((f) => f.content_type.startsWith("image/"))?.url ?? null;
                 return (
-                  <div key={item.id} className="group flex flex-col">
+                  <div key={item.id} className="group flex flex-col p-3 -m-3 rounded-2xl transition-colors hover:bg-slate-50">
                     {/* Thumbnail */}
                     <Link href={`/submit/${item.id}`} className="block rounded-2xl overflow-hidden aspect-364/218 mb-4">
                       {imgUrl ? (
                         <img
                           src={imgUrl}
                           alt={item.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          className="w-full h-full object-cover"
                         />
                       ) : (
                         <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
@@ -136,17 +136,19 @@ export default async function SubmitPage({
                       )}
                     </Link>
                     {/* Title + 좋아요 */}
-                    <div className="flex items-start justify-between gap-2 mb-1">
-                      <Link href={`/submit/${item.id}`} className="flex-1 min-w-0">
-                        <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2">
-                          {item.title}
-                        </h3>
-                      </Link>
-                      <LikeButton submissionId={item.id} />
+                    <div className="px-2">
+                      <div className="flex items-start justify-between gap-2 mb-1">
+                        <Link href={`/submit/${item.id}`} className="flex-1 min-w-0">
+                          <h3 className="text-lg font-bold text-slate-900 line-clamp-2">
+                            {item.title}
+                          </h3>
+                        </Link>
+                        <LikeButton submissionId={item.id} />
+                      </div>
+                      <p className="text-xs text-slate-400">
+                        {item.team_name} · {new Date(item.created_at).toLocaleDateString("ko-KR")}
+                      </p>
                     </div>
-                    <p className="text-xs text-slate-400">
-                      {item.team_name} · {new Date(item.created_at).toLocaleDateString("ko-KR")}
-                    </p>
                   </div>
                 );
               })}

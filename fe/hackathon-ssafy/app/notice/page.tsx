@@ -111,7 +111,7 @@ export default async function NoticePage({
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {data.items.map((notice) => (
-                <Link key={notice.id} href={`/notice/${notice.id}`} className="group flex flex-col">
+                <Link key={notice.id} href={`/notice/${notice.id}`} className="group flex flex-col p-3 -m-3 rounded-2xl transition-colors hover:bg-slate-50">
                   {/* Thumbnail */}
                   {(() => {
                     const imgUrl = notice.thumbnail_url ?? notice.files.find((f) => f.content_type.startsWith("image/"))?.url ?? null;
@@ -121,7 +121,7 @@ export default async function NoticePage({
                           <img
                             src={imgUrl}
                             alt={notice.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            className="w-full h-full object-cover"
                           />
                         ) : (
                           <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
@@ -132,12 +132,12 @@ export default async function NoticePage({
                     );
                   })()}
                   {/* Text */}
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start justify-between gap-2 px-2">
                     <div className="flex-1">
                       {notice.is_pinned && (
                         <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full mr-2">고정</span>
                       )}
-                      <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 mt-1">
+                      <h3 className="text-lg font-bold text-slate-900 line-clamp-2 mt-1">
                         {notice.title}
                       </h3>
                       <p className="text-xs text-slate-400 mt-1.5">
