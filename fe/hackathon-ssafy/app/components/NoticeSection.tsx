@@ -51,11 +51,11 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                         </div>
                         <div>
                             {(() => {
+                                const slots = Array.from({ length: 5 }, (_, i) => list[i] ?? null);
                                 let counter = 0;
-                                return list.map((n, i) => {
-                                    const num = n.badge ? null : String(++counter).padStart(2, '0');
-                                    return (
-                                        <div key={i} className="border-t border-[rgba(150,170,255,0.15)]">
+                                return slots.map((n, i) => (
+                                    <div key={i} className="border-t border-[rgba(150,170,255,0.15)]">
+                                        {n ? (
                                             <Link
                                                 href={n.id ? `/notice/${n.id}` : '/notice'}
                                                 className="group block py-4 px-3 -mx-3 rounded-xl transition-colors hover:bg-white/5"
@@ -68,7 +68,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                                             </NoticeBadge>
                                                         ) : (
                                                             <span className="shrink-0 w-10 inline-flex items-center justify-center font-mono text-[13px] text-[#8a93b8]">
-                                                                {num}
+                                                                {String(++counter).padStart(2, '0')}
                                                             </span>
                                                         )}
                                                         <SplitTitle
@@ -81,9 +81,16 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                                     </span>
                                                 </div>
                                             </Link>
-                                        </div>
-                                    );
-                                });
+                                        ) : (
+                                            <div className="py-4 px-3 -mx-3" aria-hidden="true">
+                                                <div className="flex items-center gap-3">
+                                                    <span className="shrink-0 w-10" />
+                                                    <span className="text-[17px] leading-snug opacity-0 select-none">placeholder</span>
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+                                ));
                             })()}
                             <div className="border-t border-[rgba(150,170,255,0.15)]" />
                         </div>
