@@ -3,6 +3,7 @@ import Link from "next/link";
 import { NoticeItemActions } from "../components/OperatorActions";
 import { serverBaseUrl } from "@/lib/server-url";
 import Footer from "@/app/components/Footer";
+import { NoticeBadge } from "@/app/components/NoticeBadge";
 
 interface FileAttachment {
   name: string;
@@ -100,9 +101,7 @@ export default async function NoticeDetailPage({
         <header className="mt-8 mb-10 text-center relative">
           {notice.is_pinned && (
             <div className="absolute bottom-0 right-0">
-              <span className="inline-block text-xs font-semibold text-[#FFA0C3] bg-[#FFA0C3]/15 px-3 py-1 rounded-full">
-                중요
-              </span>
+              <NoticeBadge className="inline-block text-xs px-3 py-1">중요</NoticeBadge>
             </div>
           )}
           <h1 className="text-2xl md:text-3xl font-bold text-slate-900 leading-snug mb-5">

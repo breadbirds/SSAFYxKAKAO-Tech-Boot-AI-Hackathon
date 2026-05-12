@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import FadeIn from './FadeIn';
+import { NoticeBadge } from './NoticeBadge';
 
 export interface Notice {
     id?: number;
@@ -62,9 +63,9 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                                 <div className="flex items-center justify-between gap-3">
                                                     <div className="flex items-center gap-3 min-w-0 flex-1">
                                                         {n.badge ? (
-                                                            <span className="shrink-0 w-10 inline-flex items-center justify-center text-[12px] leading-none font-semibold text-[#FFA0C3] bg-[#FFA0C3]/15 px-2 pt-1.25 pb-0.75 rounded-full">
+                                                            <NoticeBadge className="shrink-0 w-10 inline-flex items-center justify-center text-[12px] leading-none px-2 pt-1.25 pb-0.75">
                                                                 {n.badge}
-                                                            </span>
+                                                            </NoticeBadge>
                                                         ) : (
                                                             <span className="shrink-0 w-10 inline-flex items-center justify-center font-mono text-[13px] text-[#8a93b8]">
                                                                 {num}

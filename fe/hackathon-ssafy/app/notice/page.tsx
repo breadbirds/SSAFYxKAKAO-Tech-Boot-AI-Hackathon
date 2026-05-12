@@ -2,6 +2,7 @@ import Link from "next/link";
 import { NoticeWriteButton, NoticeItemActions } from "./components/OperatorActions";
 import { serverBaseUrl } from "@/lib/server-url";
 import Footer from "@/app/components/Footer";
+import { NoticeBadge } from "@/app/components/NoticeBadge";
 
 interface NoticeFile {
   name: string;
@@ -134,12 +135,14 @@ export default async function NoticePage({
                   {/* Text */}
                   <div className="flex items-start justify-between gap-2 px-2">
                     <div className="flex-1">
-                      {notice.is_pinned && (
-                        <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full mr-2">고정</span>
-                      )}
-                      <h3 className="text-lg font-bold text-slate-900 line-clamp-2 mt-1">
-                        {notice.title}
-                      </h3>
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-lg font-bold text-slate-900 line-clamp-2">
+                          {notice.title}
+                        </h3>
+                        {notice.is_pinned && (
+                          <NoticeBadge className="text-xs px-2 py-0.5 shrink-0">고정</NoticeBadge>
+                        )}
+                      </div>
                       <p className="text-xs text-slate-400 mt-1.5">
                         {notice.created_by.name} · {new Date(notice.created_at).toLocaleDateString("ko-KR")}
                       </p>
