@@ -97,24 +97,23 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                         {featured && (
                             <Link
                                 href={featured.id ? `/notice/${featured.id}` : '/notice'}
-                                className="group flex flex-col flex-1 min-h-0 p-3 -m-3 rounded-2xl transition-colors hover:bg-white/5"
+                                className="group relative flex flex-col flex-1 min-h-0 rounded-2xl overflow-hidden"
                             >
-                                <div className="rounded-2xl overflow-hidden h-40 mb-4">
-                                    {featured.thumbnail_url ? (
-                                        <img
-                                            src={featured.thumbnail_url}
-                                            alt={featured.title}
-                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                        />
-                                    ) : (
-                                        <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
-                                            <img src="/favicon-1.png" alt="" className="w-24 h-24 object-contain" />
-                                        </div>
-                                    )}
-                                </div>
-                                <div className="mt-auto">
-                                    <p className="font-mono text-[13px] text-[#8a93b8] mb-2">{featured.date}</p>
-                                    <h3 className="text-[20px] font-bold text-white line-clamp-2">{featured.title}</h3>
+                                {featured.thumbnail_url ? (
+                                    <img
+                                        src={featured.thumbnail_url}
+                                        alt={featured.title}
+                                        className="absolute inset-0 w-full h-full object-cover"
+                                    />
+                                ) : (
+                                    <div className="absolute inset-0 bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
+                                        <img src="/favicon-1.png" alt="" className="w-24 h-24 object-contain" />
+                                    </div>
+                                )}
+                                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                <div className="absolute inset-x-0 top-0 px-10 pt-10 pb-20 bg-linear-to-b from-black/85 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <p className="font-mono text-[13px] text-white/60 mb-1.5">{featured.date}</p>
+                                    <h3 className="text-[24px] font-bold text-white line-clamp-3">{featured.title}</h3>
                                 </div>
                             </Link>
                         )}
