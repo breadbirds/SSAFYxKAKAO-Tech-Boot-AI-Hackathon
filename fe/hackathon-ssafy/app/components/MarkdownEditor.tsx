@@ -53,7 +53,7 @@ export function MarkdownEditor({ value, onChange, placeholder, required }: Markd
                 }`}
             />
             {tab === 'preview' && (
-                <div style={areaStyle} className="px-4 py-3 overflow-y-auto overflow-x-hidden rounded-b-xl">
+                <div style={{ ...areaStyle, overflowY: 'auto', overflowX: 'hidden' }} className="px-4 py-3 rounded-b-xl">
                     {value ? (
                         <MarkdownContent content={value} />
                     ) : (
