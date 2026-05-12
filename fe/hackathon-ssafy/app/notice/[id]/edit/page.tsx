@@ -108,7 +108,7 @@ export default function NoticeEditPage() {
         <div className="max-w-3xl mx-auto px-6 py-16">
           <Link
             href={`/notice/${id}`}
-            className="inline-block text-sm text-slate-400 hover:text-blue-600 transition-colors mb-8"
+            className="inline-block text-sm text-slate-500 px-3 py-2.5 rounded-lg transition-colors hover:bg-slate-100 -ml-3 mb-6"
           >
             ← 공지사항으로 돌아가기
           </Link>
