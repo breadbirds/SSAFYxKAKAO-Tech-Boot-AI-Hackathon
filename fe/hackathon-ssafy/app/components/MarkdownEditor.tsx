@@ -8,12 +8,13 @@ interface MarkdownEditorProps {
     onChange: (value: string) => void;
     placeholder?: string;
     required?: boolean;
+    rows?: number;
 }
 
-export function MarkdownEditor({ value, onChange, placeholder, required }: MarkdownEditorProps) {
+export function MarkdownEditor({ value, onChange, placeholder, required, rows = 20 }: MarkdownEditorProps) {
     const [tab, setTab] = useState<'write' | 'preview'>('write');
 
-    const areaStyle = { height: '600px', resize: 'none' as const };
+    const areaStyle = { height: `${rows * 30}px`, resize: 'none' as const };
 
     return (
         <div className="rounded-xl border border-slate-200 focus-within:ring-2 focus-within:ring-blue-500">
@@ -47,6 +48,7 @@ export function MarkdownEditor({ value, onChange, placeholder, required }: Markd
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder={placeholder}
+                rows={rows}
                 style={areaStyle}
                 className={`w-full px-4 py-3 text-slate-900 focus:outline-none overflow-y-auto font-mono text-sm rounded-b-xl${
                     tab === 'preview' ? ' hidden' : ''

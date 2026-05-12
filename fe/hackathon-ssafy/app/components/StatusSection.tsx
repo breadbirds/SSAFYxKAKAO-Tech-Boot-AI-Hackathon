@@ -36,7 +36,7 @@ export default function StatusSection({ deadline }: StatusSectionProps) {
 
             <FadeIn delay={100}>
                 <div
-                    className="inline-flex items-baseline gap-4.5 font-(family-name:--font-geist-sans) font-bold text-[48px] sm:text-[64px] md:text-[72px] leading-none tracking-[-0.03em] tabular-nums text-[#111827]"
+                    className="inline-flex items-baseline gap-4.5 font-(family-name:--font-pretendard) font-bold text-[48px] sm:text-[64px] md:text-[72px] leading-none tracking-[-0.03em] tabular-nums text-[#111827]"
                     aria-label="마감까지 남은 시간"
                 >
                     <span>
