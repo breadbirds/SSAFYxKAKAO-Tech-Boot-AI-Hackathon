@@ -41,6 +41,11 @@ function renderBreakableChildren(children: ReactNode): ReactNode {
 }
 
 const components: Components = {
+  pre(props) {
+    const { node, ...rest } = props;
+    void node;
+    return <pre {...rest} style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }} />;
+  },
   p(props) {
     const { node, style, ...paragraphProps } = props;
     void node;
