@@ -10,6 +10,7 @@ import { useAuth, logout } from "@/lib/auth";
 const navItems = [
   { label: "홈", href: "/" },
   { label: "공지사항", href: "/notice" },
+  { label: "QnA", href: "/qna" },
   { label: "산출물 제출", href: "/submit" },
 ];
 

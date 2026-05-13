@@ -21,11 +21,11 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
     }, []);
 
     return (
-        <section className="relative min-h-225 pt-19 bg-[#00001E] overflow-visible text-white">
+        <section className="relative min-h-210 pt-10 bg-[#00001E] overflow-visible text-white">
             {/* Background image */}
             <div className="absolute inset-0 overflow-hidden">
                 <Image src="/background.png" alt="" fill quality={90} className="object-cover object-center" priority />
-                <div className="absolute bottom-0 left-0 right-0 h-40 bg-[linear-gradient(to_top,#00001E_0%,transparent_100%)]" />
+                <div className="absolute bottom-0 left-0 right-0 h-30 bg-[linear-gradient(to_top,#00001E_0%,transparent_100%)]" />
             </div>
 
             {/* Particles */}
@@ -63,7 +63,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                 <aside className="mt-8 lg:absolute lg:top-8 lg:right-25 lg:w-150 bg-[rgba(10,14,40,0.72)] backdrop-blur-xl border border-[rgba(150,170,255,0.18)] rounded-[22px] p-9 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]">
                     <div className="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-[#8a93b8]">
                         <span>Event Details</span>
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80] shadow-[0_0_8px_#4ade80]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#fff287] shadow-[0_0_8px_#fff287]" />
                     </div>
                     <h2 className="text-[28px] sm:text-[32px] font-bold tracking-tight text-[#e6ebff] mt-4 mb-5">
                         해커톤 세부 사항
@@ -86,7 +86,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                     <div className="mt-5.5">
                         <a
                             href={ctaHref}
-                            className="inline-flex items-center gap-2 px-[22px] py-[14px] rounded-full bg-[#3b5cff] text-[#0a0d22] font-semibold text-[15px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06),0_12px_30px_-12px_rgba(59,92,255,0.7)] hover:brightness-110 transition-all"
+                            className="inline-flex items-center gap-2 px-[22px] py-[14px] rounded-full bg-[#3b5cff] text-[#e6ebff] font-semibold text-[15px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06),0_12px_30px_-12px_rgba(59,92,255,0.7)] hover:brightness-110 transition-all"
                         >
                             {ctaText} <span>→</span>
                         </a>
@@ -97,7 +97,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
             {/* Bleed image — overflows section bottom by 160px on desktop */}
             <div className="hidden lg:block absolute inset-0 pointer-events-none z-4">
                 <div className="max-w-360 mx-auto relative h-full">
-                    <div className="absolute left-23 top-65 w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
+                    <div className="absolute left-23 top-57 w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
                         <Image
                             src="/hero-3d.webp"
                             alt=""
