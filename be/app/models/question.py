@@ -11,7 +11,6 @@ class Question(Base):
     __tablename__ = "questions"
 
     id: Mapped[int] = mapped_column(Integer(), primary_key=True, autoincrement=True)
-    submission_id: Mapped[int] = mapped_column(Integer(), ForeignKey("submissions.id"), nullable=False)
     user_id: Mapped[int] = mapped_column(Integer(), ForeignKey("users.id"), nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable=False)
     answer: Mapped[str | None] = mapped_column(Text, nullable=True)
@@ -24,9 +23,7 @@ class Question(Base):
 
     asker: Mapped["User"] = relationship("User", foreign_keys=[user_id])  # noqa: F821
     answerer: Mapped["User | None"] = relationship("User", foreign_keys=[answered_by])  # noqa: F821
-    submission: Mapped["Submission"] = relationship("Submission", foreign_keys=[submission_id])  # noqa: F821
 
     __table_args__ = (
-        Index("ix_questions_submission_id", "submission_id"),
         Index("ix_questions_deleted_at", "deleted_at"),
     )

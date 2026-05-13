@@ -14,10 +14,10 @@ def _load_opts():
     return [selectinload(Question.asker), selectinload(Question.answerer)]
 
 
-async def list_questions(db: AsyncSession, submission_id: int) -> list[QuestionDetail]:
+async def list_questions(db: AsyncSession) -> list[QuestionDetail]:
     stmt = (
         select(Question)
-        .where(Question.submission_id == submission_id, Question.deleted_at.is_(None))
+        .where(Question.deleted_at.is_(None))
         .options(*_load_opts())
         .order_by(Question.created_at.asc())
     )
@@ -27,11 +27,10 @@ async def list_questions(db: AsyncSession, submission_id: int) -> list[QuestionD
 
 async def create_question(
     db: AsyncSession,
-    submission_id: int,
     content: str,
     user: User,
 ) -> QuestionDetail:
-    question = Question(submission_id=submission_id, user_id=user.id, content=content)
+    question = Question(user_id=user.id, content=content)
     db.add(question)
     await db.flush()
     await db.refresh(question, ["asker", "answerer"])
