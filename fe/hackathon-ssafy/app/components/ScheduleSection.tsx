@@ -43,7 +43,7 @@ const day2: ScheduleItem[] = [
 
 function DayCard({ date, weekday, subtitle, items }: { date: string; weekday: string; subtitle: string; items: ScheduleItem[] }) {
     return (
-        <div className="bg-white rounded-2xl border border-gray-200 p-8 flex-1">
+        <div className="bg-white rounded-2xl border border-gray-200 p-5 md:p-8 flex-1">
             <div className="flex items-baseline gap-3 mb-1">
                 <span className="text-[32px] font-bold text-gray-900">{date}</span>
                 <span className="text-[13px] text-gray-400">({weekday})</span>
@@ -68,7 +68,7 @@ export default function ScheduleSection() {
     const currentIndex = getCurrentPhaseIndex();
 
     return (
-        <section className="bg-white py-32">
+        <section className="bg-white py-16 sm:py-24 lg:py-32">
             <div className="site-container">
                 <FadeIn className="text-center mb-16">
                     <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
@@ -79,7 +79,7 @@ export default function ScheduleSection() {
 
                 {/* Timeline */}
                 <FadeIn delay={100} className="mb-16">
-                    <div className="relative flex items-start justify-between">
+                    <div className="relative flex items-start justify-between pt-8">
                         <div className="absolute top-[11px] left-0 right-0 h-px bg-gray-200" />
                         {phases.map((phase, i) => {
                             const isCurrent = i === currentIndex;
@@ -91,8 +91,8 @@ export default function ScheduleSection() {
                                         )}
                                         <span className={`absolute inset-0 rounded-full border-2 ${phase.active ? 'bg-[#061E91] border-[#061E91]' : 'bg-white border-gray-300'}`} />
                                     </div>
-                                    <p className="text-[12px] text-gray-400 absolute -top-6">{phase.dates}</p>
-                                    <p className={`text-[14px] font-semibold mt-2 ${phase.active ? 'text-[#061E91]' : 'text-gray-500'}`}>
+                                    <p className="hidden sm:block text-[12px] text-gray-400 absolute -top-6">{phase.dates}</p>
+                                    <p className={`text-[11px] sm:text-[14px] font-semibold mt-2 text-center px-1 ${phase.active ? 'text-[#061E91]' : 'text-gray-500'}`}>
                                         {phase.label}
                                     </p>
                                 </div>

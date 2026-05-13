@@ -72,16 +72,15 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
 
                     {/* 중앙 정렬 헤더 */}
                     <header className="mt-8 mb-10 text-center">
-                        <h1 className="text-2xl md:text-3xl font-bold text-slate-900 leading-snug mb-5">
+                        <h1 className="text-2xl md:text-3xl font-bold text-slate-900 leading-snug mb-4">
                             {submission.title}
                         </h1>
-                        <div className="relative flex items-center justify-center gap-2 text-sm text-slate-400">
+                        <div className="flex flex-col items-center gap-1 text-sm text-slate-400 mb-3">
                             <span>{submission.team_name}</span>
-                            <span>·</span>
                             <span>{formattedDate}</span>
-                            <div className="absolute right-0">
-                                <LikeButton submissionId={submission.id} showCount />
-                            </div>
+                        </div>
+                        <div className="flex justify-center">
+                            <LikeButton submissionId={submission.id} showCount />
                         </div>
                     </header>
 

@@ -92,67 +92,61 @@ export default async function NoticePage({
     <>
       <main className="min-h-screen bg-white pt-20">
         {/* Hero */}
-        <section className="bg-white border-b border-slate-100 py-16">
-          <div className="site-container flex items-center justify-between">
-            <div>
-              <h1 className="text-4xl font-bold text-slate-900 mb-3">공지사항</h1>
-              <p className="text-slate-500 text-lg">해커톤 관련 공지를 확인하세요</p>
+        <section className="bg-white border-b border-slate-100 py-10 sm:py-16">
+          <div className="site-container flex items-end justify-between gap-4">
+            <div className="min-w-0">
+              <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-2 sm:mb-3">공지사항</h1>
+              <p className="text-slate-500 text-base sm:text-lg">해커톤 관련 공지를 확인하세요</p>
             </div>
             <NoticeWriteButton />
           </div>
         </section>
 
         {/* Grid */}
-        <section className="py-16">
+        <section className="py-10 sm:py-16">
           <div className="site-container">
           {data.items.length === 0 ? (
             <p className="text-center text-slate-400 py-24 text-lg">
               등록된 공지사항이 없습니다.
             </p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {data.items.map((notice) => (
-                <div key={notice.id} className="group flex flex-col p-3 -m-3 rounded-2xl transition-colors hover:bg-slate-50">
-                  <Link href={`/notice/${notice.id}`} className="flex flex-col">
-                    {/* Thumbnail */}
-                    {(() => {
-                      const imgUrl = notice.thumbnail_url ?? notice.files.find((f) => f.content_type.startsWith("image/"))?.url ?? null;
-                      return (
-                        <div className="rounded-2xl overflow-hidden aspect-364/218 mb-4">
-                          {imgUrl ? (
-                            <img
-                              src={imgUrl}
-                              alt={notice.title}
-                              className="w-full h-full object-cover"
-                            />
-                          ) : (
-                            <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
-                              <img src="/favicon-1.png" alt="" className="w-24 h-24 object-contain" />
-                            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {data.items.map((notice) => {
+                const imgUrl = notice.thumbnail_url ?? notice.files.find((f) => f.content_type.startsWith("image/"))?.url ?? null;
+                return (
+                  <div key={notice.id} className="group flex flex-col p-3 -m-3 rounded-2xl transition-colors hover:bg-slate-50">
+                    <Link href={`/notice/${notice.id}`} className="flex sm:flex-col gap-4 sm:gap-0">
+                      {/* 텍스트 — 모바일:왼쪽 / 데스크톱:아래 */}
+                      <div className="flex-1 min-w-0 order-1 sm:order-2 sm:px-2 sm:mb-2">
+                        <div className="flex items-center justify-between gap-2 mb-1 sm:mb-1.5">
+                          <p className="text-xs sm:text-sm text-slate-400">
+                            {new Date(notice.created_at).toLocaleDateString("ko-KR")} · {notice.created_by.name}
+                          </p>
+                          {notice.is_pinned && (
+                            <NoticeBadge className="text-xs px-2 py-0.5 shrink-0">중요</NoticeBadge>
                           )}
                         </div>
-                      );
-                    })()}
-                    {/* Text */}
-                    <div className="px-2 mb-2">
-                      <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <p className="text-sm text-slate-400">
-                          {new Date(notice.created_at).toLocaleDateString("ko-KR")} · {notice.created_by.name}
-                        </p>
-                        {notice.is_pinned && (
-                          <NoticeBadge className="text-xs px-2 py-0.5 shrink-0">중요</NoticeBadge>
+                        <h3 className="text-base sm:text-lg font-bold text-slate-900 line-clamp-2">
+                          {notice.title}
+                        </h3>
+                      </div>
+                      {/* 썸네일 — 모바일:오른쪽 / 데스크톱:위 */}
+                      <div className="order-2 sm:order-1 w-32 h-24 sm:w-full sm:h-auto sm:aspect-364/218 rounded-xl sm:rounded-2xl overflow-hidden sm:mb-4 shrink-0">
+                        {imgUrl ? (
+                          <img src={imgUrl} alt={notice.title} className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
+                            <img src="/favicon-1.png" alt="" className="w-8 sm:w-24 h-8 sm:h-24 object-contain" />
+                          </div>
                         )}
                       </div>
-                      <h3 className="text-lg font-bold text-slate-900 line-clamp-2">
-                        {notice.title}
-                      </h3>
+                    </Link>
+                    <div className="flex justify-end px-2">
+                      <NoticeItemActions noticeId={notice.id} redirectTo="/notice" />
                     </div>
-                  </Link>
-                  <div className="flex justify-end px-2">
-                    <NoticeItemActions noticeId={notice.id} redirectTo="/notice" />
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
 

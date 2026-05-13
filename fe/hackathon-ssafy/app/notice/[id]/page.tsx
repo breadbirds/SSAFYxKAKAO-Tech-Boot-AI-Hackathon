@@ -99,13 +99,13 @@ export default async function NoticeDetailPage({
         </div>
 
         {/* 중앙 정렬 헤더 */}
-        <header className="mt-8 mb-10 text-center relative">
+        <header className="mt-8 mb-10 text-center">
           {notice.is_pinned && (
-            <div className="absolute bottom-0 right-0">
+            <div className="flex justify-center mb-3">
               <NoticeBadge className="inline-block text-xs px-3 py-1">중요</NoticeBadge>
             </div>
           )}
-          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 leading-snug mb-5">
+          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 leading-snug mb-4">
             {notice.title}
           </h1>
           <div className="flex items-center justify-center gap-2 text-sm text-slate-400">

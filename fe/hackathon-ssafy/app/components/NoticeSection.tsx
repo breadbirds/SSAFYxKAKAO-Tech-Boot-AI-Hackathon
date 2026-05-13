@@ -20,7 +20,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
     const list = notices.slice(0, 5);
 
     return (
-        <section className="bg-white py-32 rounded-t-3xl">
+        <section className="bg-white py-16 sm:py-24 lg:py-32 rounded-t-3xl">
             <div className="site-container">
                 <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12 lg:gap-24">
                     {/* Left: 공지사항 */}

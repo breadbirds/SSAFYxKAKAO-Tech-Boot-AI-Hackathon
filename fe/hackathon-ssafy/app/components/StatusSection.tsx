@@ -29,11 +29,11 @@ export default function StatusSection({ deadline }: StatusSectionProps) {
 
     return (
         <section className="bg-[#00001E]">
-            <div className="site-container pt- 25 pb-35 text-center">
+            <div className="site-container pt-1 pb-15 sm:pt-16 sm:pb-20 lg:pt-24 lg:pb-30 text-center">
                 <FadeIn>
                     <p className="text-base font-medium text-white/40 mb-6">제출 마감까지</p>
                     <div
-                        className="inline-flex items-baseline gap-4.5 font-bold text-[48px] sm:text-[64px] md:text-[72px] leading-none tracking-[-0.03em] tabular-nums text-white"
+                        className="inline-flex items-baseline gap-2 sm:gap-4.5 font-bold text-[32px] sm:text-[64px] md:text-[72px] leading-none tracking-[-0.03em] tabular-nums text-white"
                         aria-label="마감까지 남은 시간"
                     >
                         <span>
@@ -43,7 +43,7 @@ export default function StatusSection({ deadline }: StatusSectionProps) {
                             </span>
                         </span>
                         <span
-                            className="self-center inline-block w-px h-10 md:h-14 bg-white/20 mx-1"
+                            className="self-center inline-block w-px h-7 sm:h-10 md:h-14 bg-white/20 mx-1"
                             aria-hidden="true"
                         />
                         <span suppressHydrationWarning>{pad(time.h)}</span>

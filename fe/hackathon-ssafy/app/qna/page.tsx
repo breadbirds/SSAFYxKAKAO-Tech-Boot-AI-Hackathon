@@ -33,13 +33,13 @@ export default async function QnAPage() {
   return (
     <>
       <main className="min-h-screen bg-white pt-20">
-        <section className="bg-white border-b border-slate-100 py-16">
+        <section className="bg-white border-b border-slate-100 py-10 sm:py-16">
           <div className="site-container">
             <h1 className="text-4xl font-bold text-slate-900 mb-3">Q&amp;A</h1>
             <p className="text-slate-500 text-lg">운영진에게 궁금한 점을 남겨보세요</p>
           </div>
         </section>
-        <section className="py-16">
+        <section className="py-10 sm:py-16">
           <div className="site-container">
             <QnAClient initialQuestions={questions} />
           </div>
