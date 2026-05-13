@@ -86,7 +86,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                     <div className="mt-5.5">
                         <a
                             href={ctaHref}
-                            className="inline-flex items-center gap-2 px-[22px] py-[14px] rounded-full bg-[#3b5cff] text-[#e6ebff] font-semibold text-[15px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06),0_12px_30px_-12px_rgba(59,92,255,0.7)] hover:brightness-110 transition-all"
+                            className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5.5 py-3.5 rounded-full bg-[#3b5cff] text-[#e6ebff] font-semibold text-[15px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06),0_12px_30px_-12px_rgba(59,92,255,0.7)] hover:brightness-110 transition-all"
                         >
                             {ctaText} <span>→</span>
                         </a>

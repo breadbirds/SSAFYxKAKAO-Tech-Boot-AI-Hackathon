@@ -82,7 +82,7 @@ export default async function Home() {
 
                 <BenefitsSection />
 
-                <OrganizersSection />
+                <div className="hidden sm:block"><OrganizersSection /></div>
 
                 <Footer />
             </main>

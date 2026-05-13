@@ -55,7 +55,7 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
     return (
         <>
             <main className="pt-20 bg-white grow flex flex-col">
-                <div className="max-w-3xl w-full mx-auto px-6 py-16 flex flex-col grow">
+                <div className="max-w-4xl w-full mx-auto px-6 py-16 flex flex-col grow">
                     <div className="flex items-center justify-between">
                         <Link
                             href="/submit"

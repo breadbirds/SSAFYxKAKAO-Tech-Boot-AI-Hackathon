@@ -8,27 +8,27 @@ const marqueeItems = [...half, ...half];
 
 export default function OrganizersSection() {
     return (
-        <section className="bg-slate-50 py-32">
-            <div className="site-container flex flex-col items-center gap-14">
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-900">주최 기관</h2>
+        <section className="bg-slate-50 py-16 sm:py-32">
+            <div className="site-container flex flex-col items-center gap-10 sm:gap-14">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900">주최 기관</h2>
 
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-10 sm:gap-16">
-                    <div className="flex flex-col items-center gap-3">
-                        <span className="text-[52px] font-extrabold text-[#3b5cff] leading-none tracking-tight">
+                <div className="flex items-center justify-center gap-6 sm:gap-16">
+                    <div className="flex flex-col items-center gap-2 sm:gap-3">
+                        <span className="text-[36px] sm:text-[52px] font-extrabold text-[#3b5cff] leading-none tracking-tight">
                             SSAFY
                         </span>
-                        <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-slate-400">
+                        <span className="whitespace-nowrap text-[9px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-slate-400">
                             Samsung SW AI Academy
                         </span>
                     </div>
 
-                    <span className="text-3xl font-light text-slate-400 hidden sm:block">×</span>
+                    <span className="text-xl sm:text-3xl font-light text-slate-300">×</span>
 
-                    <div className="flex flex-col items-center gap-3">
-                        <span className="text-[52px] font-extrabold text-[#E8A000] leading-none tracking-tight">
+                    <div className="flex flex-col items-center gap-2 sm:gap-3">
+                        <span className="text-[36px] sm:text-[52px] font-extrabold text-[#E8A000] leading-none tracking-tight">
                             Kakao
                         </span>
-                        <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-slate-400">
+                        <span className="whitespace-nowrap text-[9px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-slate-400">
                             KakaoTech Bootcamp
                         </span>
                     </div>

@@ -80,7 +80,7 @@ export default function ScheduleSection() {
                 {/* Timeline */}
                 <FadeIn delay={100} className="mb-16">
                     <div className="relative flex items-start justify-between pt-8">
-                        <div className="absolute top-[11px] left-0 right-0 h-px bg-gray-200" />
+                        <div className="absolute top-10.75 left-0 right-0 h-px bg-gray-200" />
                         {phases.map((phase, i) => {
                             const isCurrent = i === currentIndex;
                             return (
