@@ -29,7 +29,7 @@ export default function StatusSection({ deadline }: StatusSectionProps) {
 
     return (
         <section className="bg-[#00001E]">
-            <div className="site-container py-40 text-center">
+            <div className="site-container pt- 25 pb-35 text-center">
                 <FadeIn>
                     <p className="text-base font-medium text-white/40 mb-6">제출 마감까지</p>
                     <div

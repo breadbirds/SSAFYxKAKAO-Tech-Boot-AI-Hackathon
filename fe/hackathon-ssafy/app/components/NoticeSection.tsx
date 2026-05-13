@@ -14,21 +14,6 @@ export interface NoticeSectionProps {
     notices: Notice[];
 }
 
-function SplitTitle({ title, textClass }: { title: string; textClass: string }) {
-    const match = title.match(/^(\[.*?\])\s*(.*)/);
-    const badge = match ? match[1] : null;
-    const text = match ? match[2] : title;
-    return (
-        <>
-            {badge && (
-                <span className="shrink-0 text-[12px] font-semibold text-[#061E91] border border-[#061E91]/30 rounded px-2 py-0.5">
-                    {badge}
-                </span>
-            )}
-            <span className={`truncate ${textClass}`}>{text}</span>
-        </>
-    );
-}
 
 export default function NoticeSection({ notices }: NoticeSectionProps) {
     const featured = notices[0] ?? null;
@@ -71,10 +56,9 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                                                 {String(++counter).padStart(2, '0')}
                                                             </span>
                                                         )}
-                                                        <SplitTitle
-                                                            title={n.title}
-                                                            textClass="text-[17px] leading-snug text-slate-800"
-                                                        />
+                                                        <span className={`truncate text-[17px] leading-snug text-slate-800${n.badge ? ' font-bold' : ''}`}>
+                                                            {n.title}
+                                                        </span>
                                                     </div>
                                                     <span className="font-mono text-[13px] text-slate-400 shrink-0">
                                                         {n.date}
