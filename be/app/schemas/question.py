@@ -25,7 +25,6 @@ class QuestionAnswer(BaseModel):
 
 class QuestionDetail(BaseModel):
     id: int = Field(description="질문 ID")
-    submission_id: int = Field(description="제출물 ID")
     content: str = Field(description="질문 내용")
     answer: str | None = Field(description="답변 내용. 미답변 시 null")
     asked_by: AuthorSchema = Field(validation_alias="asker", description="질문 작성자")

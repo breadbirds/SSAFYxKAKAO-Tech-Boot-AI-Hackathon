@@ -143,7 +143,7 @@ app.include_router(auth.router,        prefix="/api/v1/auth")
 app.include_router(notices.router,     prefix="/api/v1/notices")
 app.include_router(submissions.router, prefix="/api/v1/submissions")
 app.include_router(likes.router,       prefix="/api/v1/submissions")
-app.include_router(questions.router,   prefix="/api/v1/submissions")
+app.include_router(questions.router,   prefix="/api/v1/questions")
 
 # S3 미설정 시 로컬 업로드 디렉토리를 정적 파일로 서빙
 _upload_dir = Path(settings.UPLOAD_DIR)
