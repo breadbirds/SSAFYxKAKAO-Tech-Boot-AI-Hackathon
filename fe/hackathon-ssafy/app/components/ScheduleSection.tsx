@@ -52,7 +52,7 @@ function DayCard({ date, weekday, subtitle, items }: { date: string; weekday: st
             <div className="border-t border-gray-200 mt-4 mb-2" />
             {items.map((item) => (
                 <div key={item.time} className="flex items-center gap-6 py-3 border-b border-gray-100 last:border-0">
-                    <span className={`font-mono text-[14px] w-12 shrink-0 ${item.highlight ? 'font-bold text-[#061E91]' : 'text-gray-500'}`}>
+                    <span className={`text-[14px] w-12 shrink-0 ${item.highlight ? 'font-bold text-[#061E91]' : 'text-gray-500'}`}>
                         {item.time}
                     </span>
                     <span className={`text-[15px] ${item.highlight ? 'font-bold text-[#061E91]' : 'text-gray-700'}`}>
@@ -91,7 +91,7 @@ export default function ScheduleSection() {
                                         )}
                                         <span className={`absolute inset-0 rounded-full border-2 ${phase.active ? 'bg-[#061E91] border-[#061E91]' : 'bg-white border-gray-300'}`} />
                                     </div>
-                                    <p className="font-mono text-[12px] text-gray-400 absolute -top-6">{phase.dates}</p>
+                                    <p className="text-[12px] text-gray-400 absolute -top-6">{phase.dates}</p>
                                     <p className={`text-[14px] font-semibold mt-2 ${phase.active ? 'text-[#061E91]' : 'text-gray-500'}`}>
                                         {phase.label}
                                     </p>

@@ -50,7 +50,7 @@ export default function Header() {
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-3 font-mono text-[13px] tracking-[0.12em] uppercase"
+          className="flex items-center gap-3 text-[13px] tracking-[0.12em] uppercase"
         >
           <Image src="/favicon-4.png" alt="logo" width={24} height={24} className="shrink-0" />
           <span className="text-[#3b5cff]">SSAFY</span>
@@ -82,12 +82,12 @@ export default function Header() {
                   className="rounded-full object-cover shrink-0 w-7 h-7"
                 />
               )}
-              <span className="font-mono text-[12px] tracking-[0.08em] text-[#e6ebff] max-w-30 truncate">
+              <span className="text-[12px] tracking-[0.08em] text-[#e6ebff] max-w-30 truncate">
                 {user.name}
               </span>
               <button
                 onClick={handleLogout}
-                className="font-mono text-[12px] tracking-[0.12em] uppercase text-[#e6ebff] px-4.5 py-2.5 rounded-full border border-[rgba(150,170,255,0.18)] bg-[rgba(20,25,60,0.4)] backdrop-blur-sm hover:bg-[rgba(20,25,60,0.7)] transition-colors"
+                className="text-[12px] tracking-[0.12em] uppercase text-[#e6ebff] px-4.5 py-2.5 rounded-full border border-[rgba(150,170,255,0.18)] bg-[rgba(20,25,60,0.4)] backdrop-blur-sm hover:bg-[rgba(20,25,60,0.7)] transition-colors"
               >
                 로그아웃
               </button>
@@ -95,7 +95,7 @@ export default function Header() {
           ) : (
             <Link
               href="/login"
-              className="font-mono text-[12px] tracking-[0.12em] uppercase text-[#e6ebff] px-4.5 py-2.5 rounded-full border border-[rgba(150,170,255,0.18)] bg-[rgba(20,25,60,0.4)] backdrop-blur-sm hover:bg-[rgba(20,25,60,0.7)] transition-colors"
+              className="text-[12px] tracking-[0.12em] uppercase text-[#e6ebff] px-4.5 py-2.5 rounded-full border border-[rgba(150,170,255,0.18)] bg-[rgba(20,25,60,0.4)] backdrop-blur-sm hover:bg-[rgba(20,25,60,0.7)] transition-colors"
             >
               로그인
             </Link>

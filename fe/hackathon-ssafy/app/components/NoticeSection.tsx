@@ -52,7 +52,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                                                 {n.badge}
                                                             </NoticeBadge>
                                                         ) : (
-                                                            <span className="shrink-0 w-10 inline-flex items-center justify-center font-mono text-[13px] text-slate-400">
+                                                            <span className="shrink-0 w-10 inline-flex items-center justify-center text-[13px] text-slate-400">
                                                                 {String(++counter).padStart(2, '0')}
                                                             </span>
                                                         )}
@@ -60,7 +60,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                                             {n.title}
                                                         </span>
                                                     </div>
-                                                    <span className="font-mono text-[13px] text-slate-400 shrink-0">
+                                                    <span className="text-[13px] text-slate-400 shrink-0">
                                                         {n.date}
                                                     </span>
                                                 </div>
@@ -103,7 +103,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                 )}
                                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                                 <div className="absolute inset-x-0 top-0 px-10 pt-10 pb-20 bg-linear-to-b from-black/85 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <p className="font-mono text-[13px] text-white/60 mb-1.5">{featured.date}</p>
+                                    <p className="text-[13px] text-white/60 mb-1.5">{featured.date}</p>
                                     <h3 className="text-[24px] font-bold text-white line-clamp-3">{featured.title}</h3>
                                 </div>
                             </Link>

@@ -48,7 +48,7 @@ export function MarkdownEditor({ value, onChange, placeholder, required, rows = 
                     onChange={(e) => onChange(e.target.value)}
                     placeholder={placeholder}
                     style={{ height: '100%', resize: 'none' }}
-                    className={`w-full px-4 py-3 text-slate-900 focus:outline-none overflow-y-auto font-mono text-sm rounded-b-xl${
+                    className={`w-full px-4 py-3 text-slate-900 focus:outline-none overflow-y-auto text-sm rounded-b-xl${
                         tab === 'preview' ? ' hidden' : ''
                     }`}
                 />

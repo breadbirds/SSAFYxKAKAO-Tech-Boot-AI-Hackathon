@@ -51,7 +51,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
             {/* Body */}
             <div className="relative z-20 max-w-360 mx-auto px-25 pt-14 pb-16 lg:pb-0 lg:relative">
                 <div className="lg:max-w-[560px]">
-                    <span className="block font-mono text-[12px] tracking-[0.2em] uppercase text-[#7c8cff] mb-3.5">
+                    <span className="block text-[12px] tracking-[0.2em] uppercase text-[#7c8cff] mb-3.5">
                         {subtext}
                     </span>
                     <h1 className="text-[36px] sm:text-[44px] font-semibold tracking-[-0.02em] text-[#e6ebff] leading-[1.12] whitespace-pre-line">
@@ -61,7 +61,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
 
                 {/* Event card — stacked on mobile, absolute on desktop */}
                 <aside className="mt-8 lg:absolute lg:top-8 lg:right-25 lg:w-150 bg-[rgba(10,14,40,0.72)] backdrop-blur-xl border border-[rgba(150,170,255,0.18)] rounded-[22px] p-9 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]">
-                    <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em] uppercase text-[#8a93b8]">
+                    <div className="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-[#8a93b8]">
                         <span>Event Details</span>
                         <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80] shadow-[0_0_8px_#4ade80]" />
                     </div>
@@ -79,9 +79,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                             key={k}
                             className="flex items-baseline justify-between gap-4 py-4 border-t border-[rgba(150,170,255,0.18)]"
                         >
-                            <span className="font-mono text-[12px] tracking-[0.14em] uppercase text-[#8a93b8] shrink-0">
-                                {k}
-                            </span>
+                            <span className="text-[12px] tracking-[0.14em] uppercase text-[#8a93b8] shrink-0">{k}</span>
                             <span className="text-[18px] font-semibold text-[#e6ebff] text-right">{v}</span>
                         </div>
                     ))}
@@ -90,7 +88,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                             href={ctaHref}
                             className="inline-flex items-center gap-2 px-[22px] py-[14px] rounded-full bg-[#3b5cff] text-[#0a0d22] font-semibold text-[15px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06),0_12px_30px_-12px_rgba(59,92,255,0.7)] hover:brightness-110 transition-all"
                         >
-                            {ctaText} <span className="font-mono">→</span>
+                            {ctaText} <span>→</span>
                         </a>
                     </div>
                 </aside>
@@ -99,14 +97,14 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
             {/* Bleed image — overflows section bottom by 160px on desktop */}
             <div className="hidden lg:block absolute inset-0 pointer-events-none z-4">
                 <div className="max-w-360 mx-auto relative h-full">
-                    <div className="absolute left-19 top-63 w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
+                    <div className="absolute left-23 top-65 w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
                         <Image
                             src="/hero-3d.webp"
                             alt=""
                             width={720}
                             height={600}
                             className="object-contain object-left"
-                            style={{ width: '100%', height: 'auto' }}
+                            style={{ width: '93%', height: 'auto' }}
                             priority
                         />
                     </div>

@@ -59,7 +59,7 @@ function LoginContent() {
                 <div className="text-center mt-6">
                     <Link
                         href="/"
-                        className="font-mono text-xs tracking-[0.12em] uppercase text-[#8a93b8] hover:text-[#e6ebff] transition-colors"
+                        className="text-xs tracking-[0.12em] uppercase text-[#8a93b8] hover:text-[#e6ebff] transition-colors"
                     >
                         ← 홈으로 돌아가기
                     </Link>
