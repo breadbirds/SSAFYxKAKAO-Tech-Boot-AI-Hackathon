@@ -39,7 +39,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                 const slots = Array.from({ length: 5 }, (_, i) => list[i] ?? null);
                                 let counter = 0;
                                 return slots.map((n, i) => (
-                                    <div key={i} className="border-t border-slate-200">
+                                    <div key={i} className={`border-t border-slate-200${i >= 3 ? ' hidden sm:block' : ''}`}>
                                         {n ? (
                                             <Link
                                                 href={n.id ? `/notice/${n.id}` : '/notice'}
@@ -56,7 +56,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                                                 {String(++counter).padStart(2, '0')}
                                                             </span>
                                                         )}
-                                                        <span className={`truncate text-[17px] leading-snug text-slate-800${n.badge ? ' font-bold' : ''}`}>
+                                                        <span className={`truncate text-[14px] sm:text-[17px] leading-snug text-slate-800${n.badge ? ' font-bold' : ''}`}>
                                                             {n.title}
                                                         </span>
                                                     </div>

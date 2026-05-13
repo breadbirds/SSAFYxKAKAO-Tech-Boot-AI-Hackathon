@@ -80,7 +80,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                             className="flex items-baseline justify-between gap-4 py-4 border-t border-[rgba(150,170,255,0.18)]"
                         >
                             <span className="text-[12px] tracking-[0.14em] uppercase text-[#8a93b8] shrink-0">{k}</span>
-                            <span className="text-[18px] font-semibold text-[#e6ebff] text-right">{v}</span>
+                            <span className="text-[14px] sm:text-[18px] font-semibold text-[#e6ebff] text-right">{v}</span>
                         </div>
                     ))}
                     <div className="mt-5.5">

@@ -80,7 +80,7 @@ export default async function Home() {
                 <NoticeSection notices={notices} />
                 <ScheduleSection />
 
-                <BenefitsSection />
+                <div className="hidden sm:block"><BenefitsSection /></div>
 
                 <div className="hidden sm:block"><OrganizersSection /></div>
 

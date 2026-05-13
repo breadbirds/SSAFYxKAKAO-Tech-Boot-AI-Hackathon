@@ -109,7 +109,7 @@ export default async function SubmitPage({
         </section>
 
         {/* Grid */}
-        <section className="py-16">
+        <section className="pt-6 pb-16 sm:py-16">
           <div className="site-container">
           {data.items.length === 0 ? (
             <p className="text-center text-slate-400 py-24 text-lg">

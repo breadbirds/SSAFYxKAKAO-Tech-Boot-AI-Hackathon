@@ -70,7 +70,7 @@ export default function ScheduleSection() {
     return (
         <section className="bg-white py-16 sm:py-24 lg:py-32">
             <div className="site-container">
-                <FadeIn className="text-center mb-16">
+                <FadeIn className="text-center mb-8 sm:mb-16">
                     <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
                         해커톤 <span className="text-[#061E91]">일정 안내</span>
                     </h2>

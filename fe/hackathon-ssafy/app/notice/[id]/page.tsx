@@ -78,11 +78,11 @@ export default async function NoticeDetailPage({ params }: { params: Promise<{ i
     return (
         <>
             <main className="pt-20 bg-white grow flex flex-col">
-                <div className="max-w-4xl w-full mx-auto px-6 py-16 flex flex-col grow">
+                <div className="max-w-4xl w-full mx-auto px-6 pt-6 pb-16 md:py-16 flex flex-col grow">
                     <div className="flex items-center justify-between">
                         <Link
                             href="/notice"
-                            className="text-sm text-slate-500 px-3 py-2.5 rounded-lg transition-colors hover:bg-slate-100"
+                            className="hidden md:inline-block text-sm text-slate-500 px-3 py-2.5 rounded-lg transition-colors hover:bg-slate-100"
                         >
                             ← 공지사항 목록
                         </Link>
@@ -90,7 +90,7 @@ export default async function NoticeDetailPage({ params }: { params: Promise<{ i
                     </div>
 
                     {/* 중앙 정렬 헤더 */}
-                    <header className="mt-8 mb-10 text-center">
+                    <header className="mt-4 md:mt-8 mb-10 text-center">
                         {notice.is_pinned && (
                             <div className="flex justify-center mb-3">
                                 <NoticeBadge className="inline-block text-xs px-3 py-1">중요</NoticeBadge>
