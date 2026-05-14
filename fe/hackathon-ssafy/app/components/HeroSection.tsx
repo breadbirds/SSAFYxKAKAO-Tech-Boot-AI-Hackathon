@@ -49,7 +49,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
             )}
 
             {/* Body */}
-            <div className="relative z-20 max-w-360 mx-auto px-5 sm:px-10 lg:px-25 pt-14 pb-16 lg:pb-0 lg:relative">
+            <div className="relative z-20 max-w-360 mx-auto px-5 sm:px-10 lg:px-32 pt-14 pb-16 lg:pb-0 lg:relative">
                 <div className="lg:max-w-[560px]">
                     <span className="block text-[12px] tracking-[0.2em] uppercase text-[#7c8cff] mb-3.5">
                         {subtext}
@@ -60,7 +60,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                 </div>
 
                 {/* Event card — stacked on mobile, absolute on desktop */}
-                <aside className="mt-8 lg:absolute lg:top-8 lg:right-25 lg:w-150 bg-[rgba(10,14,40,0.72)] backdrop-blur-xl border border-[rgba(150,170,255,0.18)] rounded-[22px] p-6 sm:p-9 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]">
+                <aside className="mt-8 lg:absolute lg:top-8 lg:right-32 lg:w-150 bg-[rgba(10,14,40,0.72)] backdrop-blur-xl border border-[rgba(150,170,255,0.18)] rounded-[22px] p-6 sm:p-9 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]">
                     <div className="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-[#8a93b8]">
                         <span>Event Details</span>
                         <span className="w-1.5 h-1.5 rounded-full bg-[#fff287] shadow-[0_0_8px_#fff287]" />
@@ -80,7 +80,9 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                             className="flex items-baseline justify-between gap-4 py-4 border-t border-[rgba(150,170,255,0.18)]"
                         >
                             <span className="text-[12px] tracking-[0.14em] uppercase text-[#8a93b8] shrink-0">{k}</span>
-                            <span className="text-[14px] sm:text-[18px] font-semibold text-[#e6ebff] text-right">{v}</span>
+                            <span className="text-[14px] sm:text-[18px] font-semibold text-[#e6ebff] text-right">
+                                {v}
+                            </span>
                         </div>
                     ))}
                     <div className="mt-5.5">
@@ -104,7 +106,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                             width={720}
                             height={600}
                             className="object-contain object-left"
-                            style={{ width: '93%', height: 'auto' }}
+                            style={{ width: '90%', height: 'auto' }}
                             priority
                         />
                     </div>
