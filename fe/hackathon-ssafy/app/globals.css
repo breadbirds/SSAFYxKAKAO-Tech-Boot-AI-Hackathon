@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
 html {
+    background-color: #00001E;
     scrollbar-width: thin;
     scrollbar-color: rgba(0, 0, 30, 0.8) #00001E;
 }
