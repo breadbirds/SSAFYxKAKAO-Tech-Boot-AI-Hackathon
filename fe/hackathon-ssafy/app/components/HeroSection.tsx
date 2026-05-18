@@ -7,7 +7,7 @@ import SubmitButton from '@/app/components/SubmitButton';
 
 export interface HeroSectionProps {
     headline: string;
-    subtext: string;
+    subtext?: string;
     ctaText: string;
     ctaHref: string;
 }
@@ -52,9 +52,11 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
             {/* Body */}
             <div className="relative z-20 max-w-360 mx-auto px-5 sm:px-10 lg:px-20 xl:px-32 pt-14 pb-16 lg:pb-20 lg:flex lg:items-start lg:justify-between lg:gap-12">
                 <div className="lg:max-w-[560px] lg:pt-8">
-                    <span className="block text-[12px] tracking-[0.2em] uppercase text-[#7c8cff] mb-3.5">
-                        {subtext}
-                    </span>
+                    {subtext && (
+                        <span className="block text-[12px] tracking-[0.2em] uppercase text-[#7c8cff] mb-3.5">
+                            {subtext}
+                        </span>
+                    )}
                     <h1 className="text-[36px] sm:text-[44px] font-semibold tracking-[-0.02em] text-[#e6ebff] leading-[1.12] whitespace-pre-line">
                         {headline}
                     </h1>
@@ -89,7 +91,15 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                     <div className="mt-5.5">
                         <SubmitButton href={ctaHref} variant="ghost" className="w-full sm:w-auto">
                             {ctaText}
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                            >
                                 <path d="M5 12h14M13 5l7 7-7 7" />
                             </svg>
                         </SubmitButton>
@@ -100,14 +110,14 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
             {/* Bleed image — overflows section bottom by 160px on desktop */}
             <div className="hidden lg:block absolute inset-0 pointer-events-none z-4">
                 <div className="max-w-360 mx-auto relative h-full">
-                    <div className="absolute left-25 top-57 w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
+                    <div className="absolute left-27 top-60 w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
                         <Image
                             src="/hero-3d.webp"
                             alt=""
                             width={720}
                             height={600}
                             className="object-contain object-left"
-                            style={{ width: '82%', height: 'auto' }}
+                            style={{ width: '80%', height: 'auto' }}
                             priority
                         />
                     </div>
