@@ -9,11 +9,11 @@ const marqueeItems = [...half, ...half];
 export default function OrganizersSection() {
     return (
         <section className="bg-slate-50 py-16 sm:py-20">
-            <div className="site-container flex flex-col items-center gap-10 sm:gap-13">
+            <div className="site-container flex flex-col gap-10 sm:gap-13">
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900">함께하는 기관</h2>
 
-                <div className="flex items-center justify-center gap-6 sm:gap-10">
-                    <div className="flex w-28 sm:w-40 justify-center">
+                <div className="flex items-center gap-6 sm:gap-10">
+                    <div className="flex w-28 sm:w-40">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                             src="/ssafy-logo-remove-background.png"
@@ -24,7 +24,7 @@ export default function OrganizersSection() {
 
                     {/* <span className="text-xl sm:text-3xl font-light text-slate-300">×</span> */}
 
-                    <div className="flex w-28 sm:w-40 justify-center">
+                    <div className="flex w-28 sm:w-40">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                             src="/kakao-logo-remove-background.png"

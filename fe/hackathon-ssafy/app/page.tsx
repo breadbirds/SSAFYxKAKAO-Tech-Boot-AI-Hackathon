@@ -3,7 +3,6 @@ export const dynamic = 'force-dynamic';
 import HeroSection from './components/HeroSection';
 import NoticeSection, { type Notice } from './components/NoticeSection';
 import StatusSection from './components/StatusSection';
-import OrganizersSection from './components/OrganizersSection';
 import BenefitsSection from './components/BenefitsSection';
 import LocationSection from './components/LocationSection';
 import ScheduleSection from './components/ScheduleSection';
@@ -80,13 +79,7 @@ export default async function Home() {
                     <BenefitsSection />
                 </div>
 
-                <div className="hidden sm:block">
-                    <LocationSection />
-                </div>
-
-                <div className="hidden sm:block">
-                    <OrganizersSection />
-                </div>
+                <LocationSection />
 
                 <Footer />
             </main>

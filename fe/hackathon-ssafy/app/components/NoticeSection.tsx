@@ -25,7 +25,10 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                     {/* Left: 공지사항 */}
                     <FadeIn className="flex flex-col min-w-0">
                         <div className="flex items-center justify-between mb-8">
-                            <h2 className="text-[28px] font-bold text-slate-900">공지사항</h2>
+                            <div>
+                                <p className="text-xs tracking-[0.2em] uppercase text-[#061E91] mb-2">Notice</p>
+                                <h2 className="text-3xl font-bold text-slate-900">공지사항</h2>
+                            </div>
                             <Link
                                 href="/notice"
                                 className="text-sm text-slate-400 px-4 py-2.5 -mr-4 rounded-lg transition-colors hover:bg-slate-100"
@@ -89,7 +92,8 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                     {/* Right: 새소식 */}
                     <FadeIn delay={150} className="flex flex-col min-w-0">
                         <div className="mb-8">
-                            <h2 className="text-[28px] font-bold text-slate-900">새소식</h2>
+                            <p className="text-xs tracking-[0.2em] uppercase text-[#061E91] mb-2">New</p>
+                            <h2 className="text-3xl font-bold text-slate-900">새소식</h2>
                         </div>
                         {featured && (
                             <Link

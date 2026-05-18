@@ -118,11 +118,9 @@ export default function ScheduleSection() {
     return (
         <section className="bg-white py-16 sm:py-20 lg:py-20">
             <div className="site-container">
-                <FadeIn className="text-center mb-8 sm:mb-16">
-                    <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
-                        해커톤 <span className="text-[#061E91]">일정 안내</span>
-                    </h2>
-                    <p className="text-[15px] text-gray-500">참가 신청부터 시상까지의 여정을 한눈에 확인하세요.</p>
+                <FadeIn className="mb-8 sm:mb-16">
+                    <p className="text-xs tracking-[0.2em] uppercase text-[#061E91] mb-3">Schedule</p>
+                    <h2 className="text-3xl font-bold text-slate-900">해커톤 일정 안내</h2>
                 </FadeIn>
 
                 {/* Timeline */}
