@@ -64,9 +64,8 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
 
                 {/* Event card */}
                 <aside className="mt-8 lg:mt-0 lg:w-150 lg:shrink-0 bg-[rgba(10,14,40,0.72)] backdrop-blur-xl border border-[rgba(150,170,255,0.18)] rounded-[22px] p-6 sm:p-9 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]">
-                    <div className="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-[#8a93b8]">
+                    <div className="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-[#64DCFF]">
                         <span>Event Details</span>
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#fff287] shadow-[0_0_8px_#fff287]" />
                     </div>
                     <h2 className="text-[28px] sm:text-[32px] font-bold tracking-tight text-[#e6ebff] mt-4 mb-5">
                         해커톤 세부 사항

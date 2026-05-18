@@ -76,18 +76,13 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
         <>
             <main className="pt-20 bg-white grow flex flex-col">
                 <div className="max-w-3xl w-full mx-auto px-6 pt-6 pb-16 md:py-16 flex flex-col grow">
-                    <div className="flex items-center justify-between">
+                    <div>
                         <Link
                             href="/submit"
                             className="hidden md:inline-block text-sm text-slate-500 px-4 py-2.5 rounded-lg transition-colors hover:bg-slate-100"
                         >
                             ← 출품작 목록
                         </Link>
-                        <SubmissionActions
-                            submissionId={submission.id}
-                            submittedById={submission.submitted_by.id}
-                            redirectTo="/submit"
-                        />
                     </div>
 
                     {/* 중앙 정렬 헤더 */}
@@ -173,6 +168,15 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                             )}
                         </div>
                     )}
+
+                    {/* 수정 / 삭제 */}
+                    <div className="flex justify-end mt-8 pt-6 border-t border-slate-100">
+                        <SubmissionActions
+                            submissionId={submission.id}
+                            submittedById={submission.submitted_by.id}
+                            redirectTo="/submit"
+                        />
+                    </div>
 
                     {/* 이전글 / 다음글 */}
                     {(adjacent.prev || adjacent.next) && (
