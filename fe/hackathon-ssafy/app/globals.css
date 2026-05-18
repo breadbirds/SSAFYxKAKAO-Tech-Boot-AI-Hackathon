@@ -109,6 +109,12 @@ body {
         padding-inline: 1.5rem;
     }
 
+    @media (min-width: 1024px) {
+        .site-container {
+            padding-inline: 5rem;
+        }
+    }
+
 
     .markdown-content {
         min-width: 0;

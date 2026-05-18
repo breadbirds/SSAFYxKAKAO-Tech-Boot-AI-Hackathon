@@ -108,7 +108,7 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
                         {data.items.length === 0 ? (
                             <p className="text-center text-slate-400 py-24 text-lg">제출된 출품작이 없습니다.</p>
                         ) : (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-9">
                                 {data.items.map((item) => {
                                     const imgUrl =
                                         item.thumbnail_url ??
