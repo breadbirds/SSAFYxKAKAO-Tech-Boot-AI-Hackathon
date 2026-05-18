@@ -14,7 +14,6 @@ export interface NoticeSectionProps {
     notices: Notice[];
 }
 
-
 export default function NoticeSection({ notices }: NoticeSectionProps) {
     const featured = notices[0] ?? null;
     const list = notices.slice(0, 5);
@@ -39,7 +38,10 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                 const slots = Array.from({ length: 5 }, (_, i) => list[i] ?? null);
                                 let counter = 0;
                                 return slots.map((n, i) => (
-                                    <div key={i} className={`border-t border-slate-200${i >= 3 ? ' hidden sm:block' : ''}`}>
+                                    <div
+                                        key={i}
+                                        className={`border-t border-slate-200${i >= 3 ? ' hidden sm:block' : ''}`}
+                                    >
                                         {n ? (
                                             <Link
                                                 href={n.id ? `/notice/${n.id}` : '/notice'}
@@ -56,7 +58,9 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                                                 {String(++counter).padStart(2, '0')}
                                                             </span>
                                                         )}
-                                                        <span className={`truncate text-[14px] sm:text-[17px] leading-snug text-slate-800${n.badge ? ' font-bold' : ''}`}>
+                                                        <span
+                                                            className={`truncate text-[14px] sm:text-[17px] leading-snug text-slate-800${n.badge ? ' font-bold' : ''}`}
+                                                        >
                                                             {n.title}
                                                         </span>
                                                     </div>
@@ -69,7 +73,9 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                             <div className="py-4 px-3 -mx-3" aria-hidden="true">
                                                 <div className="flex items-center gap-3">
                                                     <span className="shrink-0 w-10" />
-                                                    <span className="text-[17px] leading-snug opacity-0 select-none">placeholder</span>
+                                                    <span className="text-[17px] leading-snug opacity-0 select-none">
+                                                        placeholder
+                                                    </span>
                                                 </div>
                                             </div>
                                         )}

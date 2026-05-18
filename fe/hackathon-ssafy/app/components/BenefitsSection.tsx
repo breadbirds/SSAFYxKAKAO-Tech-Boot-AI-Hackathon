@@ -25,13 +25,11 @@ import FadeIn from './FadeIn';
 
 export default function BenefitsSection() {
     return (
-        <section className="bg-white py-32">
+        <section className="bg-white py-20">
             <div className="site-container">
                 <FadeIn className="text-center mb-16">
                     <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">참가자 특전</h2>
-                    <p className="text-slate-500 text-lg max-w-xl mx-auto">
-                        본선 진출팀에게 주어지는 특별한 혜택
-                    </p>
+                    <p className="text-slate-500 text-lg max-w-xl mx-auto">본선 진출팀에게 주어지는 특별한 혜택</p>
                 </FadeIn>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                     {benefits.map((b, i) => (
