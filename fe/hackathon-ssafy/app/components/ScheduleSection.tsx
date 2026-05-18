@@ -24,24 +24,34 @@ interface ScheduleItem {
 }
 
 const day1: ScheduleItem[] = [
-    { time: '09:00', title: '등록 & 체크인' },
-    { time: '10:00', title: '개회식 & 오리엔테이션' },
-    { time: '11:00', title: '주제 발표 및 본선 개시', highlight: true },
-    { time: '13:00', title: '점심 식사' },
-    { time: '18:00', title: '1차 멘토링 · 중간 점검' },
-    { time: '22:00', title: '야식 & 자유 개발' },
+    { time: '10:00', title: '개회식 & 아이스 브레이킹' },
+    { time: '11:30', title: '점심 식사' },
+    { time: '12:30', title: '자유 개발', highlight: true },
+    { time: '17:00', title: 'AI 특강' },
+    { time: '18:00', title: '저녁 식사' },
+    { time: '19:00', title: '자유 개발' },
 ];
 
 const day2: ScheduleItem[] = [
-    { time: '06:00', title: '아침 식사' },
-    { time: '09:00', title: '코드 제출 마감', highlight: true },
-    { time: '10:00', title: '발표 준비' },
-    { time: '13:00', title: '본선 발표' },
-    { time: '16:00', title: '심사 및 시상식' },
-    { time: '17:30', title: '폐회식' },
+    { time: '08:30', title: '제출 마감 · 아침 식사' },
+    { time: '09:30', title: '팀별 발표 및 결선 진출팀 선발' },
+    { time: '11:00', title: '점심 식사' },
+    { time: '12:00', title: '결선 발표' },
+    { time: '14:20', title: '심사 및 시상식' },
+    { time: '14:50', title: '폐회식' },
 ];
 
-function DayCard({ date, weekday, subtitle, items }: { date: string; weekday: string; subtitle: string; items: ScheduleItem[] }) {
+function DayCard({
+    date,
+    weekday,
+    subtitle,
+    items,
+}: {
+    date: string;
+    weekday: string;
+    subtitle: string;
+    items: ScheduleItem[];
+}) {
     return (
         <div className="bg-white rounded-2xl border border-gray-200 p-5 md:p-8 flex-1">
             <div className="flex items-baseline gap-3 mb-1">
@@ -52,7 +62,9 @@ function DayCard({ date, weekday, subtitle, items }: { date: string; weekday: st
             <div className="border-t border-gray-200 mt-4 mb-2" />
             {items.map((item) => (
                 <div key={item.time} className="flex items-center gap-6 py-3 border-b border-gray-100 last:border-0">
-                    <span className={`text-[14px] w-12 shrink-0 ${item.highlight ? 'font-bold text-[#061E91]' : 'text-gray-500'}`}>
+                    <span
+                        className={`text-[14px] w-12 shrink-0 ${item.highlight ? 'font-bold text-[#061E91]' : 'text-gray-500'}`}
+                    >
                         {item.time}
                     </span>
                     <span className={`text-[15px] ${item.highlight ? 'font-bold text-[#061E91]' : 'text-gray-700'}`}>
@@ -89,10 +101,16 @@ export default function ScheduleSection() {
                                         {isCurrent && (
                                             <span className="absolute inset-0 rounded-full bg-[#061E91] animate-ping opacity-60" />
                                         )}
-                                        <span className={`absolute inset-0 rounded-full border-2 ${phase.active ? 'bg-[#061E91] border-[#061E91]' : 'bg-white border-gray-300'}`} />
+                                        <span
+                                            className={`absolute inset-0 rounded-full border-2 ${phase.active ? 'bg-[#061E91] border-[#061E91]' : 'bg-white border-gray-300'}`}
+                                        />
                                     </div>
-                                    <p className="hidden sm:block text-[12px] text-gray-400 absolute -top-6">{phase.dates}</p>
-                                    <p className={`text-[11px] sm:text-[14px] font-semibold mt-2 text-center px-1 ${phase.active ? 'text-[#061E91]' : 'text-gray-500'}`}>
+                                    <p className="hidden sm:block text-[12px] text-gray-400 absolute -top-6">
+                                        {phase.dates}
+                                    </p>
+                                    <p
+                                        className={`text-[11px] sm:text-[14px] font-semibold mt-2 text-center px-1 ${phase.active ? 'text-[#061E91]' : 'text-gray-500'}`}
+                                    >
                                         {phase.label}
                                     </p>
                                 </div>
