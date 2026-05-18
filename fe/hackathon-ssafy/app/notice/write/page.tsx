@@ -86,11 +86,15 @@ export default function NoticeWritePage() {
                             <input
                                 type="text"
                                 required
+                                maxLength={200}
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}
                                 placeholder="공지 제목을 입력하세요"
                                 className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             />
+                            <p className={`mt-1 text-xs text-right ${title.length > 180 ? 'text-red-400' : 'text-slate-400'}`}>
+                                {title.length} / 200
+                            </p>
                         </div>
                         <div>
                             <label className="block text-sm font-medium text-slate-700 mb-2">
