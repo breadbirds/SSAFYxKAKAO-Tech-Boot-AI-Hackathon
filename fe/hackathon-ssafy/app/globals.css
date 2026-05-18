@@ -10,7 +10,8 @@
 }
 
 .animate-marquee {
-    animation: marquee 120s linear infinite;
+    animation: marquee 30s linear infinite;
+    will-change: transform;
 }
 
 @keyframes float {
