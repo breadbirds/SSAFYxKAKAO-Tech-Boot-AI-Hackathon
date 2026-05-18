@@ -33,12 +33,15 @@ interface AdjacentSubmission {
 
 async function getSubmission(id: string): Promise<SubmissionDetail | null> {
     const baseUrl = process.env.INTERNAL_API_URL ?? process.env.NEXT_PUBLIC_API_URL;
-    const res = await fetch(`${baseUrl}/api/v1/submissions/${id}`, {
-        cache: 'no-store',
-    });
-    if (res.status === 404) return null;
-    if (!res.ok) throw new Error('제출물을 불러오지 못했습니다.');
-    return res.json();
+    try {
+        const res = await fetch(`${baseUrl}/api/v1/submissions/${id}`, {
+            cache: 'no-store',
+        });
+        if (!res.ok) return null;
+        return res.json();
+    } catch {
+        return null;
+    }
 }
 
 async function getAdjacentSubmissions(currentId: number): Promise<{

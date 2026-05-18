@@ -31,12 +31,15 @@ interface AdjacentNotice {
 }
 
 async function getNotice(id: string): Promise<NoticeDetail | null> {
-    const res = await fetch(`${serverBaseUrl}/api/v1/notices/${id}`, {
-        cache: 'no-store',
-    });
-    if (res.status === 404) return null;
-    if (!res.ok) throw new Error('공지사항을 불러오지 못했습니다.');
-    return res.json();
+    try {
+        const res = await fetch(`${serverBaseUrl}/api/v1/notices/${id}`, {
+            cache: 'no-store',
+        });
+        if (!res.ok) return null;
+        return res.json();
+    } catch {
+        return null;
+    }
 }
 
 async function getAdjacentNotices(currentId: number): Promise<{
