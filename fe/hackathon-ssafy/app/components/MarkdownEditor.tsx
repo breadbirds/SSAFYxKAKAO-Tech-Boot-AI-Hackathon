@@ -71,7 +71,7 @@ export function MarkdownEditor({ value, onChange, placeholder, required, rows = 
     return (
         <div className="rounded-xl border border-slate-200 focus-within:ring-2 focus-within:ring-blue-500">
             {/* Toolbar */}
-            <div className="flex items-center gap-0.5 px-2 py-1.5 border-b border-slate-200 bg-slate-50 rounded-t-xl">
+            <div className="hidden sm:flex items-center gap-0.5 px-2 py-1.5 border-b border-slate-200 bg-slate-50 rounded-t-xl">
                 {TOOLBAR.map((action, i) =>
                     action === null ? (
                         <span key={i} className="w-px h-4 bg-slate-200 mx-1" />

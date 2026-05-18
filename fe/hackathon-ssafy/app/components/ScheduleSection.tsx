@@ -120,7 +120,7 @@ export default function ScheduleSection() {
             <div className="site-container">
                 <FadeIn className="mb-8 sm:mb-16">
                     <p className="text-xs tracking-[0.2em] uppercase text-[#061E91] mb-3">Schedule</p>
-                    <h2 className="text-3xl font-bold text-slate-900">해커톤 일정 안내</h2>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">해커톤 일정 안내</h2>
                 </FadeIn>
 
                 {/* Timeline */}

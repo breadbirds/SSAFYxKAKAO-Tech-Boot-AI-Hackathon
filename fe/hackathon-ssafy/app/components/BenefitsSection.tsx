@@ -29,7 +29,7 @@ export default function BenefitsSection() {
             <div className="site-container">
                 <FadeIn className="mb-16">
                     <p className="text-xs tracking-[0.2em] uppercase text-[#061E91] mb-3">Benefits</p>
-                    <h2 className="text-3xl font-bold text-slate-900">참가자 특전</h2>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">참가자 특전</h2>
                 </FadeIn>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                     {benefits.map((b, i) => (

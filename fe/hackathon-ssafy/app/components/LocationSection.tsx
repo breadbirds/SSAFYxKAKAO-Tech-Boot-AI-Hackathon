@@ -63,7 +63,7 @@ export default function LocationSection() {
             <section className="bg-gray-50 py-20">
                 <div className="site-container">
                     <p className="text-xs tracking-[0.2em] uppercase text-[#061E91] mb-3">Location</p>
-                    <h2 className="text-3xl font-bold text-slate-900 mb-10">오시는 길</h2>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-10">오시는 길</h2>
 
                     <div className="grid lg:grid-cols-2 gap-8 items-start">
                         {/* Map */}
