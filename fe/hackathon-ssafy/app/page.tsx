@@ -64,15 +64,14 @@ async function getNotices(): Promise<Notice[]> {
     }
 }
 
-
 export default async function Home() {
     const notices = await getNotices();
     return (
         <>
             <HeroSection
                 headline={'AI Hackathon\n함께 더 넓은 세상으로'}
-                subtext="정부 선정 AI 민생 10대 프로젝트 · 2026.06"
-                ctaText="산출물 제출하기"
+                // subtext="정부 선정 AI 민생 10대 프로젝트 · 2026.06"
+                ctaText="출품작 제출하기"
                 ctaHref="/submit"
             />
             <main className="grow bg-[#00001E]">
@@ -80,9 +79,13 @@ export default async function Home() {
                 <NoticeSection notices={notices} />
                 <ScheduleSection />
 
-                <div className="hidden sm:block"><BenefitsSection /></div>
+                <div className="hidden sm:block">
+                    <BenefitsSection />
+                </div>
 
-                <div className="hidden sm:block"><OrganizersSection /></div>
+                <div className="hidden sm:block">
+                    <OrganizersSection />
+                </div>
 
                 <Footer />
             </main>

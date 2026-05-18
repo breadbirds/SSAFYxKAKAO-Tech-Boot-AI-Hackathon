@@ -10,7 +10,7 @@ import { useAuth, logout } from '@/lib/auth';
 const navItems = [
     { label: '홈', href: '/' },
     { label: '공지사항', href: '/notice' },
-    { label: '산출물 제출', href: '/submit' },
+    { label: '출품작 제출', href: '/submit' },
     { label: 'Q&A', href: '/qna' },
 ];
 
@@ -51,11 +51,16 @@ export default function Header() {
         >
             <div className="site-container flex items-center justify-between h-20">
                 {/* Logo */}
-                <Link href="/" className="flex items-center gap-3 text-[13px] tracking-[0.12em] uppercase">
-                    <Image src="/favicon-4.png" alt="logo" width={24} height={24} className="shrink-0" />
-                    <span className="text-[#3b5cff]">SSAFY</span>
-                    <span className="text-[#e6ebff]">×</span>
-                    <span className="text-[#FFF287]">Kakao Tech Bootcamp</span>
+                <Link href="/" className="flex items-center gap-3">
+                    {/* <Image src="/favicon-4.png" alt="logo" width={24} height={24} className="shrink-0" /> */}
+                    <div className="flex flex-col gap-0.5">
+                        <div className="flex items-center gap-1.5 text-[12px] tracking-[0.08em] uppercase font-semibold">
+                            <span className="text-[#64DCFF]">SSAFY</span>
+                            <span className="text-[#e6ebff] font-normal">×</span>
+                            <span className="text-[#FFF287] ">Kakao Tech Bootcamp</span>
+                        </div>
+                        <span className="text-[11px] tracking-[0.25em] uppercase text-[#f0f0f0]">AI HACKATHON</span>
+                    </div>
                 </Link>
 
                 {/* Desktop Nav */}

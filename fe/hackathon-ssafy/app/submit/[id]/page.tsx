@@ -61,7 +61,7 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                             href="/submit"
                             className="hidden md:inline-block text-sm text-slate-500 px-4 py-2.5 rounded-lg transition-colors hover:bg-slate-100"
                         >
-                            ← 산출물 목록
+                            ← 출품작 목록
                         </Link>
                         <SubmissionActions
                             submissionId={submission.id}

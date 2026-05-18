@@ -81,7 +81,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 # 프로젝트 개요
 
-SSAFY × KakaoTech 해커톤 공지 및 산출물 제출 사이트. 주최측과 참가자가 함께 사용.
+SSAFY × KakaoTech 해커톤 공지 및 출품작 제출 사이트. 주최측과 참가자가 함께 사용.
 
 ## 목표
 
@@ -92,7 +92,7 @@ SSAFY × KakaoTech 해커톤 공지 및 산출물 제출 사이트. 주최측과
 
 ## 주요 기능
 
-1. 해커톤 산출물 제출 (이미지, 텍스트)
+1. 해커톤 출품작 제출 (이미지, 텍스트)
 2. 공지사항 게시판
 3. 구글·카카오 OAuth 로그인
 4. 메인 페이지
