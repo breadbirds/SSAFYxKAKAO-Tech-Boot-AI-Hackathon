@@ -101,10 +101,10 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                         <img src="/favicon-1.png" alt="" className="w-24 h-24 object-contain" />
                                     </div>
                                 )}
-                                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                                <div className="absolute inset-x-0 top-0 px-10 pt-10 pb-20 bg-linear-to-b from-black/85 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <p className="text-[13px] text-white/60 mb-1.5">{featured.date}</p>
-                                    <h3 className="text-[24px] font-bold text-white line-clamp-3">{featured.title}</h3>
+                                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+                                <div className="absolute inset-x-0 bottom-0 px-6 pt-28 pb-6 bg-linear-to-t from-black/70 via-black/30 to-transparent">
+                                    <p className="text-[12px] text-white/60 mb-1">{featured.date}</p>
+                                    <h3 className="text-[18px] font-bold text-white line-clamp-2">{featured.title}</h3>
                                 </div>
                             </Link>
                         )}
