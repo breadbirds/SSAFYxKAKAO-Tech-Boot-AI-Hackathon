@@ -78,7 +78,7 @@ export default async function NoticeDetailPage({ params }: { params: Promise<{ i
     return (
         <>
             <main className="pt-20 bg-white grow flex flex-col">
-                <div className="max-w-4xl w-full mx-auto px-6 pt-6 pb-16 md:py-16 flex flex-col grow">
+                <div className="max-w-3xl w-full mx-auto px-6 pt-6 pb-16 md:py-16 flex flex-col grow">
                     <div className="flex items-center justify-between">
                         <Link
                             href="/notice"
@@ -96,7 +96,7 @@ export default async function NoticeDetailPage({ params }: { params: Promise<{ i
                                 <NoticeBadge className="inline-block text-xs px-3 py-1">중요</NoticeBadge>
                             </div>
                         )}
-                        <h1 className="text-2xl md:text-3xl font-bold text-slate-900 leading-snug mb-4">
+                        <h1 className="text-2xl md:text-3xl font-bold text-slate-900 leading-snug mb-4 break-keep">
                             {notice.title}
                         </h1>
                         <div className="flex items-center justify-center gap-2 text-sm text-slate-400">
