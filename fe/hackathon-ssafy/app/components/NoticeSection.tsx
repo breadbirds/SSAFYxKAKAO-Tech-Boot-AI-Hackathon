@@ -28,7 +28,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                             <h2 className="text-[28px] font-bold text-slate-900">공지사항</h2>
                             <Link
                                 href="/notice"
-                                className="text-sm text-slate-400 px-4 py-2.5 rounded-lg transition-colors hover:bg-slate-100"
+                                className="text-sm text-slate-400 px-4 py-2.5 -mr-4 rounded-lg transition-colors hover:bg-slate-100"
                             >
                                 더보기 +
                             </Link>

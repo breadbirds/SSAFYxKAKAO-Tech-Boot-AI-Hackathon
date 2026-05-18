@@ -53,7 +53,7 @@ export function AttachmentList({ files }: { files: FileItem[] }) {
                                         href={file.url}
                                         download={file.name}
                                         onClick={(e) => e.stopPropagation()}
-                                        className="text-slate-400 hover:text-blue-600 transition-colors"
+                                        className="p-2 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-200 transition-colors"
                                         title="다운로드"
                                     >
                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

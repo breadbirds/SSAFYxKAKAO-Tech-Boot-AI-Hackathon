@@ -21,7 +21,7 @@ export function SubmissionEditLink({
   return (
     <Link
       href={`/submit/${submissionId}/edit`}
-      className="text-sm text-slate-500 px-3 py-2.5 rounded-lg transition-colors hover:bg-slate-100"
+      className="text-sm text-slate-500 px-3 py-2.5 -mr-3 rounded-lg transition-colors hover:bg-slate-100"
     >
       수정
     </Link>
