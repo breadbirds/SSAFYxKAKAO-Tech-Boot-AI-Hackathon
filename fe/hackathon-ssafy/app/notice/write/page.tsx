@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import api from '@/lib/axios';
 import { MarkdownEditor } from '@/app/components/MarkdownEditor';
 import SubmitButton from '@/app/components/SubmitButton';
+import { ConfirmDialog } from '@/app/components/ConfirmDialog';
 
 export default function NoticeWritePage() {
     const { data: user, isPending } = useAuth();
@@ -18,6 +19,13 @@ export default function NoticeWritePage() {
     const [files, setFiles] = useState<File[]>([]);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [confirmOpen, setConfirmOpen] = useState(false);
+    const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
+
+    function askConfirm(action: () => void) {
+        setPendingAction(() => action);
+        setConfirmOpen(true);
+    }
 
     useEffect(() => {
         if (!isPending && user?.role !== 'OPERATOR') router.replace('/notice');
@@ -30,8 +38,7 @@ export default function NoticeWritePage() {
     }
 
     function removeFile(index: number) {
-        if (!confirm('파일을 삭제하시겠습니까?')) return;
-        setFiles((prev) => prev.filter((_, i) => i !== index));
+        askConfirm(() => setFiles((prev) => prev.filter((_, i) => i !== index)));
     }
 
     async function handleSubmit(e: React.SyntheticEvent) {
@@ -176,6 +183,12 @@ export default function NoticeWritePage() {
                     </form>
                 </div>
             </main>
+            <ConfirmDialog
+                open={confirmOpen}
+                title="파일을 삭제하시겠습니까?"
+                onConfirm={() => { pendingAction?.(); setConfirmOpen(false); setPendingAction(null); }}
+                onCancel={() => { setConfirmOpen(false); setPendingAction(null); }}
+            />
         </>
     );
 }

@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import api from '@/lib/axios';
 import { MarkdownEditor } from '@/app/components/MarkdownEditor';
 import SubmitButton from '@/app/components/SubmitButton';
+import { ConfirmDialog } from '@/app/components/ConfirmDialog';
 
 interface FileAttachment {
     name: string;
@@ -38,6 +39,13 @@ export default function NoticeEditPage() {
     const [loading, setLoading] = useState(true);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [confirmOpen, setConfirmOpen] = useState(false);
+    const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
+
+    function askConfirm(action: () => void) {
+        setPendingAction(() => action);
+        setConfirmOpen(true);
+    }
 
     useEffect(() => {
         api.get(`/api/v1/notices/${id}`).then(({ data }) => {
@@ -56,8 +64,7 @@ export default function NoticeEditPage() {
     if (loading) return null;
 
     function markDelete(index: number) {
-        if (!confirm('파일을 삭제하시겠습니까?')) return;
-        setDeletedIndices((prev) => new Set([...prev, index]));
+        askConfirm(() => setDeletedIndices((prev) => new Set([...prev, index])));
     }
 
     function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -67,8 +74,7 @@ export default function NoticeEditPage() {
     }
 
     function removeNewFile(index: number) {
-        if (!confirm('파일을 삭제하시겠습니까?')) return;
-        setNewFiles((prev) => prev.filter((_, i) => i !== index));
+        askConfirm(() => setNewFiles((prev) => prev.filter((_, i) => i !== index)));
     }
 
     async function handleSubmit(e: React.SyntheticEvent) {
@@ -232,6 +238,12 @@ export default function NoticeEditPage() {
                     </form>
                 </div>
             </main>
+            <ConfirmDialog
+                open={confirmOpen}
+                title="파일을 삭제하시겠습니까?"
+                onConfirm={() => { pendingAction?.(); setConfirmOpen(false); setPendingAction(null); }}
+                onCancel={() => { setConfirmOpen(false); setPendingAction(null); }}
+            />
         </>
     );
 }
