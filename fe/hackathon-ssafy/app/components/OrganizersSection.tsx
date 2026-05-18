@@ -9,7 +9,7 @@ const marqueeItems = [...half, ...half];
 export default function OrganizersSection() {
     return (
         <section className="bg-slate-50 py-16 sm:py-20">
-            <div className="site-container flex flex-col items-center gap-10 sm:gap-15">
+            <div className="site-container flex flex-col items-center gap-10 sm:gap-13">
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900">함께하는 기관</h2>
 
                 <div className="flex items-center justify-center gap-6 sm:gap-10">
@@ -36,7 +36,7 @@ export default function OrganizersSection() {
             </div>
 
             {/* 마퀴 — site-container 밖에서 full width */}
-            <div className="mt-10 w-full overflow-hidden">
+            <div className="mt-13 w-full overflow-hidden">
                 <div className="animate-marquee flex gap-20" style={{ width: 'max-content' }}>
                     {marqueeItems.map((logo, i) => (
                         // eslint-disable-next-line @next/next/no-img-element

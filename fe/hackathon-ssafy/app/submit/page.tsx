@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Footer from '@/app/components/Footer';
 import { LikeButton } from './LikeButton';
+import SubmitButton from '@/app/components/SubmitButton';
 
 interface SubmissionFile {
     name: string;
@@ -92,12 +93,12 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
                             <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-2 sm:mb-3">출품작 제출</h1>
                             <p className="text-slate-500 text-base sm:text-lg">팀의 결과물을 제출하고 확인하세요</p>
                         </div>
-                        <Link
+                        <SubmitButton
                             href="/submit/new"
-                            className="w-full sm:w-auto text-center shrink-0 px-5 py-3 sm:py-2.5 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-500 transition-colors"
+                            className="w-full sm:w-auto shrink-0 px-5 py-3 sm:py-2.5 text-sm"
                         >
                             + 제출하기
-                        </Link>
+                        </SubmitButton>
                     </div>
                 </section>
 

@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import Particles, { initParticlesEngine } from '@tsparticles/react';
 import { loadSlim } from '@tsparticles/slim';
+import SubmitButton from '@/app/components/SubmitButton';
 
 export interface HeroSectionProps {
     headline: string;
@@ -86,12 +87,12 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                         </div>
                     ))}
                     <div className="mt-5.5">
-                        <a
-                            href={ctaHref}
-                            className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5.5 py-3.5 rounded-full bg-[#3b5cff] text-[#e6ebff] font-semibold text-[15px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06),0_12px_30px_-12px_rgba(59,92,255,0.7)] hover:brightness-110 transition-all"
-                        >
-                            {ctaText} <span>→</span>
-                        </a>
+                        <SubmitButton href={ctaHref} variant="ghost" className="w-full sm:w-auto">
+                            {ctaText}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5">
+                                <path d="M5 12h14M13 5l7 7-7 7" />
+                            </svg>
+                        </SubmitButton>
                     </div>
                 </aside>
             </div>
