@@ -2,6 +2,7 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/lib/axios";
+import { useAuth } from "@/lib/auth";
 
 interface LikeStatus {
   liked: boolean;
@@ -20,7 +21,10 @@ export function LikeButton({
   submissionId: number;
   showCount?: boolean;
 }) {
+  const { data: user } = useAuth();
   const queryClient = useQueryClient();
+
+  if (user?.role !== 'OPERATOR') return null;
 
   const { data } = useQuery({
     queryKey: ["likes", submissionId],
