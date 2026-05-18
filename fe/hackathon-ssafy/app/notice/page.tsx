@@ -153,7 +153,7 @@ export default async function NoticePage({ searchParams }: { searchParams: Promi
                                                 </div>
                                             </Link>
                                             <div className="flex justify-end px-2">
-                                                <NoticeItemActions noticeId={notice.id} redirectTo="/notice" />
+                                                <NoticeItemActions noticeId={notice.id} redirectTo="/notice" showDelete={false} />
                                             </div>
                                         </div>
                                     );

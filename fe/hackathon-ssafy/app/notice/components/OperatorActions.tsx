@@ -22,9 +22,11 @@ export function NoticeWriteButton() {
 export function NoticeItemActions({
   noticeId,
   redirectTo,
+  showDelete = true,
 }: {
   noticeId: number;
   redirectTo?: string;
+  showDelete?: boolean;
 }) {
   const { data: user } = useAuth();
   const router = useRouter();
@@ -56,12 +58,17 @@ export function NoticeItemActions({
         >
           수정
         </Link>
-        <button
-          onClick={(e) => { e.stopPropagation(); setConfirmOpen(true); }}
-          className="text-sm text-slate-500 px-3 py-2.5 rounded-lg transition-colors hover:bg-red-50 hover:text-red-500"
-        >
-          삭제
-        </button>
+        {showDelete && (
+          <>
+            <span className="text-slate-300 select-none">|</span>
+            <button
+              onClick={(e) => { e.stopPropagation(); setConfirmOpen(true); }}
+              className="text-sm text-slate-500 px-3 py-2.5 rounded-lg transition-colors hover:bg-red-50 hover:text-red-500"
+            >
+              삭제
+            </button>
+          </>
+        )}
       </div>
     </>
   );

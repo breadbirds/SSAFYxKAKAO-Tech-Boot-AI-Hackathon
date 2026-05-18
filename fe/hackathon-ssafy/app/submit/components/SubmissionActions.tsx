@@ -11,10 +11,12 @@ export function SubmissionActions({
   submissionId,
   submittedById,
   redirectTo,
+  showDelete = true,
 }: {
   submissionId: number;
   submittedById: number;
   redirectTo?: string;
+  showDelete?: boolean;
 }) {
   const { data: user } = useAuth();
   const router = useRouter();
@@ -46,12 +48,17 @@ export function SubmissionActions({
         >
           수정
         </Link>
-        <button
-          onClick={() => setConfirmOpen(true)}
-          className="text-sm text-slate-500 px-3 py-2.5 rounded-lg transition-colors hover:bg-red-50 hover:text-red-500"
-        >
-          삭제
-        </button>
+        {showDelete && (
+          <>
+            <span className="text-slate-300 select-none">|</span>
+            <button
+              onClick={() => setConfirmOpen(true)}
+              className="text-sm text-slate-500 px-3 py-2.5 rounded-lg transition-colors hover:bg-red-50 hover:text-red-500"
+            >
+              삭제
+            </button>
+          </>
+        )}
       </div>
     </>
   );
