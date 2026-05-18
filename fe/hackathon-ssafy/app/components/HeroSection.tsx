@@ -22,7 +22,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
     }, []);
 
     return (
-        <section className="relative min-h-screen pt-10 bg-[#00001E] overflow-visible text-white">
+        <section className="relative min-h-screen flex flex-col justify-center pt-10 bg-[#00001E] overflow-visible text-white">
             {/* Background image */}
             <div className="absolute inset-0 overflow-hidden">
                 <Image src="/background.png" alt="" fill quality={90} className="object-cover object-center" priority />
@@ -50,7 +50,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
             )}
 
             {/* Body */}
-            <div className="relative z-20 site-container pt-14 pb-16 lg:pb-20 lg:flex lg:items-start lg:justify-between lg:gap-12">
+            <div className="relative z-20 site-container w-full py-16 lg:py-20 lg:flex lg:items-start lg:justify-between lg:gap-12">
                 <div className="lg:max-w-[560px] lg:pt-8">
                     {subtext && (
                         <span className="block text-[12px] tracking-[0.2em] uppercase text-[#7c8cff] mb-3.5">
@@ -107,10 +107,26 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                 </aside>
             </div>
 
-            {/* Bleed image — overflows section bottom by 160px on desktop */}
+            {/* Scroll indicator — only on tall viewports */}
+            <div className="hidden [@media(min-height:920px)]:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex-col items-center gap-1.5 text-white/40 pointer-events-none">
+                <span className="text-[11px] tracking-[0.2em] uppercase">Scroll</span>
+                <svg
+                    className="w-5 h-5 animate-bounce"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                >
+                    <path d="M6 9l6 6 6-6" />
+                </svg>
+            </div>
+
+            {/* Bleed image */}
             <div className="hidden lg:block absolute inset-0 pointer-events-none z-4">
                 <div className="max-w-360 mx-auto relative h-full">
-                    <div className="absolute left-27 top-60 w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
+                    <div className="absolute left-29 top-[35%] w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
                         <Image
                             src="/hero-3d.webp"
                             alt=""

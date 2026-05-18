@@ -1,10 +1,13 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import FadeIn from './FadeIn';
 
 const phases = [
-    { dates: '05.01 – 05.31', label: '모집·접수', active: true, start: '2026-05-01', end: '2026-05-31' },
-    { dates: '06.01 – 06.10', label: '본선 선발', active: false, start: '2026-06-01', end: '2026-06-10' },
-    { dates: '06.13 – 06.14', label: '본선 해커톤', active: true, start: '2026-06-13', end: '2026-06-14' },
-    { dates: '06.16 – 06.20', label: '결과·시상', active: false, start: '2026-06-16', end: '2026-06-20' },
+    { dates: '05.19 – 05.31', label: '예선 접수', active: true, start: '2026-05-19', end: '2026-05-31' },
+    { dates: '06.01 – 06.04', label: '심사', active: false, start: '2026-06-01', end: '2026-06-04' },
+    { dates: '06.05', label: '예선 발표', active: false, start: '2026-06-05', end: '2026-06-05' },
+    { dates: '06.13 – 06.14', label: '본선', active: true, start: '2026-06-13', end: '2026-06-14' },
 ];
 
 function getCurrentPhaseIndex(): number {
@@ -20,13 +23,12 @@ function getCurrentPhaseIndex(): number {
 interface ScheduleItem {
     time: string;
     title: string;
-    highlight?: boolean;
 }
 
 const day1: ScheduleItem[] = [
     { time: '10:00', title: '개회식 & 아이스 브레이킹' },
     { time: '11:30', title: '점심 식사' },
-    { time: '12:30', title: '자유 개발', highlight: true },
+    { time: '12:30', title: '자유 개발' },
     { time: '17:00', title: 'AI 특강' },
     { time: '18:00', title: '저녁 식사' },
     { time: '19:00', title: '자유 개발' },
@@ -41,16 +43,31 @@ const day2: ScheduleItem[] = [
     { time: '14:50', title: '폐회식' },
 ];
 
+function getHighlightIndex(items: ScheduleItem[], dateStr: string): number {
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    if (today !== dateStr) return -1;
+    const nowMins = now.getHours() * 60 + now.getMinutes();
+    let idx = -1;
+    items.forEach((item, i) => {
+        const [h, m] = item.time.split(':').map(Number);
+        if (h * 60 + m <= nowMins) idx = i;
+    });
+    return idx;
+}
+
 function DayCard({
     date,
     weekday,
     subtitle,
     items,
+    highlightIndex,
 }: {
     date: string;
     weekday: string;
     subtitle: string;
     items: ScheduleItem[];
+    highlightIndex: number;
 }) {
     return (
         <div className="bg-white rounded-2xl border border-gray-200 p-5 md:p-8 flex-1">
@@ -60,24 +77,35 @@ function DayCard({
                 <span className="ml-auto text-[13px] text-gray-400">{subtitle}</span>
             </div>
             <div className="border-t border-gray-200 mt-4 mb-2" />
-            {items.map((item) => (
-                <div key={item.time} className="flex items-center gap-6 py-3 border-b border-gray-100 last:border-0">
-                    <span
-                        className={`text-[14px] w-12 shrink-0 ${item.highlight ? 'font-bold text-[#061E91]' : 'text-gray-500'}`}
-                    >
-                        {item.time}
-                    </span>
-                    <span className={`text-[15px] ${item.highlight ? 'font-bold text-[#061E91]' : 'text-gray-700'}`}>
-                        {item.title}
-                    </span>
-                </div>
-            ))}
+            {items.map((item, i) => {
+                const highlight = i === highlightIndex;
+                return (
+                    <div key={item.time} className="flex items-center gap-6 py-3 border-b border-gray-100 last:border-0">
+                        <span className={`text-[14px] w-12 shrink-0 ${highlight ? 'font-bold text-[#061E91]' : 'text-gray-500'}`}>
+                            {item.time}
+                        </span>
+                        <span className={`text-[15px] ${highlight ? 'font-bold text-[#061E91]' : 'text-gray-700'}`}>
+                            {item.title}
+                        </span>
+                    </div>
+                );
+            })}
         </div>
     );
 }
 
 export default function ScheduleSection() {
     const currentIndex = getCurrentPhaseIndex();
+    const [day1Highlight, setDay1Highlight] = useState(() => getHighlightIndex(day1, '2026-06-13'));
+    const [day2Highlight, setDay2Highlight] = useState(() => getHighlightIndex(day2, '2026-06-14'));
+
+    useEffect(() => {
+        const id = setInterval(() => {
+            setDay1Highlight(getHighlightIndex(day1, '2026-06-13'));
+            setDay2Highlight(getHighlightIndex(day2, '2026-06-14'));
+        }, 30 * 60 * 1000);
+        return () => clearInterval(id);
+    }, []);
 
     return (
         <section className="bg-white py-16 sm:py-24 lg:py-32">
@@ -121,8 +149,8 @@ export default function ScheduleSection() {
 
                 {/* Day cards */}
                 <FadeIn delay={200} className="flex flex-col md:flex-row gap-6">
-                    <DayCard date="06.13" weekday="토" subtitle="개회와 개발" items={day1} />
-                    <DayCard date="06.14" weekday="일" subtitle="발표와 시상" items={day2} />
+                    <DayCard date="06.13" weekday="토" subtitle="개회와 개발" items={day1} highlightIndex={day1Highlight} />
+                    <DayCard date="06.14" weekday="일" subtitle="발표와 시상" items={day2} highlightIndex={day2Highlight} />
                 </FadeIn>
             </div>
         </section>
