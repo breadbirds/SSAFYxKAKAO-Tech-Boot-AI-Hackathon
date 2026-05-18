@@ -35,7 +35,7 @@ const TOOLBAR: (ToolbarAction | null)[] = [
 ];
 
 export function MarkdownEditor({ value, onChange, placeholder, required, rows = 20 }: MarkdownEditorProps) {
-    const [tab, setTab] = useState<'write' | 'preview'>('write');
+    const [previewing, setPreviewing] = useState(false);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
 
     function applyAction(action: ToolbarAction) {
@@ -70,57 +70,48 @@ export function MarkdownEditor({ value, onChange, placeholder, required, rows = 
 
     return (
         <div className="rounded-xl border border-slate-200 focus-within:ring-2 focus-within:ring-blue-500">
-            {/* Tab bar */}
-            <div className="flex border-b border-slate-200 bg-slate-50 rounded-t-xl overflow-hidden">
-                <button
-                    type="button"
-                    onClick={() => setTab('write')}
-                    className={`px-4 py-2 text-sm font-medium transition-colors border-b-2 -mb-px ${
-                        tab === 'write'
-                            ? 'text-slate-900 bg-white border-blue-500'
-                            : 'text-slate-400 hover:text-slate-700 border-transparent'
-                    }`}
-                >
-                    작성
-                </button>
-                <button
-                    type="button"
-                    onClick={() => setTab('preview')}
-                    className={`px-4 py-2 text-sm font-medium transition-colors border-b-2 -mb-px ${
-                        tab === 'preview'
-                            ? 'text-slate-900 bg-white border-blue-500'
-                            : 'text-slate-400 hover:text-slate-700 border-transparent'
-                    }`}
-                >
-                    미리보기
-                </button>
-                <span className="ml-auto px-3 py-2 text-xs text-slate-300 self-center">Markdown</span>
-            </div>
-
             {/* Toolbar */}
-            {tab === 'write' && (
-                <div className="flex items-center gap-0.5 px-2 py-1.5 border-b border-slate-100 bg-slate-50/50">
-                    {TOOLBAR.map((action, i) =>
-                        action === null ? (
-                            <span key={i} className="w-px h-4 bg-slate-200 mx-1" />
-                        ) : (
-                            <button
-                                key={action.label}
-                                type="button"
-                                title={action.title}
-                                onClick={() => applyAction(action)}
-                                className={`px-2 py-1 rounded text-xs font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-200 transition-colors ${
-                                    action.label === 'B' ? 'font-bold' :
-                                    action.label === 'I' ? 'italic' :
-                                    action.label === 'S' ? 'line-through' : ''
-                                }`}
-                            >
-                                {action.label}
-                            </button>
-                        )
-                    )}
-                </div>
-            )}
+            <div className="flex items-center gap-0.5 px-2 py-1.5 border-b border-slate-200 bg-slate-50 rounded-t-xl">
+                {TOOLBAR.map((action, i) =>
+                    action === null ? (
+                        <span key={i} className="w-px h-4 bg-slate-200 mx-1" />
+                    ) : (
+                        <button
+                            key={action.label}
+                            type="button"
+                            title={action.title}
+                            onClick={() => applyAction(action)}
+                            className={`px-2 py-1 rounded text-xs font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-200 transition-colors ${
+                                action.label === 'B' ? 'font-bold' :
+                                action.label === 'I' ? 'italic' :
+                                action.label === 'S' ? 'line-through' : ''
+                            }`}
+                        >
+                            {action.label}
+                        </button>
+                    )
+                )}
+                <span className="flex-1" />
+                {/* Eye icon — hold to preview */}
+                <button
+                    type="button"
+                    title="누르고 있으면 미리보기"
+                    onMouseDown={() => setPreviewing(true)}
+                    onMouseUp={() => setPreviewing(false)}
+                    onMouseLeave={() => setPreviewing(false)}
+                    onTouchStart={() => setPreviewing(true)}
+                    onTouchEnd={() => setPreviewing(false)}
+                    className={`p-1.5 rounded transition-colors ${
+                        previewing ? 'bg-blue-100 text-blue-600' : 'text-slate-400 hover:text-slate-700 hover:bg-slate-200'
+                    }`}
+                >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+                <span className="ml-1 pr-1 text-xs text-slate-300">Markdown</span>
+            </div>
 
             {/* Editor / Preview */}
             <div style={{ height: `${rows * 30}px` }}>
@@ -132,10 +123,10 @@ export function MarkdownEditor({ value, onChange, placeholder, required, rows = 
                     placeholder={placeholder}
                     style={{ height: '100%', resize: 'none' }}
                     className={`w-full px-4 py-3 text-slate-900 focus:outline-none overflow-y-auto text-sm rounded-b-xl${
-                        tab === 'preview' ? ' hidden' : ''
+                        previewing ? ' hidden' : ''
                     }`}
                 />
-                {tab === 'preview' && (
+                {previewing && (
                     <div style={{ height: '100%', overflowY: 'auto', overflowX: 'hidden' }} className="px-4 py-3 rounded-b-xl">
                         {value ? (
                             <MarkdownContent content={value} />
