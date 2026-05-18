@@ -56,6 +56,7 @@ export default function NoticeEditPage() {
     if (loading) return null;
 
     function markDelete(index: number) {
+        if (!confirm('파일을 삭제하시겠습니까?')) return;
         setDeletedIndices((prev) => new Set([...prev, index]));
     }
 
@@ -66,6 +67,7 @@ export default function NoticeEditPage() {
     }
 
     function removeNewFile(index: number) {
+        if (!confirm('파일을 삭제하시겠습니까?')) return;
         setNewFiles((prev) => prev.filter((_, i) => i !== index));
     }
 
@@ -166,7 +168,7 @@ export default function NoticeEditPage() {
                                                         <button
                                                             type="button"
                                                             onClick={() => markDelete(i)}
-                                                            className="text-xs font-medium text-red-400 hover:text-red-600 transition-colors"
+                                                            className="text-xs font-medium text-red-400 hover:text-red-600 hover:bg-red-50 px-2 py-1 rounded transition-colors"
                                                         >
                                                             삭제
                                                         </button>
@@ -187,7 +189,7 @@ export default function NoticeEditPage() {
                                                     <button
                                                         type="button"
                                                         onClick={() => removeNewFile(i)}
-                                                        className="text-xs font-medium text-red-400 hover:text-red-600 transition-colors"
+                                                        className="text-xs font-medium text-red-400 hover:text-red-600 hover:bg-red-50 px-2 py-1 rounded transition-colors"
                                                     >
                                                         삭제
                                                     </button>
@@ -216,7 +218,7 @@ export default function NoticeEditPage() {
                         </div>
 
                         {error && <p className="text-sm text-red-500">{error}</p>}
-                        <div className="flex gap-3 pt-2">
+                        <div className="flex justify-end gap-3 pt-2">
                             <SubmitButton loading={submitting} loadingText="저장 중..." className="py-2.5 text-sm">
                                 저장
                             </SubmitButton>

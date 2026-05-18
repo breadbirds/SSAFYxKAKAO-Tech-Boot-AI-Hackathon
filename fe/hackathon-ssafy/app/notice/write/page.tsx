@@ -30,6 +30,7 @@ export default function NoticeWritePage() {
     }
 
     function removeFile(index: number) {
+        if (!confirm('파일을 삭제하시겠습니까?')) return;
         setFiles((prev) => prev.filter((_, i) => i !== index));
     }
 
@@ -134,7 +135,7 @@ export default function NoticeWritePage() {
                                                 <button
                                                     type="button"
                                                     onClick={() => removeFile(i)}
-                                                    className="ml-3 text-slate-400 hover:text-red-500 transition-colors shrink-0"
+                                                    className="ml-3 px-2 py-1 rounded text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors shrink-0"
                                                 >
                                                     ✕
                                                 </button>
@@ -161,7 +162,7 @@ export default function NoticeWritePage() {
                             </div>
                         </div>
                         {error && <p className="text-sm text-red-500">{error}</p>}
-                        <div className="flex gap-3 pt-2">
+                        <div className="flex justify-end gap-3 pt-2">
                             <SubmitButton loading={submitting} loadingText="등록 중..." className="py-2.5 text-sm">
                                 등록
                             </SubmitButton>
