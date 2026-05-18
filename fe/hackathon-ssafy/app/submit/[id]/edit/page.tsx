@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useAuth } from '@/lib/auth';
 import api from '@/lib/axios';
 import { MarkdownEditor } from '@/app/components/MarkdownEditor';
+import SubmitButton from '@/app/components/SubmitButton';
 
 interface FileAttachment {
     name: string;
@@ -240,13 +241,12 @@ export default function SubmissionEditPage() {
 
                         {error && <p className="text-sm text-red-500">{error}</p>}
                         <div className="flex gap-3 pt-2">
-                            <button
-                                type="submit"
-                                disabled={submitting}
-                                className="px-6 py-3 rounded-full bg-blue-600 text-white font-semibold hover:bg-blue-500 disabled:opacity-50 transition-colors"
+                            <SubmitButton
+                                loading={submitting}
+                                loadingText="저장 중..."
                             >
-                                {submitting ? '저장 중...' : '저장'}
-                            </button>
+                                저장
+                            </SubmitButton>
                             <Link
                                 href={`/submit/${id}`}
                                 className="px-6 py-3 rounded-full border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 transition-colors"
