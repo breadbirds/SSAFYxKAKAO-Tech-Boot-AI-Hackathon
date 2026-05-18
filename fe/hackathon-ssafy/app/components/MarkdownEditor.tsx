@@ -92,15 +92,11 @@ export function MarkdownEditor({ value, onChange, placeholder, required, rows = 
                     )
                 )}
                 <span className="flex-1" />
-                {/* Eye icon — hold to preview */}
+                {/* Eye icon — toggle preview */}
                 <button
                     type="button"
-                    title="누르고 있으면 미리보기"
-                    onMouseDown={() => setPreviewing(true)}
-                    onMouseUp={() => setPreviewing(false)}
-                    onMouseLeave={() => setPreviewing(false)}
-                    onTouchStart={() => setPreviewing(true)}
-                    onTouchEnd={() => setPreviewing(false)}
+                    title={previewing ? '편집으로 돌아가기' : '미리보기'}
+                    onClick={() => setPreviewing((v) => !v)}
                     className={`p-1.5 rounded transition-colors ${
                         previewing ? 'bg-blue-100 text-blue-600' : 'text-slate-400 hover:text-slate-700 hover:bg-slate-200'
                     }`}
@@ -122,7 +118,7 @@ export function MarkdownEditor({ value, onChange, placeholder, required, rows = 
                     onChange={(e) => onChange(e.target.value)}
                     placeholder={placeholder}
                     style={{ height: '100%', resize: 'none' }}
-                    className={`w-full px-4 py-3 text-slate-900 focus:outline-none overflow-y-auto text-sm rounded-b-xl${
+                    className={`w-full px-4 py-3 text-slate-900 focus:outline-none overflow-y-auto text-base rounded-b-xl${
                         previewing ? ' hidden' : ''
                     }`}
                 />

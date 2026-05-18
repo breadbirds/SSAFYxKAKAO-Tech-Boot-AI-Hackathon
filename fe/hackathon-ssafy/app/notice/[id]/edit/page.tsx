@@ -217,12 +217,12 @@ export default function NoticeEditPage() {
 
                         {error && <p className="text-sm text-red-500">{error}</p>}
                         <div className="flex gap-3 pt-2">
-                            <SubmitButton loading={submitting} loadingText="저장 중...">
+                            <SubmitButton loading={submitting} loadingText="저장 중..." className="py-3 text-sm">
                                 저장
                             </SubmitButton>
                             <Link
                                 href={`/notice/${id}`}
-                                className="px-6 py-3 rounded-full border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 transition-colors"
+                                className="px-6 py-3 rounded-full border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50 transition-colors"
                             >
                                 취소
                             </Link>
