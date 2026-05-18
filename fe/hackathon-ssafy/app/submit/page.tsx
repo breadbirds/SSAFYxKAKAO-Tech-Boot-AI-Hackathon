@@ -95,7 +95,7 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
                         </div>
                         <SubmitButton
                             href="/submit/new"
-                            className="w-full sm:w-auto shrink-0 px-5 py-3 sm:py-2.5 text-sm"
+                            className="w-full sm:w-auto shrink-0 px-5 py-2.5 text-sm"
                         >
                             + 제출하기
                         </SubmitButton>

@@ -239,7 +239,7 @@ export default function SubmissionEditPage() {
                                 <button
                                     type="button"
                                     onClick={() => fileInputRef.current?.click()}
-                                    className="px-4 py-2 rounded-full border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 transition-colors"
+                                    className="px-4 py-2.5 rounded-full border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 transition-colors"
                                 >
                                     파일 추가
                                 </button>
@@ -252,13 +252,13 @@ export default function SubmissionEditPage() {
                             <SubmitButton
                                 loading={submitting}
                                 loadingText="저장 중..."
-                                className="py-3 text-sm"
+                                className="py-2.5 text-sm"
                             >
                                 저장
                             </SubmitButton>
                             <Link
                                 href={`/submit/${id}`}
-                                className="px-6 py-3 rounded-full border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50 transition-colors"
+                                className="px-6 py-2.5 rounded-full border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50 transition-colors"
                             >
                                 취소
                             </Link>

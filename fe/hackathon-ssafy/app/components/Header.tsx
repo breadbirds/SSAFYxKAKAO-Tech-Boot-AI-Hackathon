@@ -170,7 +170,7 @@ export default function Header() {
                                     setMenuOpen(false);
                                     handleLogout();
                                 }}
-                                className="text-sm text-[#e6ebff] px-4 py-2 rounded-full border border-[rgba(150,170,255,0.18)] text-center"
+                                className="text-sm text-[#e6ebff] px-4 py-2.5 rounded-full border border-[rgba(150,170,255,0.18)] text-center"
                             >
                                 로그아웃
                             </button>
@@ -178,7 +178,7 @@ export default function Header() {
                     ) : (
                         <Link
                             href="/login"
-                            className="text-sm text-[#e6ebff] px-4 py-2 rounded-full border border-[rgba(150,170,255,0.18)] bg-[rgba(20,25,60,0.4)] text-center"
+                            className="text-sm text-[#e6ebff] px-4 py-2.5 rounded-full border border-[rgba(150,170,255,0.18)] bg-[rgba(20,25,60,0.4)] text-center"
                             onClick={() => setMenuOpen(false)}
                         >
                             로그인
