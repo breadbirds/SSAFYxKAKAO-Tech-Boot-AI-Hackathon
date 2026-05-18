@@ -21,7 +21,7 @@ export default function Header() {
     const pathname = usePathname();
     const queryClient = useQueryClient();
     const isHome = pathname === '/';
-    const { data: user } = useAuth();
+    const { data: user, isPending } = useAuth();
 
     useEffect(() => {
         window.history.scrollRestoration = 'manual';
@@ -78,7 +78,9 @@ export default function Header() {
                         ))}
                     </ul>
 
-                    {user ? (
+                    {isPending ? (
+                        <div className="w-20 h-9" />
+                    ) : user ? (
                         <div className="flex items-center gap-4">
                             {user.profile_image && (
                                 // eslint-disable-next-line @next/next/no-img-element
@@ -152,7 +154,7 @@ export default function Header() {
                         </Link>
                     ))}
 
-                    {user ? (
+                    {!isPending && (user ? (
                         <>
                             <div className="flex items-center gap-2 py-1">
                                 {user.profile_image && (
@@ -183,7 +185,7 @@ export default function Header() {
                         >
                             로그인
                         </Link>
-                    )}
+                    ))}
                 </div>
             )}
         </header>
