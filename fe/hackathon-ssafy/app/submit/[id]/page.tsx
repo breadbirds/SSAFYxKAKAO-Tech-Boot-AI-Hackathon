@@ -25,6 +25,11 @@ interface SubmissionDetail {
     updated_at: string;
 }
 
+interface AdjacentSubmission {
+    id: number;
+    title: string;
+}
+
 async function getSubmission(id: string): Promise<SubmissionDetail | null> {
     const baseUrl = process.env.INTERNAL_API_URL ?? process.env.NEXT_PUBLIC_API_URL;
     const res = await fetch(`${baseUrl}/api/v1/submissions/${id}`, {
@@ -35,6 +40,27 @@ async function getSubmission(id: string): Promise<SubmissionDetail | null> {
     return res.json();
 }
 
+async function getAdjacentSubmissions(currentId: number): Promise<{
+    prev: AdjacentSubmission | null;
+    next: AdjacentSubmission | null;
+}> {
+    const baseUrl = process.env.INTERNAL_API_URL ?? process.env.NEXT_PUBLIC_API_URL;
+    try {
+        const res = await fetch(`${baseUrl}/api/v1/submissions/?page=1&size=100`, { cache: 'no-store' });
+        if (!res.ok) return { prev: null, next: null };
+        const data = await res.json();
+        const items: AdjacentSubmission[] = data.items ?? [];
+        const idx = items.findIndex((s) => s.id === currentId);
+        if (idx === -1) return { prev: null, next: null };
+        return {
+            prev: idx < items.length - 1 ? items[idx + 1] : null,
+            next: idx > 0 ? items[idx - 1] : null,
+        };
+    } catch {
+        return { prev: null, next: null };
+    }
+}
+
 function formatFileSize(bytes: number) {
     if (bytes < 1024) return `${bytes}B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)}KB`;
@@ -43,7 +69,7 @@ function formatFileSize(bytes: number) {
 
 export default async function SubmissionDetailPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
-    const submission = await getSubmission(id);
+    const [submission, adjacent] = await Promise.all([getSubmission(id), getAdjacentSubmissions(Number(id))]);
     if (!submission) notFound();
 
     return (
@@ -98,7 +124,7 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
 
                     {/* 서비스 URL + 첨부 파일 */}
                     {(submission.service_url || submission.files.length > 0) && (
-                        <div className="mt-auto border-t border-slate-100 pt-8 space-y-8">
+                        <div className="border-t border-slate-100 pt-8 space-y-8">
                             {submission.service_url && (
                                 <div>
                                     <h2 className="text-sm font-semibold text-slate-700 mb-4">서비스 URL</h2>
@@ -142,6 +168,38 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                                         })}
                                     </ul>
                                 </div>
+                            )}
+                        </div>
+                    )}
+
+                    {/* 이전글 / 다음글 */}
+                    {(adjacent.prev || adjacent.next) && (
+                        <div className="mt-auto pt-10 grid grid-cols-2 gap-4">
+                            {adjacent.prev ? (
+                                <Link
+                                    href={`/submit/${adjacent.prev.id}`}
+                                    className="group p-4 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all"
+                                >
+                                    <p className="text-xs text-slate-400 mb-1">이전 글</p>
+                                    <p className="text-sm text-slate-700 font-medium group-hover:text-blue-600 line-clamp-2">
+                                        {adjacent.prev.title}
+                                    </p>
+                                </Link>
+                            ) : (
+                                <div />
+                            )}
+                            {adjacent.next ? (
+                                <Link
+                                    href={`/submit/${adjacent.next.id}`}
+                                    className="group p-4 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all text-right"
+                                >
+                                    <p className="text-xs text-slate-400 mb-1">다음 글</p>
+                                    <p className="text-sm text-slate-700 font-medium group-hover:text-blue-600 line-clamp-2">
+                                        {adjacent.next.title}
+                                    </p>
+                                </Link>
+                            ) : (
+                                <div />
                             )}
                         </div>
                     )}
