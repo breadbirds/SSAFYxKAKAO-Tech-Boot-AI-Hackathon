@@ -4,18 +4,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import api from "@/lib/axios";
+import SubmitButton from "@/app/components/SubmitButton";
 
 export function NoticeWriteButton() {
   const { data: user } = useAuth();
   if (user?.role !== "OPERATOR") return null;
 
   return (
-    <Link
-      href="/notice/write"
-      className="px-4 py-2 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-500 transition-colors"
-    >
+    <SubmitButton href="/notice/write" className="text-sm px-5 py-2.5">
       + 공지 작성
-    </Link>
+    </SubmitButton>
   );
 }
 
