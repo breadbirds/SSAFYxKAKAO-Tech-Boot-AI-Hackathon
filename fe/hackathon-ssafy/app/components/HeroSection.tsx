@@ -22,7 +22,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
     }, []);
 
     return (
-        <section className="relative min-h-150 pt-10 bg-[#00001E] overflow-visible text-white">
+        <section className="relative min-h-screen pt-10 bg-[#00001E] overflow-visible text-white">
             {/* Background image */}
             <div className="absolute inset-0 overflow-hidden">
                 <Image src="/background.png" alt="" fill quality={90} className="object-cover object-center" priority />
@@ -50,7 +50,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
             )}
 
             {/* Body */}
-            <div className="relative z-20 max-w-360 mx-auto px-5 sm:px-10 lg:px-20 xl:px-32 pt-14 pb-16 lg:pb-20 lg:flex lg:items-start lg:justify-between lg:gap-12">
+            <div className="relative z-20 site-container pt-14 pb-16 lg:pb-20 lg:flex lg:items-start lg:justify-between lg:gap-12">
                 <div className="lg:max-w-[560px] lg:pt-8">
                     {subtext && (
                         <span className="block text-[12px] tracking-[0.2em] uppercase text-[#7c8cff] mb-3.5">
