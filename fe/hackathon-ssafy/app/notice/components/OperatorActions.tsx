@@ -48,17 +48,18 @@ export function NoticeItemActions({
         onConfirm={handleDelete}
         onCancel={() => setConfirmOpen(false)}
       />
-      <div className="flex gap-2">
+      <div className="flex items-center gap-3">
         <Link
           href={`/notice/${noticeId}/edit`}
-          className="px-3 py-1.5 rounded-full border border-slate-200 text-slate-600 text-xs font-medium hover:bg-slate-50 transition-colors"
+          className="text-xs text-slate-400 hover:text-slate-700 transition-colors"
           onClick={(e) => e.stopPropagation()}
         >
           수정
         </Link>
+        <span className="text-slate-200 text-xs">|</span>
         <button
           onClick={(e) => { e.stopPropagation(); setConfirmOpen(true); }}
-          className="px-3 py-1.5 rounded-full border border-red-200 text-red-500 text-xs font-medium hover:bg-red-50 transition-colors"
+          className="text-xs text-slate-400 hover:text-red-500 transition-colors"
         >
           삭제
         </button>

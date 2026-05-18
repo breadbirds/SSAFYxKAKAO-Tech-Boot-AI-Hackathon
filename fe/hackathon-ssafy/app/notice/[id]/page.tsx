@@ -89,7 +89,10 @@ export default async function NoticeDetailPage({ params }: { params: Promise<{ i
                     </div>
 
                     {/* 중앙 정렬 헤더 */}
-                    <header className="mt-4 md:mt-8 mb-10 text-center">
+                    <header className="relative mt-4 md:mt-8 mb-10 text-center">
+                        <div className="absolute right-0 top-0">
+                            <NoticeItemActions noticeId={notice.id} redirectTo="/notice" />
+                        </div>
                         {notice.is_pinned && (
                             <div className="flex justify-center mb-3">
                                 <NoticeBadge className="inline-block text-xs px-3 py-1">중요</NoticeBadge>
@@ -147,11 +150,6 @@ export default async function NoticeDetailPage({ params }: { params: Promise<{ i
                             </ul>
                         </div>
                     )}
-
-                    {/* 수정 / 삭제 */}
-                    <div className="flex justify-end mt-8 pt-6 border-t border-slate-100">
-                        <NoticeItemActions noticeId={notice.id} redirectTo="/notice" />
-                    </div>
 
                     {/* 이전글 / 다음글 */}
                     {(adjacent.prev || adjacent.next) && (

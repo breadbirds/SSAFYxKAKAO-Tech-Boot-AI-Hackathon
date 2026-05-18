@@ -86,7 +86,14 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                     </div>
 
                     {/* 중앙 정렬 헤더 */}
-                    <header className="mt-4 md:mt-8 mb-10 text-center">
+                    <header className="relative mt-4 md:mt-8 mb-10 text-center">
+                        <div className="absolute right-0 top-0">
+                            <SubmissionActions
+                                submissionId={submission.id}
+                                submittedById={submission.submitted_by.id}
+                                redirectTo="/submit"
+                            />
+                        </div>
                         <h1 className="text-2xl md:text-3xl font-bold text-slate-900 leading-snug mb-4 break-keep">
                             {submission.title}
                         </h1>
@@ -168,15 +175,6 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                             )}
                         </div>
                     )}
-
-                    {/* 수정 / 삭제 */}
-                    <div className="flex justify-end mt-8 pt-6 border-t border-slate-100">
-                        <SubmissionActions
-                            submissionId={submission.id}
-                            submittedById={submission.submitted_by.id}
-                            redirectTo="/submit"
-                        />
-                    </div>
 
                     {/* 이전글 / 다음글 */}
                     {(adjacent.prev || adjacent.next) && (
