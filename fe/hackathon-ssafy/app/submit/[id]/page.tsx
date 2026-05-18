@@ -167,7 +167,7 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                                     className="group p-4 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all"
                                 >
                                     <p className="text-xs text-slate-400 mb-1">이전 글</p>
-                                    <p className="text-sm text-slate-700 font-medium group-hover:text-blue-600 line-clamp-2">
+                                    <p className="text-sm text-slate-700 font-medium group-hover:text-blue-600 line-clamp-2 break-keep">
                                         {adjacent.prev.title}
                                     </p>
                                 </Link>
@@ -180,7 +180,7 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                                     className="group p-4 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all text-right"
                                 >
                                     <p className="text-xs text-slate-400 mb-1">다음 글</p>
-                                    <p className="text-sm text-slate-700 font-medium group-hover:text-blue-600 line-clamp-2">
+                                    <p className="text-sm text-slate-700 font-medium group-hover:text-blue-600 line-clamp-2 break-keep">
                                         {adjacent.next.title}
                                     </p>
                                 </Link>
