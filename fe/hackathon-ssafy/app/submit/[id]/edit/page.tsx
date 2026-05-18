@@ -219,9 +219,12 @@ export default function SubmissionEditPage() {
                                                             <button
                                                                 type="button"
                                                                 onClick={() => markDelete(i)}
-                                                                className="text-xs font-medium text-red-400 hover:text-red-600 hover:bg-red-50 px-2 py-1 rounded transition-colors"
+                                                                className="p-1.5 rounded text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                                                                aria-label="삭제"
                                                             >
-                                                                삭제
+                                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                                                    <path d="M18 6L6 18M6 6l12 12" />
+                                                                </svg>
                                                             </button>
                                                         </div>
                                                     </li>
@@ -247,9 +250,12 @@ export default function SubmissionEditPage() {
                                                             <button
                                                                 type="button"
                                                                 onClick={() => removeNewFile(i)}
-                                                                className="text-xs font-medium text-red-400 hover:text-red-600 hover:bg-red-50 px-2 py-1 rounded transition-colors"
+                                                                className="p-1.5 rounded text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                                                                aria-label="삭제"
                                                             >
-                                                                삭제
+                                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                                                    <path d="M18 6L6 18M6 6l12 12" />
+                                                                </svg>
                                                             </button>
                                                         </div>
                                                     </li>
