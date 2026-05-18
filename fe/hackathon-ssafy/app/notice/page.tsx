@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { NoticeWriteButton, NoticeItemActions } from './components/OperatorActions';
 import { serverBaseUrl } from '@/lib/server-url';
 import Footer from '@/app/components/Footer';
@@ -134,12 +135,14 @@ export default async function NoticePage({ searchParams }: { searchParams: Promi
                                                     </h3>
                                                 </div>
                                                 {/* 썸네일 — 모바일:오른쪽 / 데스크톱:위 */}
-                                                <div className="order-2 sm:order-1 w-32 h-24 sm:w-full sm:h-auto sm:aspect-364/218 rounded-xl sm:rounded-2xl overflow-hidden sm:mb-4 shrink-0">
+                                                <div className="relative order-2 sm:order-1 w-32 h-24 sm:w-full sm:h-auto sm:aspect-364/218 rounded-xl sm:rounded-2xl overflow-hidden sm:mb-4 shrink-0">
                                                     {imgUrl ? (
-                                                        <img
+                                                        <Image
                                                             src={imgUrl}
                                                             alt={notice.title}
-                                                            className="w-full h-full object-cover"
+                                                            fill
+                                                            className="object-cover"
+                                                            sizes="(max-width: 640px) 128px, (max-width: 1024px) calc(50vw - 3rem), calc(33vw - 3rem)"
                                                         />
                                                     ) : (
                                                         <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">
