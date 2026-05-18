@@ -165,21 +165,29 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
                         )}
 
                         {/* Pagination */}
-                        {data.pages > 1 && (
-                            <div className="flex justify-center gap-2 mt-14">
+                        {data.pages >= 1 && (
+                            <div className="flex justify-center items-center gap-1.5 mt-14">
                                 {Array.from({ length: data.pages }, (_, i) => i + 1).map((p) => (
                                     <Link
                                         key={p}
                                         href={`/submit?page=${p}`}
-                                        className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium transition-colors ${
+                                        className={`w-9 h-9 rounded-lg flex items-center justify-center text-sm font-medium transition-colors ${
                                             p === page
-                                                ? 'bg-blue-600 text-white'
-                                                : 'border border-slate-200 text-slate-600 hover:bg-slate-50'
+                                                ? 'bg-blue-100 text-blue-600'
+                                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                                         }`}
                                     >
                                         {p}
                                     </Link>
                                 ))}
+                                {page < data.pages && (
+                                    <Link
+                                        href={`/submit?page=${page + 1}`}
+                                        className="w-9 h-9 rounded-lg flex items-center justify-center text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors"
+                                    >
+                                        ›
+                                    </Link>
+                                )}
                             </div>
                         )}
                     </div>
