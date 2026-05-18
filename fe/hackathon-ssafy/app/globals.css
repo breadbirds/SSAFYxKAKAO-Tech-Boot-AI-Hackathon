@@ -1,5 +1,43 @@
 @import 'tailwindcss';
 
+html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 30, 0.8) #00001E;
+}
+
+html::-webkit-scrollbar {
+    width: 6px;
+}
+
+html::-webkit-scrollbar-track {
+    background: #00001E;
+}
+
+html.scrollbar-light::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+html::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 30, 0.8);
+    border-radius: 9999px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 30, 1);
+}
+
+html.scrollbar-light {
+    scrollbar-color: rgba(150, 170, 255, 0.3) #f1f5f9;
+}
+
+html.scrollbar-light::-webkit-scrollbar-thumb {
+    background: rgba(150, 170, 255, 0.3);
+}
+
+html.scrollbar-light::-webkit-scrollbar-thumb:hover {
+    background: rgba(150, 170, 255, 0.5);
+}
+
 @keyframes marquee {
     from {
         transform: translateX(0);

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Providers from '@/lib/providers';
 import Header from './components/Header';
+import ScrollbarTheme from './components/ScrollbarTheme';
 import './globals.css';
 import localFont from 'next/font/local';
 
@@ -44,6 +45,7 @@ export default function RootLayout({
             <body className="min-h-full flex flex-col">
 <Providers>
                     <Header />
+                    <ScrollbarTheme />
                     {children}
                 </Providers>
             </body>

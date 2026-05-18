@@ -76,6 +76,7 @@ export default async function Home() {
             />
             <main className="grow bg-[#00001E]">
                 <StatusSection deadline="2026-06-14T12:00:00+09:00" />
+                <div id="scrollbar-light-start" />
                 <NoticeSection notices={notices} />
                 <ScheduleSection />
 
