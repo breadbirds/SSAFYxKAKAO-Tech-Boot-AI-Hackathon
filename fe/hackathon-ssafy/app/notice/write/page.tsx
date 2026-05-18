@@ -78,7 +78,7 @@ export default function NoticeWritePage() {
                         ← 공지사항 목록
                     </Link>
                     <h1 className="text-2xl font-bold text-slate-900 mb-8">공지 작성</h1>
-                    <form onSubmit={handleSubmit} className="space-y-6">
+                    <form onSubmit={handleSubmit} onKeyDown={(e) => { if (e.key === 'Enter' && e.target instanceof HTMLInputElement) e.preventDefault(); }} className="space-y-6">
                         <div>
                             <label className="block text-sm font-medium text-slate-700 mb-2">
                                 제목 <span className="text-red-400">*</span>
