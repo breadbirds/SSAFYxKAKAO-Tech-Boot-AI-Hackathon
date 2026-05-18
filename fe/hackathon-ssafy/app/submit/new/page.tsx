@@ -64,7 +64,7 @@ export default function SubmitNewPage() {
             if (status === 401) setError('로그인이 필요합니다.');
             else if (status === 403) setError('권한이 없습니다.');
             else if (status === 413) setError('파일 크기가 너무 큽니다.');
-            else setError('제출에 실패했습니다. 다시 시도해주세요.');
+            else setError('제출에 실패했습니다. 관리자에게 문의해주세요.');
         } finally {
             setSubmitting(false);
         }
@@ -122,6 +122,11 @@ export default function SubmitNewPage() {
                                 type="url"
                                 value={serviceUrl}
                                 onChange={(e) => setServiceUrl(e.target.value)}
+                                onBlur={() => {
+                                    if (serviceUrl && !/^https?:\/\//i.test(serviceUrl)) {
+                                        setServiceUrl(`https://${serviceUrl}`);
+                                    }
+                                }}
                                 placeholder="https://your-service.com"
                                 className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             />

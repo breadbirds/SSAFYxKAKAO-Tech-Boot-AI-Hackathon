@@ -60,7 +60,7 @@ export default function NoticeWritePage() {
             } else if (status === 401 || status === 403) {
                 setError('등록 권한이 없습니다.');
             } else {
-                setError('등록에 실패했습니다. 다시 시도해주세요.');
+                setError('등록에 실패했습니다. 관리자에게 문의해주세요.');
             }
         } finally {
             setSubmitting(false);

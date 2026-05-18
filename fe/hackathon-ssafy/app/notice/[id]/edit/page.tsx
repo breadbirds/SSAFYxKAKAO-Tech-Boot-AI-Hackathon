@@ -97,7 +97,7 @@ export default function NoticeEditPage() {
         } catch (err: unknown) {
             const status = (err as { response?: { status: number } })?.response?.status;
             if (status === 413) setError('파일 크기가 너무 큽니다.');
-            else setError('저장에 실패했습니다. 다시 시도해주세요.');
+            else setError('저장에 실패했습니다. 관리자에게 문의해주세요.');
         } finally {
             setSubmitting(false);
         }
