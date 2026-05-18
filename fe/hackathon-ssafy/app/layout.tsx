@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import { QueryClient, dehydrate } from '@tanstack/react-query';
 import Providers from '@/lib/providers';
 import Header from './components/Header';
 import ScrollbarTheme from './components/ScrollbarTheme';
+import { getServerUser } from '@/lib/auth-server';
 import './globals.css';
 import localFont from 'next/font/local';
 
@@ -32,18 +34,25 @@ export const metadata: Metadata = {
     icons: { icon: '/favicon.ico' },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
 }>) {
+    const queryClient = new QueryClient();
+    await queryClient.prefetchQuery({
+        queryKey: ['auth', 'me'],
+        queryFn: getServerUser,
+    });
+    const dehydratedState = dehydrate(queryClient);
+
     return (
         <html
             lang="en"
             className={`${KakaoBigSans.variable} ${Pretendard.variable} h-full antialiased`}
         >
             <body className="min-h-full flex flex-col">
-<Providers>
+                <Providers dehydratedState={dehydratedState}>
                     <Header />
                     <ScrollbarTheme />
                     {children}

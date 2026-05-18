@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect, useSyncExternalStore } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAuth, logout } from '@/lib/auth';
@@ -17,12 +17,11 @@ const navItems = [
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
     const router = useRouter();
     const pathname = usePathname();
     const queryClient = useQueryClient();
     const isHome = pathname === '/';
-    const { data: user, isPending } = useAuth();
+    const { data: user } = useAuth();
 
     useEffect(() => {
         window.history.scrollRestoration = 'manual';
@@ -79,9 +78,7 @@ export default function Header() {
                         ))}
                     </ul>
 
-                    {!mounted || isPending ? (
-                        <div className="w-20 h-9" />
-                    ) : user ? (
+                    {user ? (
                         <div className="flex items-center gap-4">
                             {user.profile_image && (
                                 // eslint-disable-next-line @next/next/no-img-element
@@ -155,7 +152,7 @@ export default function Header() {
                         </Link>
                     ))}
 
-                    {mounted && !isPending && (user ? (
+                    {(user ? (
                         <>
                             <div className="flex items-center gap-2 py-1">
                                 {user.profile_image && (
