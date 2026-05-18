@@ -13,6 +13,16 @@ export default function QnAClient({ initialQuestions }: { initialQuestions: Ques
   const [submitting, setSubmitting] = useState(false);
   const [answeringId, setAnsweringId] = useState<number | null>(null);
   const [answerText, setAnswerText] = useState("");
+  const [openIds, setOpenIds] = useState<Set<number>>(new Set());
+
+  function toggleOpen(id: number) {
+    setOpenIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -62,7 +72,7 @@ export default function QnAClient({ initialQuestions }: { initialQuestions: Ques
   const isOperator = user?.role === "OPERATOR";
 
   return (
-    <div className="max-w-3xl">
+    <div>
       {/* 질문 작성 폼 */}
       {user ? (
         <form onSubmit={handleSubmit} className="mb-12 p-6 bg-slate-50 rounded-2xl">
@@ -99,15 +109,20 @@ export default function QnAClient({ initialQuestions }: { initialQuestions: Ques
       {questions.length === 0 ? (
         <p className="text-center text-slate-400 py-24 text-lg">아직 등록된 질문이 없습니다.</p>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2">
           {questions.map((q) => {
             const canDelete = user && (isOperator || Number(user.id) === q.asked_by.id);
             const isAnswering = answeringId === q.id;
+            const isOpen = openIds.has(q.id);
+            const hasAnswer = !!q.answer;
 
             return (
               <div key={q.id} className="border border-slate-200 rounded-2xl overflow-hidden">
-                {/* 질문 */}
-                <div className="p-6">
+                {/* 질문 헤더 */}
+                <div
+                  className="p-6 cursor-pointer select-none"
+                  onClick={() => toggleOpen(q.id)}
+                >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1 min-w-0">
                       <p className="text-slate-900 text-[15px] leading-relaxed whitespace-pre-wrap">
@@ -117,70 +132,93 @@ export default function QnAClient({ initialQuestions }: { initialQuestions: Ques
                         {q.asked_by.name} · {new Date(q.created_at).toLocaleDateString("ko-KR")}
                       </p>
                     </div>
-                    {canDelete && (
-                      <button
-                        onClick={() => handleDelete(q.id)}
-                        className="shrink-0 text-xs text-red-400 hover:text-red-600 transition-colors"
+                    <div className="flex items-center gap-3 shrink-0 mt-0.5">
+                      <span className={`text-xs px-2.5 py-1 rounded-full font-medium border ${
+                        hasAnswer
+                          ? "bg-blue-50 text-[#061E91] border-blue-100"
+                          : "bg-slate-50 text-slate-400 border-slate-200"
+                      }`}>
+                        {hasAnswer ? "답변 완료" : "답변 대기"}
+                      </span>
+                      {canDelete && (
+                        <button
+                          onClick={(e) => { e.stopPropagation(); handleDelete(q.id); }}
+                          className="text-xs text-slate-400 hover:text-red-500 transition-colors"
+                        >
+                          삭제
+                        </button>
+                      )}
+                      <svg
+                        className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24"
                       >
-                        삭제
-                      </button>
-                    )}
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
                   </div>
                 </div>
 
                 {/* 답변 영역 */}
-                {q.answer ? (
-                  <div className="bg-blue-50 border-t border-slate-200 px-6 py-4">
-                    <p className="text-xs font-semibold text-[#061E91] mb-1.5">운영진 답변</p>
-                    {isAnswering ? (
-                      <AnswerForm
-                        value={answerText}
-                        onChange={setAnswerText}
-                        onSubmit={() => handleAnswer(q.id)}
-                        onCancel={cancelAnswering}
-                        label="수정 완료"
-                      />
-                    ) : (
-                      <>
-                        <p className="text-slate-700 text-[15px] leading-relaxed whitespace-pre-wrap">
-                          {q.answer}
-                        </p>
-                        {q.answered_by && q.answered_at && (
-                          <p className="text-xs text-slate-400 mt-2">
-                            {q.answered_by.name} · {new Date(q.answered_at).toLocaleDateString("ko-KR")}
-                          </p>
+                {isOpen && (
+                  <>
+                    {q.answer ? (
+                      <div className="bg-blue-50 border-t border-slate-200 px-6 py-4">
+                        <p className="text-xs font-semibold text-[#061E91] mb-1.5">운영진 답변</p>
+                        {isAnswering ? (
+                          <AnswerForm
+                            value={answerText}
+                            onChange={setAnswerText}
+                            onSubmit={() => handleAnswer(q.id)}
+                            onCancel={cancelAnswering}
+                            label="수정 완료"
+                          />
+                        ) : (
+                          <>
+                            <p className="text-slate-700 text-[15px] leading-relaxed whitespace-pre-wrap">
+                              {q.answer}
+                            </p>
+                            {q.answered_by && q.answered_at && (
+                              <p className="text-xs text-slate-400 mt-2">
+                                {q.answered_by.name} · {new Date(q.answered_at).toLocaleDateString("ko-KR")}
+                              </p>
+                            )}
+                            {isOperator && (
+                              <button
+                                onClick={() => startAnswering(q)}
+                                className="mt-3 text-xs text-slate-400 hover:text-slate-600 transition-colors"
+                              >
+                                답변 수정
+                              </button>
+                            )}
+                          </>
                         )}
-                        {isOperator && (
+                      </div>
+                    ) : isOperator ? (
+                      <div className="border-t border-slate-100 px-6 py-4">
+                        {isAnswering ? (
+                          <AnswerForm
+                            value={answerText}
+                            onChange={setAnswerText}
+                            onSubmit={() => handleAnswer(q.id)}
+                            onCancel={cancelAnswering}
+                            label="답변 등록"
+                          />
+                        ) : (
                           <button
                             onClick={() => startAnswering(q)}
-                            className="mt-3 text-xs text-slate-400 hover:text-slate-600 transition-colors"
+                            className="text-xs text-[#061E91] font-semibold hover:underline"
                           >
-                            답변 수정
+                            + 답변 달기
                           </button>
                         )}
-                      </>
-                    )}
-                  </div>
-                ) : isOperator ? (
-                  <div className="border-t border-slate-100 px-6 py-4">
-                    {isAnswering ? (
-                      <AnswerForm
-                        value={answerText}
-                        onChange={setAnswerText}
-                        onSubmit={() => handleAnswer(q.id)}
-                        onCancel={cancelAnswering}
-                        label="답변 등록"
-                      />
+                      </div>
                     ) : (
-                      <button
-                        onClick={() => startAnswering(q)}
-                        className="text-xs text-[#061E91] font-semibold hover:underline"
-                      >
-                        + 답변 달기
-                      </button>
+                      <div className="border-t border-slate-100 px-6 py-4">
+                        <p className="text-sm text-slate-400">아직 답변이 등록되지 않았습니다.</p>
+                      </div>
                     )}
-                  </div>
-                ) : null}
+                  </>
+                )}
               </div>
             );
           })}

@@ -79,20 +79,18 @@ export default async function NoticeDetailPage({ params }: { params: Promise<{ i
         <>
             <main className="pt-20 bg-white grow flex flex-col">
                 <div className="max-w-3xl w-full mx-auto px-6 pt-6 pb-16 md:py-16 flex flex-col grow">
-                    <div>
+                    <div className="flex items-center justify-between">
                         <Link
                             href="/notice"
                             className="hidden md:inline-block text-sm text-slate-500 px-3 py-2.5 rounded-lg transition-colors hover:bg-slate-100"
                         >
                             ← 공지사항 목록
                         </Link>
+                        <NoticeItemActions noticeId={notice.id} redirectTo="/notice" />
                     </div>
 
                     {/* 중앙 정렬 헤더 */}
-                    <header className="relative mt-4 md:mt-8 mb-10 text-center">
-                        <div className="absolute right-0 top-0">
-                            <NoticeItemActions noticeId={notice.id} redirectTo="/notice" />
-                        </div>
+                    <header className="mt-4 md:mt-8 mb-10 text-center">
                         {notice.is_pinned && (
                             <div className="flex justify-center mb-3">
                                 <NoticeBadge className="inline-block text-xs px-3 py-1">중요</NoticeBadge>
