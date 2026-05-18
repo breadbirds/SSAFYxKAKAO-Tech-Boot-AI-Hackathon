@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Footer from '@/app/components/Footer';
 import { LikeButton } from './LikeButton';
 import SubmitButton from '@/app/components/SubmitButton';
-import { SubmissionActions } from './components/SubmissionActions';
+import { SubmissionEditLink } from './components/SubmissionActions';
 
 interface SubmissionFile {
     name: string;
@@ -137,10 +137,9 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
                                                         </h3>
                                                     </Link>
                                                     <div className="flex justify-end mt-1">
-                                                        <SubmissionActions
+                                                        <SubmissionEditLink
                                                             submissionId={item.id}
                                                             submittedById={item.submitted_by.id}
-                                                            showDelete={false}
                                                         />
                                                     </div>
                                                 </div>
