@@ -51,7 +51,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
 
             {/* Body */}
             <div className="relative z-20 site-container w-full py-16 lg:py-20 lg:flex lg:items-start lg:justify-between lg:gap-12">
-                <div className="lg:max-w-[560px] lg:pt-8">
+                <div className="relative overflow-visible lg:max-w-[560px] lg:pt-8">
                     {subtext && (
                         <span className="block text-[12px] tracking-[0.2em] uppercase text-[#7c8cff] mb-3.5">
                             {subtext}
@@ -60,6 +60,18 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                     <h1 className="text-[36px] sm:text-[44px] font-semibold tracking-[-0.02em] text-[#e6ebff] leading-[1.12] whitespace-pre-line">
                         {headline}
                     </h1>
+                    {/* 3D bleed image — top-full로 텍스트 바로 아래에 고정 */}
+                    <div className="hidden lg:block absolute top-[calc(100%+16px)] -left-5 w-175 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float pointer-events-none">
+                        <Image
+                            src="/hero-3d.webp"
+                            alt=""
+                            width={720}
+                            height={600}
+                            className="object-contain object-left"
+                            style={{ width: '78%', height: 'auto' }}
+                            priority
+                        />
+                    </div>
                 </div>
 
                 {/* Event card */}
@@ -120,23 +132,6 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                 >
                     <path d="M6 9l6 6 6-6" />
                 </svg>
-            </div>
-
-            {/* Bleed image */}
-            <div className="hidden lg:block absolute inset-0 pointer-events-none z-4">
-                <div className="max-w-360 mx-auto relative h-full">
-                    <div className="absolute left-29 top-[35%] w-180 drop-shadow-[0_60px_80px_rgba(0,0,0,0.55)] animate-float">
-                        <Image
-                            src="/hero-3d.webp"
-                            alt=""
-                            width={720}
-                            height={600}
-                            className="object-contain object-left"
-                            style={{ width: '80%', height: 'auto' }}
-                            priority
-                        />
-                    </div>
-                </div>
             </div>
         </section>
     );
