@@ -46,12 +46,6 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
     const submission = await getSubmission(id);
     if (!submission) notFound();
 
-    const formattedDate = new Date(submission.created_at).toLocaleDateString('ko-KR', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-    });
-
     return (
         <>
             <main className="pt-20 bg-white grow flex flex-col">
@@ -76,8 +70,7 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                             {submission.title}
                         </h1>
                         <div className="flex flex-col items-center gap-1 text-sm text-slate-400 mb-3">
-                            <span>{submission.team_name}</span>
-                            <span>{formattedDate}</span>
+                            <span>팀 {submission.team_name}</span>
                         </div>
                         <div className="flex justify-center">
                             <LikeButton submissionId={submission.id} showCount />
