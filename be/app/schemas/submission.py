@@ -11,6 +11,8 @@ class SubmissionCreate(BaseModel):
     description: str | None = Field(default=None, max_length=5000, description="제출물 설명 (최대 5000자). 선택 입력입니다.")
     team_name: str = Field(min_length=1, max_length=50, description="팀 이름 (최대 50자)")
     service_url: str | None = Field(default=None, max_length=500, description="서비스 URL (선택). 배포된 서비스 주소를 입력하세요.")
+    youtube_url: str | None = Field(default=None, max_length=500, description="YouTube 시연 영상 URL (선택)")
+    github_url: str | None = Field(default=None, max_length=500, description="GitHub 저장소 URL (선택)")
 
     @field_validator("title", "team_name", mode="before")
     @classmethod
@@ -28,6 +30,8 @@ class SubmissionUpdate(BaseModel):
     description: str | None = Field(default=None, max_length=5000, description="변경할 설명. null을 명시적으로 전달하면 기존 값이 삭제됩니다.")
     team_name: str | None = Field(default=None, min_length=1, max_length=50, description="변경할 팀 이름. 전달하지 않으면 기존 값을 유지합니다.")
     service_url: str | None = Field(default=None, max_length=500, description="변경할 서비스 URL. null을 명시적으로 전달하면 기존 값이 삭제됩니다.")
+    youtube_url: str | None = Field(default=None, max_length=500, description="변경할 YouTube URL. null을 명시적으로 전달하면 기존 값이 삭제됩니다.")
+    github_url: str | None = Field(default=None, max_length=500, description="변경할 GitHub URL. null을 명시적으로 전달하면 기존 값이 삭제됩니다.")
 
     @field_validator("title", "team_name", mode="before")
     @classmethod
@@ -67,6 +71,8 @@ class SubmissionListItem(BaseModel):
 class SubmissionDetail(SubmissionListItem):
     description: str | None = Field(description="제출물 설명")
     service_url: str | None = Field(description="배포된 서비스 URL")
+    youtube_url: str | None = Field(description="YouTube 시연 영상 URL")
+    github_url: str | None = Field(description="GitHub 저장소 URL")
     updated_at: datetime = Field(description="마지막 수정 시각")
 
     model_config = ConfigDict(
