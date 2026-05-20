@@ -16,6 +16,8 @@ class Submission(Base):
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     team_name: Mapped[str] = mapped_column(String(50), nullable=False)
     service_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    youtube_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    github_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     thumbnail_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     files: Mapped[list[Any]] = mapped_column(
         JSONB, nullable=False, server_default=text("'[]'::jsonb")
