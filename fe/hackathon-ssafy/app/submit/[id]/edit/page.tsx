@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import api from '@/lib/axios';
 import { MarkdownEditor } from '@/app/components/MarkdownEditor';
 import SubmitButton from '@/app/components/SubmitButton';
+import { ConfirmDialog } from '@/app/components/ConfirmDialog';
 
 interface FileAttachment {
     name: string;
@@ -41,6 +42,13 @@ export default function SubmissionEditPage() {
     const [loading, setLoading] = useState(true);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [confirmOpen, setConfirmOpen] = useState(false);
+    const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
+
+    function askConfirm(action: () => void) {
+        setPendingAction(() => action);
+        setConfirmOpen(true);
+    }
 
     useEffect(() => {
         api.get(`/api/v1/submissions/${id}`).then(({ data }) => {
@@ -62,7 +70,7 @@ export default function SubmissionEditPage() {
     if (loading) return null;
 
     function markDelete(index: number) {
-        setDeletedIndices((prev) => new Set([...prev, index]));
+        askConfirm(() => setDeletedIndices((prev) => new Set([...prev, index])));
     }
 
     function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -72,7 +80,7 @@ export default function SubmissionEditPage() {
     }
 
     function removeNewFile(index: number) {
-        setNewFiles((prev) => prev.filter((_, i) => i !== index));
+        askConfirm(() => setNewFiles((prev) => prev.filter((_, i) => i !== index)));
     }
 
     async function handleSubmit(e: React.SyntheticEvent) {
@@ -129,7 +137,7 @@ export default function SubmissionEditPage() {
                         ← 출품작으로 돌아가기
                     </Link>
                     <h1 className="text-2xl font-bold text-slate-900 mb-8">출품작 수정</h1>
-                    <form onSubmit={handleSubmit} className="space-y-6">
+                    <form onSubmit={handleSubmit} onKeyDown={(e) => { if (e.key === 'Enter' && e.target instanceof HTMLInputElement) e.preventDefault(); }} className="space-y-6">
                         <div>
                             <label className="block text-sm font-medium text-slate-700 mb-2">
                                 제목 <span className="text-red-400">*</span>
@@ -222,53 +230,76 @@ export default function SubmissionEditPage() {
                         <div>
                             <label className="block text-sm font-medium text-slate-700 mb-2">파일 첨부</label>
                             <div className="rounded-xl border border-slate-200 p-4">
-                                {(existingFiles.length > 0 || newFiles.length > 0) && (
-                                    <ul className="mb-3 space-y-2">
-                                        {existingFiles.map((file, i) => {
-                                            if (deletedIndices.has(i)) return null;
-                                            return (
-                                                <li
-                                                    key={`existing-${i}`}
-                                                    className="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg"
-                                                >
-                                                    <span className="text-sm text-slate-700 truncate">{file.name}</span>
-                                                    <div className="flex items-center gap-3 ml-3 shrink-0">
-                                                        <span className="text-xs text-slate-400">
-                                                            {formatFileSize(file.size)}
-                                                        </span>
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => markDelete(i)}
-                                                            className="text-xs font-medium text-red-400 hover:text-red-600 transition-colors"
-                                                        >
-                                                            삭제
-                                                        </button>
-                                                    </div>
-                                                </li>
-                                            );
-                                        })}
-                                        {newFiles.map((file, i) => (
-                                            <li
-                                                key={`new-${i}`}
-                                                className="flex items-center justify-between bg-blue-50 px-3 py-2 rounded-lg"
-                                            >
-                                                <span className="text-sm text-blue-700 truncate">{file.name}</span>
-                                                <div className="flex items-center gap-3 ml-3 shrink-0">
-                                                    <span className="text-xs text-slate-400">
-                                                        {formatFileSize(file.size)}
-                                                    </span>
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => removeNewFile(i)}
-                                                        className="text-xs font-medium text-red-400 hover:text-red-600 transition-colors"
+                                {(existingFiles.length > 0 || newFiles.length > 0) && (() => {
+                                    const firstVisibleExisting = existingFiles.findIndex((_, i) => !deletedIndices.has(i));
+                                    return (
+                                        <ul className="mb-3 space-y-2">
+                                            {existingFiles.map((file, i) => {
+                                                if (deletedIndices.has(i)) return null;
+                                                const isThumbnail = i === firstVisibleExisting;
+                                                return (
+                                                    <li
+                                                        key={`existing-${i}`}
+                                                        className="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg"
                                                     >
-                                                        삭제
-                                                    </button>
-                                                </div>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                )}
+                                                        <span className="text-sm text-slate-700 truncate">{file.name}</span>
+                                                        <div className="flex items-center gap-2 ml-3 shrink-0">
+                                                            {isThumbnail && (
+                                                                <span className="text-[11px] font-semibold bg-[#FFF287]/30 text-[#8a7200] px-2 py-0.5 rounded-full">
+                                                                    대표 이미지
+                                                                </span>
+                                                            )}
+                                                            <span className="text-xs text-slate-400">
+                                                                {formatFileSize(file.size)}
+                                                            </span>
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => markDelete(i)}
+                                                                className="p-1.5 rounded text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                                                                aria-label="삭제"
+                                                            >
+                                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                                                    <path d="M18 6L6 18M6 6l12 12" />
+                                                                </svg>
+                                                            </button>
+                                                        </div>
+                                                    </li>
+                                                );
+                                            })}
+                                            {newFiles.map((file, i) => {
+                                                const isThumbnail = firstVisibleExisting === -1 && i === 0;
+                                                return (
+                                                    <li
+                                                        key={`new-${i}`}
+                                                        className="flex items-center justify-between bg-blue-50 px-3 py-2 rounded-lg"
+                                                    >
+                                                        <span className="text-sm text-blue-700 truncate">{file.name}</span>
+                                                        <div className="flex items-center gap-2 ml-3 shrink-0">
+                                                            {isThumbnail && (
+                                                                <span className="text-[11px] font-semibold bg-[#FFF287]/30 text-[#8a7200] px-2 py-0.5 rounded-full">
+                                                                    대표 이미지
+                                                                </span>
+                                                            )}
+                                                            <span className="text-xs text-slate-400">
+                                                                {formatFileSize(file.size)}
+                                                            </span>
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => removeNewFile(i)}
+                                                                className="p-1.5 rounded text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                                                                aria-label="삭제"
+                                                            >
+                                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                                                    <path d="M18 6L6 18M6 6l12 12" />
+                                                                </svg>
+                                                            </button>
+                                                        </div>
+                                                    </li>
+                                                );
+                                            })}
+                                        </ul>
+                                    );
+                                })()}
                                 <input
                                     ref={fileInputRef}
                                     type="file"
@@ -289,7 +320,7 @@ export default function SubmissionEditPage() {
                         </div>
 
                         {error && <p className="text-sm text-red-500">{error}</p>}
-                        <div className="flex gap-3 pt-2">
+                        <div className="flex justify-end gap-3 pt-2">
                             <SubmitButton
                                 loading={submitting}
                                 loadingText="저장 중..."
@@ -307,6 +338,12 @@ export default function SubmissionEditPage() {
                     </form>
                 </div>
             </main>
+            <ConfirmDialog
+                open={confirmOpen}
+                title="파일을 삭제하시겠습니까?"
+                onConfirm={() => { pendingAction?.(); setConfirmOpen(false); setPendingAction(null); }}
+                onCancel={() => { setConfirmOpen(false); setPendingAction(null); }}
+            />
         </>
     );
 }

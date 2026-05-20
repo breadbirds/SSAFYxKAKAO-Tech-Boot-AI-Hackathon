@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import api from '@/lib/axios';
 import { MarkdownEditor } from '@/app/components/MarkdownEditor';
 import SubmitButton from '@/app/components/SubmitButton';
+import { ConfirmDialog } from '@/app/components/ConfirmDialog';
 
 export default function NoticeWritePage() {
     const { data: user, isPending } = useAuth();
@@ -18,6 +19,13 @@ export default function NoticeWritePage() {
     const [files, setFiles] = useState<File[]>([]);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [confirmOpen, setConfirmOpen] = useState(false);
+    const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
+
+    function askConfirm(action: () => void) {
+        setPendingAction(() => action);
+        setConfirmOpen(true);
+    }
 
     useEffect(() => {
         if (!isPending && user?.role !== 'OPERATOR') router.replace('/notice');
@@ -30,7 +38,7 @@ export default function NoticeWritePage() {
     }
 
     function removeFile(index: number) {
-        setFiles((prev) => prev.filter((_, i) => i !== index));
+        askConfirm(() => setFiles((prev) => prev.filter((_, i) => i !== index)));
     }
 
     async function handleSubmit(e: React.SyntheticEvent) {
@@ -78,7 +86,7 @@ export default function NoticeWritePage() {
                         ← 공지사항 목록
                     </Link>
                     <h1 className="text-2xl font-bold text-slate-900 mb-8">공지 작성</h1>
-                    <form onSubmit={handleSubmit} className="space-y-6">
+                    <form onSubmit={handleSubmit} onKeyDown={(e) => { if (e.key === 'Enter' && e.target instanceof HTMLInputElement) e.preventDefault(); }} className="space-y-6">
                         <div>
                             <label className="block text-sm font-medium text-slate-700 mb-2">
                                 제목 <span className="text-red-400">*</span>
@@ -131,13 +139,20 @@ export default function NoticeWritePage() {
                                                 className="flex items-center justify-between text-sm text-slate-600 bg-slate-50 px-3 py-2 rounded-lg"
                                             >
                                                 <span className="truncate">{file.name}</span>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => removeFile(i)}
-                                                    className="ml-3 text-slate-400 hover:text-red-500 transition-colors shrink-0"
-                                                >
-                                                    ✕
-                                                </button>
+                                                <div className="flex items-center gap-2 ml-3 shrink-0">
+                                                    {i === 0 && (
+                                                        <span className="text-[11px] font-semibold bg-[#FFF287]/30 text-[#8a7200] px-2 py-0.5 rounded-full">
+                                                            대표 이미지
+                                                        </span>
+                                                    )}
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => removeFile(i)}
+                                                        className="px-2 py-1 rounded text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                                                    >
+                                                        ✕
+                                                    </button>
+                                                </div>
                                             </li>
                                         ))}
                                     </ul>
@@ -161,7 +176,7 @@ export default function NoticeWritePage() {
                             </div>
                         </div>
                         {error && <p className="text-sm text-red-500">{error}</p>}
-                        <div className="flex gap-3 pt-2">
+                        <div className="flex justify-end gap-3 pt-2">
                             <SubmitButton loading={submitting} loadingText="등록 중..." className="py-2.5 text-sm">
                                 등록
                             </SubmitButton>
@@ -175,6 +190,12 @@ export default function NoticeWritePage() {
                     </form>
                 </div>
             </main>
+            <ConfirmDialog
+                open={confirmOpen}
+                title="파일을 삭제하시겠습니까?"
+                onConfirm={() => { pendingAction?.(); setConfirmOpen(false); setPendingAction(null); }}
+                onCancel={() => { setConfirmOpen(false); setPendingAction(null); }}
+            />
         </>
     );
 }

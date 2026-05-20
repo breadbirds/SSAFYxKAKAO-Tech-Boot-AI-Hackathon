@@ -22,9 +22,11 @@ export function NoticeWriteButton() {
 export function NoticeItemActions({
   noticeId,
   redirectTo,
+  showDelete = true,
 }: {
   noticeId: number;
   redirectTo?: string;
+  showDelete?: boolean;
 }) {
   const { data: user } = useAuth();
   const router = useRouter();
@@ -48,20 +50,25 @@ export function NoticeItemActions({
         onConfirm={handleDelete}
         onCancel={() => setConfirmOpen(false)}
       />
-      <div className="flex gap-2">
+      <div className="flex items-center gap-1">
         <Link
           href={`/notice/${noticeId}/edit`}
-          className="px-3 py-1.5 rounded-full border border-slate-200 text-slate-600 text-xs font-medium hover:bg-slate-50 transition-colors"
+          className="text-sm text-slate-500 px-3 py-2.5 rounded-lg transition-colors hover:bg-slate-100"
           onClick={(e) => e.stopPropagation()}
         >
           수정
         </Link>
-        <button
-          onClick={(e) => { e.stopPropagation(); setConfirmOpen(true); }}
-          className="px-3 py-1.5 rounded-full border border-red-200 text-red-500 text-xs font-medium hover:bg-red-50 transition-colors"
-        >
-          삭제
-        </button>
+        {showDelete && (
+          <>
+            <span className="text-slate-300 select-none">|</span>
+            <button
+              onClick={(e) => { e.stopPropagation(); setConfirmOpen(true); }}
+              className="text-sm text-slate-500 px-3 py-2.5 rounded-lg transition-colors hover:bg-red-50 hover:text-red-500"
+            >
+              삭제
+            </button>
+          </>
+        )}
       </div>
     </>
   );

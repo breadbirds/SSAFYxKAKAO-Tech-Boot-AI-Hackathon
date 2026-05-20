@@ -14,7 +14,6 @@ export interface NoticeSectionProps {
     notices: Notice[];
 }
 
-
 export default function NoticeSection({ notices }: NoticeSectionProps) {
     const featured = notices[0] ?? null;
     const list = notices.slice(0, 5);
@@ -26,10 +25,13 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                     {/* Left: 공지사항 */}
                     <FadeIn className="flex flex-col min-w-0">
                         <div className="flex items-center justify-between mb-8">
-                            <h2 className="text-[28px] font-bold text-slate-900">공지사항</h2>
+                            <div>
+                                <p className="text-xs tracking-[0.2em] uppercase text-[#061E91] mb-2">Notice</p>
+                                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">공지사항</h2>
+                            </div>
                             <Link
                                 href="/notice"
-                                className="text-sm text-slate-400 px-4 py-2.5 rounded-lg transition-colors hover:bg-slate-100"
+                                className="text-sm text-slate-400 px-4 py-2.5 -mr-4 rounded-lg transition-colors hover:bg-slate-100"
                             >
                                 더보기 +
                             </Link>
@@ -39,7 +41,10 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                 const slots = Array.from({ length: 5 }, (_, i) => list[i] ?? null);
                                 let counter = 0;
                                 return slots.map((n, i) => (
-                                    <div key={i} className={`border-t border-slate-200${i >= 3 ? ' hidden sm:block' : ''}`}>
+                                    <div
+                                        key={i}
+                                        className={`border-t border-slate-200${i >= 3 ? ' hidden sm:block' : ''}`}
+                                    >
                                         {n ? (
                                             <Link
                                                 href={n.id ? `/notice/${n.id}` : '/notice'}
@@ -56,7 +61,9 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                                                 {String(++counter).padStart(2, '0')}
                                                             </span>
                                                         )}
-                                                        <span className={`truncate text-[14px] sm:text-[17px] leading-snug text-slate-800${n.badge ? ' font-bold' : ''}`}>
+                                                        <span
+                                                            className={`truncate text-[14px] sm:text-[17px] leading-snug text-slate-800${n.badge ? ' font-bold' : ''}`}
+                                                        >
                                                             {n.title}
                                                         </span>
                                                     </div>
@@ -69,7 +76,9 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                             <div className="py-4 px-3 -mx-3" aria-hidden="true">
                                                 <div className="flex items-center gap-3">
                                                     <span className="shrink-0 w-10" />
-                                                    <span className="text-[17px] leading-snug opacity-0 select-none">placeholder</span>
+                                                    <span className="text-[17px] leading-snug opacity-0 select-none">
+                                                        placeholder
+                                                    </span>
                                                 </div>
                                             </div>
                                         )}
@@ -83,7 +92,8 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                     {/* Right: 새소식 */}
                     <FadeIn delay={150} className="flex flex-col min-w-0">
                         <div className="mb-8">
-                            <h2 className="text-[28px] font-bold text-slate-900">새소식</h2>
+                            <p className="text-xs tracking-[0.2em] uppercase text-[#061E91] mb-2">New</p>
+                            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">새소식</h2>
                         </div>
                         {featured && (
                             <Link

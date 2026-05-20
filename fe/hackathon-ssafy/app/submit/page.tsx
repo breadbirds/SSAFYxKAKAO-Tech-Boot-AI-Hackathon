@@ -1,7 +1,9 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import Footer from '@/app/components/Footer';
 import { LikeButton } from './LikeButton';
 import SubmitButton from '@/app/components/SubmitButton';
+import { SubmissionEditLink } from './components/SubmissionActions';
 
 interface SubmissionFile {
     name: string;
@@ -135,17 +137,25 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
                                                             {item.title}
                                                         </h3>
                                                     </Link>
+                                                    <div className="flex justify-end mt-1">
+                                                        <SubmissionEditLink
+                                                            submissionId={item.id}
+                                                            submittedById={item.submitted_by.id}
+                                                        />
+                                                    </div>
                                                 </div>
                                                 {/* 썸네일 — 모바일:오른쪽 / 데스크톱:위 */}
                                                 <Link
                                                     href={`/submit/${item.id}`}
-                                                    className="order-2 sm:order-1 w-32 h-24 sm:w-full sm:h-auto sm:aspect-364/218 rounded-xl sm:rounded-2xl overflow-hidden sm:mb-4 shrink-0 block"
+                                                    className="relative order-2 sm:order-1 w-32 h-24 sm:w-full sm:h-auto sm:aspect-364/218 rounded-xl sm:rounded-2xl overflow-hidden sm:mb-4 shrink-0 block"
                                                 >
                                                     {imgUrl ? (
-                                                        <img
+                                                        <Image
                                                             src={imgUrl}
                                                             alt={item.title}
-                                                            className="w-full h-full object-cover"
+                                                            fill
+                                                            className="object-cover"
+                                                            sizes="(max-width: 640px) 128px, (max-width: 1024px) calc(50vw - 3rem), calc(33vw - 3rem)"
                                                         />
                                                     ) : (
                                                         <div className="w-full h-full bg-linear-to-br from-blue-200 to-sky-300 flex items-center justify-center">

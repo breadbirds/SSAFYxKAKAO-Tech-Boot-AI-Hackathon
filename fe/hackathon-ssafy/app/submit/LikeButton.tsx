@@ -23,12 +23,12 @@ export function LikeButton({
 }) {
   const { data: user } = useAuth();
   const queryClient = useQueryClient();
-
-  if (user?.role !== 'OPERATOR') return null;
+  const isOperator = user?.role === 'OPERATOR';
 
   const { data } = useQuery({
     queryKey: ["likes", submissionId],
     queryFn: () => fetchLikes(submissionId),
+    enabled: isOperator,
   });
 
   const liked = data?.liked ?? false;
@@ -52,6 +52,8 @@ export function LikeButton({
       queryClient.setQueryData(["likes", submissionId], data);
     },
   });
+
+  if (!isOperator) return null;
 
   function handleClick(e: React.MouseEvent) {
     e.preventDefault();
