@@ -32,6 +32,8 @@ export default function SubmissionEditPage() {
     const [teamName, setTeamName] = useState('');
     const [description, setDescription] = useState('');
     const [serviceUrl, setServiceUrl] = useState('');
+    const [githubUrl, setGithubUrl] = useState('');
+    const [youtubeUrl, setYoutubeUrl] = useState('');
     const [existingFiles, setExistingFiles] = useState<FileAttachment[]>([]);
     const [deletedIndices, setDeletedIndices] = useState<Set<number>>(new Set());
     const [newFiles, setNewFiles] = useState<File[]>([]);
@@ -46,6 +48,8 @@ export default function SubmissionEditPage() {
             setTeamName(data.team_name);
             setDescription(data.description ?? '');
             setServiceUrl(data.service_url ?? '');
+            setGithubUrl(data.github_url ?? '');
+            setYoutubeUrl(data.youtube_url ?? '');
             setExistingFiles(data.files ?? []);
             setLoading(false);
         });
@@ -97,6 +101,8 @@ export default function SubmissionEditPage() {
                     team_name: teamName,
                     description: description || null,
                     service_url: serviceUrl || null,
+                    github_url: githubUrl || null,
+                    youtube_url: youtubeUrl || null,
                 },
                 { headers: { 'Idempotency-Key': crypto.randomUUID() } }
             );
@@ -170,6 +176,36 @@ export default function SubmissionEditPage() {
                                     }
                                 }}
                                 placeholder="https://your-service.com"
+                                className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium text-slate-700 mb-2">GitHub URL</label>
+                            <input
+                                type="url"
+                                value={githubUrl}
+                                onChange={(e) => setGithubUrl(e.target.value)}
+                                onBlur={() => {
+                                    if (githubUrl && !/^https?:\/\//i.test(githubUrl)) {
+                                        setGithubUrl(`https://${githubUrl}`);
+                                    }
+                                }}
+                                placeholder="https://github.com/your-repo"
+                                className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium text-slate-700 mb-2">YouTube URL</label>
+                            <input
+                                type="url"
+                                value={youtubeUrl}
+                                onChange={(e) => setYoutubeUrl(e.target.value)}
+                                onBlur={() => {
+                                    if (youtubeUrl && !/^https?:\/\//i.test(youtubeUrl)) {
+                                        setYoutubeUrl(`https://${youtubeUrl}`);
+                                    }
+                                }}
+                                placeholder="https://youtube.com/watch?v=..."
                                 className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             />
                         </div>
