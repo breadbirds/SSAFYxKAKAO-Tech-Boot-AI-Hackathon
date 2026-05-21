@@ -207,7 +207,7 @@ export default function SubmissionEditPage() {
                             <div className="rounded-xl border border-slate-200 divide-y divide-slate-200">
                                 <div className="flex items-center">
                                     <div className="flex items-center gap-3 px-4 py-3 w-44 shrink-0">
-                                        <Image src="/logos/Github.png" alt="GitHub" width={32} height={32} className="rounded-lg shrink-0" />
+                                        <Image src="/logos/Github.png" alt="GitHub" width={28} height={28} className="shrink-0" />
                                         <span className="text-sm font-medium text-slate-700">GitHub</span>
                                     </div>
                                     <div className="border-l border-slate-200 flex-1">
@@ -227,7 +227,7 @@ export default function SubmissionEditPage() {
                                 </div>
                                 <div className="flex items-center">
                                     <div className="flex items-center gap-3 px-4 py-3 w-44 shrink-0">
-                                        <Image src="/logos/Youtube.png" alt="YouTube" width={32} height={32} className="rounded-lg shrink-0" />
+                                        <Image src="/logos/Youtube.png" alt="YouTube" width={40} height={28} className="shrink-0" />
                                         <span className="text-sm font-medium text-slate-700">YouTube</span>
                                     </div>
                                     <div className="border-l border-slate-200 flex-1">
