@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useAuth } from '@/lib/auth';
 import api from '@/lib/axios';
 import { MarkdownEditor } from '@/app/components/MarkdownEditor';
+import Image from 'next/image';
 import SubmitButton from '@/app/components/SubmitButton';
 import { ConfirmDialog } from '@/app/components/ConfirmDialog';
 
@@ -147,20 +148,23 @@ export default function SubmitNewPage() {
                             />
                         </div>
                         <div>
+                            <label className="block text-sm font-medium text-slate-700 mb-2">내용</label>
+                            <MarkdownEditor
+                                value={description}
+                                onChange={setDescription}
+                                rows={12}
+                                placeholder="프로젝트 설명을 입력하세요"
+                            />
+                        </div>
+                        <div>
                             <div className="flex items-center gap-2 mb-2">
                                 <span className="text-sm font-medium text-slate-700">추가 링크</span>
-                                <span className="text-xs text-sky-400">선택</span>
                             </div>
                             <div className="rounded-xl border border-slate-200 divide-y divide-slate-200">
                                 <div className="flex items-center">
                                     <div className="flex items-center gap-3 px-4 py-3 w-44 shrink-0">
-                                        <div className="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center shrink-0">
-                                            <span className="text-white text-sm font-bold">G</span>
-                                        </div>
-                                        <div className="flex items-center gap-1.5">
-                                            <span className="text-sm font-medium text-slate-700">GitHub</span>
-                                            <span className="text-xs text-sky-400">선택</span>
-                                        </div>
+                                        <Image src="/logos/Github.png" alt="GitHub" width={32} height={32} className="rounded-lg shrink-0" />
+                                        <span className="text-sm font-medium text-slate-700">GitHub</span>
                                     </div>
                                     <div className="border-l border-slate-200 flex-1">
                                         <input
@@ -179,13 +183,8 @@ export default function SubmitNewPage() {
                                 </div>
                                 <div className="flex items-center">
                                     <div className="flex items-center gap-3 px-4 py-3 w-44 shrink-0">
-                                        <div className="w-8 h-8 rounded-lg bg-red-500 flex items-center justify-center shrink-0">
-                                            <span className="text-white text-sm font-bold">Y</span>
-                                        </div>
-                                        <div className="flex items-center gap-1.5">
-                                            <span className="text-sm font-medium text-slate-700">YouTube</span>
-                                            <span className="text-xs text-sky-400">선택</span>
-                                        </div>
+                                        <Image src="/logos/Youtube.png" alt="YouTube" width={32} height={32} className="rounded-lg shrink-0" />
+                                        <span className="text-sm font-medium text-slate-700">YouTube</span>
                                     </div>
                                     <div className="border-l border-slate-200 flex-1">
                                         <input
@@ -203,15 +202,6 @@ export default function SubmitNewPage() {
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-2">내용</label>
-                            <MarkdownEditor
-                                value={description}
-                                onChange={setDescription}
-                                rows={12}
-                                placeholder="프로젝트 설명을 입력하세요"
-                            />
                         </div>
                         <div>
                             <label className="block text-sm font-medium text-slate-700 mb-2">파일 첨부</label>
