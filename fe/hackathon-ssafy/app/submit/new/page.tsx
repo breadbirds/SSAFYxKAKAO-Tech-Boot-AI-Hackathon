@@ -129,9 +129,12 @@ export default function SubmitNewPage() {
                             </p>
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-2">서비스 URL</label>
+                            <label className="block text-sm font-medium text-slate-700 mb-2">
+                                서비스 URL <span className="text-red-400">*</span>
+                            </label>
                             <input
                                 type="url"
+                                required
                                 value={serviceUrl}
                                 onChange={(e) => setServiceUrl(e.target.value)}
                                 onBlur={() => {
@@ -144,34 +147,62 @@ export default function SubmitNewPage() {
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-2">GitHub URL</label>
-                            <input
-                                type="url"
-                                value={githubUrl}
-                                onChange={(e) => setGithubUrl(e.target.value)}
-                                onBlur={() => {
-                                    if (githubUrl && !/^https?:\/\//i.test(githubUrl)) {
-                                        setGithubUrl(`https://${githubUrl}`);
-                                    }
-                                }}
-                                placeholder="https://github.com/your-repo"
-                                className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-2">YouTube URL</label>
-                            <input
-                                type="url"
-                                value={youtubeUrl}
-                                onChange={(e) => setYoutubeUrl(e.target.value)}
-                                onBlur={() => {
-                                    if (youtubeUrl && !/^https?:\/\//i.test(youtubeUrl)) {
-                                        setYoutubeUrl(`https://${youtubeUrl}`);
-                                    }
-                                }}
-                                placeholder="https://youtube.com/watch?v=..."
-                                className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                            />
+                            <div className="flex items-center gap-2 mb-2">
+                                <span className="text-sm font-medium text-slate-700">추가 링크</span>
+                                <span className="text-xs text-sky-400">선택</span>
+                            </div>
+                            <div className="rounded-xl border border-slate-200 divide-y divide-slate-200">
+                                <div className="flex items-center">
+                                    <div className="flex items-center gap-3 px-4 py-3 w-44 shrink-0">
+                                        <div className="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center shrink-0">
+                                            <span className="text-white text-sm font-bold">G</span>
+                                        </div>
+                                        <div className="flex items-center gap-1.5">
+                                            <span className="text-sm font-medium text-slate-700">GitHub</span>
+                                            <span className="text-xs text-sky-400">선택</span>
+                                        </div>
+                                    </div>
+                                    <div className="border-l border-slate-200 flex-1">
+                                        <input
+                                            type="url"
+                                            value={githubUrl}
+                                            onChange={(e) => setGithubUrl(e.target.value)}
+                                            onBlur={() => {
+                                                if (githubUrl && !/^https?:\/\//i.test(githubUrl)) {
+                                                    setGithubUrl(`https://${githubUrl}`);
+                                                }
+                                            }}
+                                            placeholder="https://github.com/your-repo"
+                                            className="w-full px-4 py-3 text-slate-900 text-sm focus:outline-none"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="flex items-center">
+                                    <div className="flex items-center gap-3 px-4 py-3 w-44 shrink-0">
+                                        <div className="w-8 h-8 rounded-lg bg-red-500 flex items-center justify-center shrink-0">
+                                            <span className="text-white text-sm font-bold">Y</span>
+                                        </div>
+                                        <div className="flex items-center gap-1.5">
+                                            <span className="text-sm font-medium text-slate-700">YouTube</span>
+                                            <span className="text-xs text-sky-400">선택</span>
+                                        </div>
+                                    </div>
+                                    <div className="border-l border-slate-200 flex-1">
+                                        <input
+                                            type="url"
+                                            value={youtubeUrl}
+                                            onChange={(e) => setYoutubeUrl(e.target.value)}
+                                            onBlur={() => {
+                                                if (youtubeUrl && !/^https?:\/\//i.test(youtubeUrl)) {
+                                                    setYoutubeUrl(`https://${youtubeUrl}`);
+                                                }
+                                            }}
+                                            placeholder="https://youtube.com/watch?v=..."
+                                            className="w-full px-4 py-3 text-slate-900 text-sm focus:outline-none"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div>
                             <label className="block text-sm font-medium text-slate-700 mb-2">내용</label>
