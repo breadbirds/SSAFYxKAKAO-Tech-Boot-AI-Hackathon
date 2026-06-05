@@ -227,7 +227,7 @@ export default function SubmissionEditPage() {
                                 </div>
                                 <div className="flex items-center">
                                     <div className="flex items-center gap-3 px-4 py-3 w-44 shrink-0">
-                                        <Image src="/logos/youtube.svg" alt="YouTube" width={28} height={28} className="shrink-0" />
+                                        <img src="/logos/youtube.svg" alt="YouTube" width={28} height={28} className="shrink-0" />
                                         <span className="text-sm font-medium text-slate-700">YouTube</span>
                                     </div>
                                     <div className="border-l border-slate-200 flex-1">
