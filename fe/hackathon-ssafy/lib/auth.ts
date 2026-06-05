@@ -1,15 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
 import api from "./axios";
+import { isDevAuthBypass, mockUser } from "./auth-bypass";
 
 export interface User {
-  id: string;
+  id: string | number;
   email: string;
   name: string;
   profile_image: string | null;
-  role: "PARTICIPANT" | "OPERATOR";
+  role: "USER" | "PARTICIPANT" | "OPERATOR";
 }
 
 async function getMe(): Promise<User | null> {
+  if (isDevAuthBypass) return mockUser;
+
   try {
     const { data } = await api.get<User>("/api/v1/auth/me");
     return data;

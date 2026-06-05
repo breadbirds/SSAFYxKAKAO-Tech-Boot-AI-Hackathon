@@ -94,7 +94,13 @@ export default function SubmitNewPage() {
                         ← 출품작 목록
                     </Link>
                     <h1 className="text-2xl font-bold text-slate-900 mb-8">출품작 제출</h1>
-                    <form onSubmit={handleSubmit} onKeyDown={(e) => { if (e.key === 'Enter' && e.target instanceof HTMLInputElement) e.preventDefault(); }} className="space-y-6">
+                    <form
+                        onSubmit={handleSubmit}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter' && e.target instanceof HTMLInputElement) e.preventDefault();
+                        }}
+                        className="space-y-6"
+                    >
                         <div>
                             <label className="block text-sm font-medium text-slate-700 mb-2">
                                 제목 <span className="text-red-400">*</span>
@@ -108,7 +114,9 @@ export default function SubmitNewPage() {
                                 placeholder="프로젝트 제목을 입력하세요"
                                 className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             />
-                            <p className={`mt-1 text-xs text-right ${title.length > 180 ? 'text-red-400' : 'text-slate-400'}`}>
+                            <p
+                                className={`mt-1 text-xs text-right ${title.length > 180 ? 'text-red-400' : 'text-slate-400'}`}
+                            >
                                 {title.length} / 200
                             </p>
                         </div>
@@ -125,7 +133,9 @@ export default function SubmitNewPage() {
                                 placeholder="팀 이름을 입력하세요"
                                 className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             />
-                            <p className={`mt-1 text-xs text-right ${teamName.length > 45 ? 'text-red-400' : 'text-slate-400'}`}>
+                            <p
+                                className={`mt-1 text-xs text-right ${teamName.length > 45 ? 'text-red-400' : 'text-slate-400'}`}
+                            >
                                 {teamName.length} / 50
                             </p>
                         </div>
@@ -163,7 +173,13 @@ export default function SubmitNewPage() {
                             <div className="rounded-xl border border-slate-200 divide-y divide-slate-200">
                                 <div className="flex items-center">
                                     <div className="flex items-center gap-3 px-4 py-3 w-44 shrink-0">
-                                        <Image src="/logos/Github.png" alt="GitHub" width={28} height={28} className="shrink-0" />
+                                        <Image
+                                            src="/logos/Github.png"
+                                            alt="GitHub"
+                                            width={28}
+                                            height={28}
+                                            className="shrink-0"
+                                        />
                                         <span className="text-sm font-medium text-slate-700">GitHub</span>
                                     </div>
                                     <div className="border-l border-slate-200 flex-1">
@@ -183,7 +199,13 @@ export default function SubmitNewPage() {
                                 </div>
                                 <div className="flex items-center">
                                     <div className="flex items-center gap-3 px-4 py-3 w-44 shrink-0">
-                                        <Image src="/logos/Youtube.png" alt="YouTube" width={40} height={28} className="shrink-0" />
+                                        <Image
+                                            src="/logos/youtube.svg"
+                                            alt="YouTube"
+                                            width={28}
+                                            height={28}
+                                            className="shrink-0"
+                                        />
                                         <span className="text-sm font-medium text-slate-700">YouTube</span>
                                     </div>
                                     <div className="border-l border-slate-200 flex-1">
@@ -268,8 +290,15 @@ export default function SubmitNewPage() {
             <ConfirmDialog
                 open={confirmOpen}
                 title="파일을 삭제하시겠습니까?"
-                onConfirm={() => { pendingAction?.(); setConfirmOpen(false); setPendingAction(null); }}
-                onCancel={() => { setConfirmOpen(false); setPendingAction(null); }}
+                onConfirm={() => {
+                    pendingAction?.();
+                    setConfirmOpen(false);
+                    setPendingAction(null);
+                }}
+                onCancel={() => {
+                    setConfirmOpen(false);
+                    setPendingAction(null);
+                }}
             />
         </>
     );
