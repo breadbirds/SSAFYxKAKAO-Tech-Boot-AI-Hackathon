@@ -2,7 +2,7 @@ import ScrollToTop from './ScrollToTop';
 
 export default function Footer() {
     return (
-        <footer className="bg-white border-t border-slate-100">
+        <footer className="bg-slate-50 border-t border-slate-100">
             <div className="site-container py-10 flex flex-col md:flex-row items-start justify-between gap-8">
                 <div className="flex flex-col gap-8">
                     <div className="flex items-center gap-6">

@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@variant dark (&:is(.dark *));
 
 html {
     background-color: #00001E;
@@ -81,6 +82,7 @@ html.scrollbar-light::-webkit-scrollbar-thumb:hover {
 :root {
     --background: #ffffff;
     --foreground: #171717;
+    color-scheme: only light;
 }
 
 @theme inline {
@@ -88,13 +90,6 @@ html.scrollbar-light::-webkit-scrollbar-thumb:hover {
     --color-foreground: var(--foreground);
     --font-sans: var(--font-pretendard);
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: #0a0a0a;
-        --foreground: #ededed;
-    }
 }
 
 body {

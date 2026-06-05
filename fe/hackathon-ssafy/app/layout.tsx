@@ -50,7 +50,11 @@ export default async function RootLayout({
         <html
             lang="en"
             className={`${KakaoBigSans.variable} ${Pretendard.variable} h-full antialiased`}
+            style={{ colorScheme: 'only light' }}
         >
+            <head>
+                <meta name="color-scheme" content="light" />
+            </head>
             <body className="min-h-full flex flex-col">
                 <Providers dehydratedState={dehydratedState}>
                     <Header />

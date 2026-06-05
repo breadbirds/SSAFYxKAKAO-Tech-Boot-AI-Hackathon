@@ -136,14 +136,14 @@ export default function ScheduleSection() {
                                             <span className="absolute inset-0 rounded-full bg-[#061E91] animate-ping opacity-60" />
                                         )}
                                         <span
-                                            className={`absolute inset-0 rounded-full border-2 ${phase.active ? 'bg-[#061E91] border-[#061E91]' : 'bg-white border-gray-300'}`}
+                                            className={`absolute inset-0 rounded-full border-2 ${isCurrent ? 'bg-[#061E91] border-[#061E91]' : 'bg-white border-gray-300'}`}
                                         />
                                     </div>
                                     <p className="hidden sm:block text-[12px] text-gray-400 absolute -top-6">
                                         {phase.dates}
                                     </p>
                                     <p
-                                        className={`text-[11px] sm:text-[14px] font-semibold mt-2 text-center px-1 ${phase.active ? 'text-[#061E91]' : 'text-gray-500'}`}
+                                        className={`text-[11px] sm:text-[14px] font-semibold mt-2 text-center px-1 ${isCurrent ? 'text-[#061E91]' : 'text-gray-500'}`}
                                     >
                                         {phase.label}
                                     </p>

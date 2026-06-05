@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { SubmissionActions } from '../components/SubmissionActions';
 import { LikeButton } from '../LikeButton';
 import Footer from '@/app/components/Footer';
@@ -19,6 +20,8 @@ interface SubmissionDetail {
     team_name: string;
     description: string | null;
     service_url: string | null;
+    github_url: string | null;
+    youtube_url: string | null;
     thumbnail_url: string | null;
     submitted_by: { id: number; name: string };
     files: FileAttachment[];
@@ -29,6 +32,19 @@ interface SubmissionDetail {
 interface AdjacentSubmission {
     id: number;
     title: string;
+}
+
+function extractYouTubeId(url: string): string | null {
+    try {
+        const u = new URL(url);
+        if (u.hostname === 'youtu.be') return u.pathname.slice(1).split('?')[0];
+        if (u.hostname.includes('youtube.com')) {
+            if (u.pathname.startsWith('/shorts/')) return u.pathname.split('/')[2];
+            if (u.pathname.startsWith('/embed/')) return u.pathname.split('/')[2];
+            return u.searchParams.get('v');
+        }
+    } catch {}
+    return null;
 }
 
 async function getSubmission(id: string): Promise<SubmissionDetail | null> {
@@ -114,6 +130,23 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                         ) : null;
                     })()}
 
+                    {/* YouTube 임베드 */}
+                    {submission.youtube_url && (() => {
+                        const videoId = extractYouTubeId(submission.youtube_url);
+                        return videoId ? (
+                            <div className="mb-10">
+                                <div className="relative w-full" style={{ paddingTop: '56.25%' }}>
+                                    <iframe
+                                        className="absolute inset-0 w-full h-full rounded-2xl"
+                                        src={`https://www.youtube.com/embed/${videoId}`}
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowFullScreen
+                                    />
+                                </div>
+                            </div>
+                        ) : null;
+                    })()}
+
                     {/* 설명 */}
                     {submission.description && (
                         <div className="mb-10">
@@ -121,8 +154,8 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                         </div>
                     )}
 
-                    {/* 서비스 URL + 첨부 파일 */}
-                    {(submission.service_url || submission.files.length > 0) && (
+                    {/* 서비스 URL + 추가 링크 + 첨부 파일 */}
+                    {(submission.service_url || submission.github_url || submission.youtube_url || submission.files.length > 0) && (
                         <div className="border-t border-slate-100 pt-8 space-y-8">
                             {submission.service_url && (
                                 <div>
@@ -144,6 +177,51 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                                             </svg>
                                         </div>
                                     </a>
+                                </div>
+                            )}
+                            {(submission.github_url || submission.youtube_url) && (
+                                <div>
+                                    <h2 className="text-sm font-semibold text-slate-700 mb-4">추가 링크</h2>
+                                    <div className="rounded-xl border border-slate-100 divide-y divide-slate-100">
+                                        {submission.github_url && (
+                                            <a
+                                                href={submission.github_url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors group"
+                                            >
+                                                <Image src="/logos/Github.png" alt="GitHub" width={22} height={22} className="shrink-0" />
+                                                <span className="text-sm font-medium text-slate-600 w-16 shrink-0">GitHub</span>
+                                                <span className="text-sm text-slate-500 group-hover:text-blue-600 truncate transition-colors">
+                                                    {submission.github_url}
+                                                </span>
+                                                <svg className="ml-auto shrink-0 text-slate-300 group-hover:text-blue-500 transition-colors" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                                    <polyline points="15 3 21 3 21 9" />
+                                                    <line x1="10" y1="14" x2="21" y2="3" />
+                                                </svg>
+                                            </a>
+                                        )}
+                                        {submission.youtube_url && (
+                                            <a
+                                                href={submission.youtube_url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors group"
+                                            >
+                                                <img src="/logos/youtube.svg" alt="YouTube" width={22} height={22} className="shrink-0" />
+                                                <span className="text-sm font-medium text-slate-600 w-16 shrink-0">YouTube</span>
+                                                <span className="text-sm text-slate-500 group-hover:text-blue-600 truncate transition-colors">
+                                                    {submission.youtube_url}
+                                                </span>
+                                                <svg className="ml-auto shrink-0 text-slate-300 group-hover:text-blue-500 transition-colors" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                                    <polyline points="15 3 21 3 21 9" />
+                                                    <line x1="10" y1="14" x2="21" y2="3" />
+                                                </svg>
+                                            </a>
+                                        )}
+                                    </div>
                                 </div>
                             )}
                             {submission.files.length > 0 && (

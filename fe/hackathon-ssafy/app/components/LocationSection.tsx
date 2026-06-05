@@ -1,36 +1,12 @@
 'use client';
 
 import Script from 'next/script';
-import { useRef, useState } from 'react';
-
-const TABS = ['대중교통', '주차 안내'] as const;
-type Tab = (typeof TABS)[number];
+import { useRef } from 'react';
 
 const MAP_KEY = process.env.NEXT_PUBLIC_KAKAO_MAP_KEY ?? 'ea2483e6644a046b9363b9c5f1a7c9a6';
 
-const TRANSIT_INFO = [
-    {
-        icon: '🚇',
-        label: '지하철',
-        lines: ['2호선 선릉역 3번 출구 → 도보 5분', '분당선 선릉역 3번 출구 → 도보 5분'],
-    },
-    {
-        icon: '🚌',
-        label: '버스',
-        lines: ['간선버스 141, 3412 → 선릉역 하차', '지선버스 4412 → 선릉CGV 하차'],
-    },
-];
-
-const PARKING_INFO = [
-    '건물 내 지하 주차장 이용 가능 (B1~B3)',
-    '행사 당일 주차 도장 지급 (최대 4시간 무료)',
-    '무료 주차 초과 시 10분당 1,000원',
-    '주차 공간이 협소할 수 있으니 대중교통 이용을 권장합니다',
-];
-
 export default function LocationSection() {
     const mapRef = useRef<HTMLDivElement>(null);
-    const [activeTab, setActiveTab] = useState<Tab>('대중교통');
 
     function handleMapLoad() {
         const container = mapRef.current;
@@ -60,34 +36,59 @@ export default function LocationSection() {
                 strategy="afterInteractive"
                 onLoad={handleMapLoad}
             />
-            <section className="bg-gray-50 py-20">
+            <section className="bg-white pt-20 pb-32">
                 <div className="site-container">
-                    <p className="text-xs tracking-[0.2em] uppercase text-[#061E91] mb-3">Location</p>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-10">오시는 길</h2>
+                    <div className="grid lg:grid-cols-2 gap-12 items-center">
+                        {/* Left: Contact info */}
+                        <div>
+                            <p className="text-xs tracking-[0.2em] uppercase text-[#061E91] mb-4">LOCATION</p>
+                            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight mb-4">
+                                행사장 안내
+                            </h2>
+                            <p className="text-sm text-slate-500 leading-relaxed mb-8">
+                                카카오 AI 캠퍼스에서 만나요. <br />
+                                궁금한 점은 오픈카톡으로 남겨주시면 빠르게 답변드릴게요.
+                            </p>
 
-                    <div className="grid lg:grid-cols-2 gap-8 items-start">
-                        {/* Map */}
-                        <div
-                            ref={mapRef}
-                            className="rounded-2xl overflow-hidden border border-slate-200 shadow-card aspect-4/3 lg:aspect-auto lg:h-105"
-                        />
+                            <div className="border-t border-slate-100">
+                                <div className="flex items-start gap-6 py-4 border-b border-slate-100">
+                                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-widest w-10 pt-0.5 shrink-0">
+                                        주소
+                                    </span>
+                                    <span className="text-sm text-slate-700">경기도 용인시 수지구 호수로96번길 7</span>
+                                </div>
+                                <div className="flex items-start gap-6 py-4 border-b border-slate-100">
+                                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-widest w-10 pt-0.5 shrink-0">
+                                        장소
+                                    </span>
+                                    <div>
+                                        <p className="text-sm font-semibold text-slate-700">카카오 AI 캠퍼스</p>
+                                        <p className="text-xs text-slate-400 mt-0.5">Kakao AI Campus</p>
+                                    </div>
+                                </div>
+                            </div>
 
-                        {/* Info */}
-                        <div className="flex flex-col gap-5 lg:h-105">
-                            {/* Address card */}
-                            <div className="bg-white rounded-2xl border border-slate-200 shadow-card p-6">
-                                <p className="text-xs font-semibold tracking-widest text-slate-400 uppercase mb-1">
-                                    Address
-                                </p>
-                                <p className="text-lg font-bold text-slate-900 leading-snug">카카오 AI 캠퍼스</p>
-                                <p className="text-slate-600 mt-1">경기도 용인시 수지구 호수로96번길 7</p>
+                            <div className="flex items-center gap-4 mt-8">
+                                <a
+                                    href={'' /* TODO: 오픈카톡 링크 */}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2.5 bg-[#061E91] text-white text-sm font-semibold px-5 py-3 rounded-full hover:bg-[#0A2DB5] transition-colors"
+                                >
+                                    <span className="w-5 h-5 rounded-full bg-[#FAE100] flex items-center justify-center shrink-0">
+                                        <svg width="11" height="11" viewBox="0 0 24 24" fill="#00001E">
+                                            <path d="M12 3C6.477 3 2 6.925 2 11.765c0 3.01 1.738 5.655 4.368 7.24L5.2 21.93a.5.5 0 0 0 .719.543l3.975-2.193C10.538 20.42 11.26 20.53 12 20.53c5.523 0 10-3.925 10-8.765C22 6.925 17.523 3 12 3Z" />
+                                        </svg>
+                                    </span>
+                                    오픈카톡 문의하기
+                                </a>
                                 <a
                                     href="https://kko.to/3ZKEtqZZsu"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 mt-4 text-sm font-medium text-[#061E91] hover:underline"
+                                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 px-5 py-3 rounded-full border border-slate-200 hover:border-[#061E91] hover:text-[#061E91] transition-colors"
                                 >
-                                    카카오맵에서 보기
+                                    카카오맵 길찾기
                                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path
                                             strokeLinecap="round"
@@ -98,65 +99,13 @@ export default function LocationSection() {
                                     </svg>
                                 </a>
                             </div>
-
-                            {/* Tab content */}
-                            <div className="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden flex flex-col flex-1">
-                                <div className="flex border-b border-slate-100">
-                                    {TABS.map((tab) => (
-                                        <button
-                                            key={tab}
-                                            onClick={() => setActiveTab(tab)}
-                                            className={`flex-1 py-3 text-sm font-semibold transition-colors ${
-                                                activeTab === tab
-                                                    ? 'text-[#061E91] border-b-2 border-brand-blue -mb-px'
-                                                    : 'text-slate-400 hover:text-slate-600'
-                                            }`}
-                                        >
-                                            {tab}
-                                        </button>
-                                    ))}
-                                </div>
-
-                                <div className="p-6 overflow-y-auto">
-                                    {activeTab === '대중교통' && (
-                                        <div className="space-y-5">
-                                            {TRANSIT_INFO.map(({ icon, label, lines }) => (
-                                                <div key={label}>
-                                                    <p className="text-sm font-semibold text-slate-700 mb-2">
-                                                        {icon} {label}
-                                                    </p>
-                                                    <ul className="space-y-1.5">
-                                                        {lines.map((line) => (
-                                                            <li
-                                                                key={line}
-                                                                className="text-sm text-slate-600 flex items-start gap-2"
-                                                            >
-                                                                <span className="mt-1.5 w-1 h-1 rounded-full bg-slate-300 shrink-0" />
-                                                                {line}
-                                                            </li>
-                                                        ))}
-                                                    </ul>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    )}
-
-                                    {activeTab === '주차 안내' && (
-                                        <ul className="space-y-3">
-                                            {PARKING_INFO.map((info) => (
-                                                <li
-                                                    key={info}
-                                                    className="text-sm text-slate-600 flex items-start gap-2"
-                                                >
-                                                    <span className="mt-1.5 w-1 h-1 rounded-full bg-slate-300 shrink-0" />
-                                                    {info}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    )}
-                                </div>
-                            </div>
                         </div>
+
+                        {/* Right: Map */}
+                        <div
+                            ref={mapRef}
+                            className="rounded-2xl overflow-hidden border border-slate-200 shadow-card w-full h-80 lg:h-105"
+                        />
                     </div>
                 </div>
             </section>

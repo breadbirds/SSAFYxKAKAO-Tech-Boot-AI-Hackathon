@@ -14,7 +14,7 @@ export function ConfirmDialog({
     open,
     title,
     description,
-    confirmLabel = '취소',
+    confirmLabel = '삭제',
     cancelLabel = '취소',
     onConfirm,
     onCancel,

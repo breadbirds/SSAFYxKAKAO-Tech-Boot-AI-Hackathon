@@ -11,7 +11,6 @@ const navItems = [
     { label: '홈', href: '/' },
     { label: '공지사항', href: '/notice' },
     { label: '출품작 제출', href: '/submit' },
-    { label: 'Q&A', href: '/qna' },
 ];
 
 export default function Header() {
