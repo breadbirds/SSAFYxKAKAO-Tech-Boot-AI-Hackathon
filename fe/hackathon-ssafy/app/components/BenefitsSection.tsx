@@ -2,7 +2,7 @@ const benefits = [
     {
         icon: '🏆',
         title: '삼성전자 · 카카오 대표상',
-        desc: '삼성전자와 카카오가 직접 수여하는 대표상 및 상금',
+        desc: '삼성전자와 카카오가 직접 수여하는 \n 대표상 및 상금',
     },
     {
         icon: '🎖️',
@@ -17,7 +17,7 @@ const benefits = [
     {
         icon: '☁️',
         title: 'AI API 크레딧',
-        desc: '본선 참가자 대상 AI API 크레딧 무상 제공',
+        desc: '본선 참가자 대상 AI API 크레딧 \n 무상 제공',
     },
 ];
 
@@ -39,7 +39,7 @@ export default function BenefitsSection() {
                                 <h3 className="text-base font-bold text-slate-900 mb-2 group-hover:text-blue-700">
                                     {b.title}
                                 </h3>
-                                <p className="text-sm text-slate-500 leading-relaxed">{b.desc}</p>
+                                <p className="text-sm text-slate-500 leading-relaxed whitespace-pre-line">{b.desc}</p>
                             </div>
                         </FadeIn>
                     ))}

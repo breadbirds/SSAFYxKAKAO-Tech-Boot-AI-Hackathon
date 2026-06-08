@@ -15,7 +15,7 @@ export default function Footer() {
                 <div className="relative w-full flex flex-col md:flex-row items-center justify-center gap-10">
                     {/* 주관 */}
                     <div className="flex items-center gap-4">
-                        <span className="text-[11px] tracking-widest text-slate-400">주관</span>
+                        <span className="hidden md:inline text-[11px] tracking-widest text-slate-400">주관</span>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                             src="/ssafy-logo-remove-background.png"
@@ -35,7 +35,7 @@ export default function Footer() {
 
                     {/* 후원 */}
                     <div className="flex items-center gap-5">
-                        <span className="text-[11px] tracking-widest text-slate-400">후원</span>
+                        <span className="hidden md:inline text-[11px] tracking-widest text-slate-400">후원</span>
                         {SPONSORS.map(({ name, logo }) => (
                             <div key={name} className="h-8 w-24 flex items-center justify-center">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}

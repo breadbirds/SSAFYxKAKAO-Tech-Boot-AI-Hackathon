@@ -108,10 +108,10 @@ export default function LocationSection() {
                         </FadeIn>
 
                         {/* Right: Map */}
-                        <FadeIn delay={150} className="h-full">
+                        <FadeIn delay={150} className="lg:h-full">
                             <div
                                 ref={mapRef}
-                                className="rounded-2xl overflow-hidden border border-slate-200 shadow-card w-full h-full"
+                                className="rounded-2xl overflow-hidden border border-slate-200 shadow-card w-full h-80 lg:h-full"
                             />
                         </FadeIn>
                     </div>

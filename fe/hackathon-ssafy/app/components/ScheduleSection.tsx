@@ -70,7 +70,7 @@ function DayCard({
     return (
         <div className="bg-white rounded-2xl border border-gray-200 p-5 md:p-8 flex-1">
             <div className="flex items-baseline gap-3 mb-1">
-                <span className="text-[32px] font-bold text-gray-900">{date}</span>
+                <span className="text-2xl sm:text-[32px] font-bold text-gray-900">{date}</span>
                 <span className="text-[13px] text-gray-400">({weekday})</span>
             </div>
             <div className="border-t border-gray-200 mt-4 mb-2" />
