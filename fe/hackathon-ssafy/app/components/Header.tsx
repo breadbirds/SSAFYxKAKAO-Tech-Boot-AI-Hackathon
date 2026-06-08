@@ -102,7 +102,7 @@ export default function Header() {
                     ) : (
                         <Link
                             href="/login"
-                            className="text-sm tracking-[0.12em] uppercase text-[#e6ebff] px-4.5 py-2.5 rounded-full border border-[rgba(150,170,255,0.18)] bg-[rgba(20,25,60,0.4)] backdrop-blur-sm hover:bg-[rgba(20,25,60,0.7)] transition-colors"
+                            className="text-[13px] tracking-[0.12em] uppercase text-[#e6ebff] px-4.5 py-2.5 rounded-full border border-[rgba(150,170,255,0.18)] bg-[rgba(20,25,60,0.4)] backdrop-blur-sm hover:bg-[rgba(20,25,60,0.7)] transition-colors"
                         >
                             로그인
                         </Link>
