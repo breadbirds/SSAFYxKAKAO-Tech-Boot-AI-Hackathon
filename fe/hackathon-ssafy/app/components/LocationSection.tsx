@@ -41,7 +41,7 @@ export default function LocationSection() {
                 strategy="afterInteractive"
                 onLoad={handleMapLoad}
             />
-            <section className="bg-white pt-20 pb-32">
+            <section className="bg-white pt-20 pb-48">
                 <div className="site-container">
                     <div className="grid lg:grid-cols-2 gap-12 items-center">
                         {/* Left: Contact info */}
