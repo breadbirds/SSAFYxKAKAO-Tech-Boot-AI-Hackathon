@@ -89,7 +89,7 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
 
     return (
         <>
-            <main className="pt-20 bg-white">
+            <main className="pt-20 bg-white grow">
                 <div className="max-w-3xl w-full mx-auto px-6 pt-6 pb-16 md:py-16 flex flex-col">
                     <div className="flex items-center justify-between">
                         <Link
