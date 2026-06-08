@@ -59,13 +59,11 @@ function getHighlightIndex(items: ScheduleItem[], dateStr: string): number {
 function DayCard({
     date,
     weekday,
-    subtitle,
     items,
     highlightIndex,
 }: {
     date: string;
     weekday: string;
-    subtitle: string;
     items: ScheduleItem[];
     highlightIndex: number;
 }) {
@@ -74,7 +72,6 @@ function DayCard({
             <div className="flex items-baseline gap-3 mb-1">
                 <span className="text-[32px] font-bold text-gray-900">{date}</span>
                 <span className="text-[13px] text-gray-400">({weekday})</span>
-                <span className="ml-auto text-[13px] text-gray-400">{subtitle}</span>
             </div>
             <div className="border-t border-gray-200 mt-4 mb-2" />
             {items.map((item, i) => {
@@ -158,14 +155,12 @@ export default function ScheduleSection() {
                     <DayCard
                         date="06.13"
                         weekday="토"
-                        subtitle="개회와 개발"
                         items={day1}
                         highlightIndex={day1Highlight}
                     />
                     <DayCard
                         date="06.14"
                         weekday="일"
-                        subtitle="발표와 시상"
                         items={day2}
                         highlightIndex={day2Highlight}
                     />

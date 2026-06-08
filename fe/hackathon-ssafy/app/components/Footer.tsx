@@ -12,7 +12,7 @@ export default function Footer() {
         <footer className="bg-slate-50 border-t border-slate-100">
             <div className="site-container py-10 flex flex-col items-center gap-6">
                 {/* 주관 + 후원 — 중앙 정렬, ScrollToTop 우측 절대 위치 */}
-                <div className="relative w-full flex flex-col md:flex-row items-center justify-center gap-6">
+                <div className="relative w-full flex flex-col md:flex-row items-center justify-center gap-10">
                     {/* 주관 */}
                     <div className="flex items-center gap-4">
                         <span className="text-[11px] tracking-widest text-slate-400">주관</span>

@@ -68,7 +68,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                             width={720}
                             height={600}
                             className="object-contain object-left"
-                            style={{ width: '78%', height: 'auto' }}
+                            style={{ width: '74%', height: 'auto' }}
                             priority
                         />
                     </div>
