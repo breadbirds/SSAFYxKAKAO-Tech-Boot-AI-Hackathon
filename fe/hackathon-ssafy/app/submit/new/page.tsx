@@ -231,7 +231,7 @@ export default function SubmitNewPage() {
                                             >
                                                 <span className="truncate">{file.name}</span>
                                                 <div className="flex items-center gap-2 ml-3 shrink-0">
-                                                    {i === 0 && file.type.startsWith('image/') && (
+                                                    {file.type.startsWith('image/') && files.findIndex(f => f.type.startsWith('image/')) === i && (
                                                         <span className="text-[11px] font-semibold bg-[#FFF287]/30 text-[#8a7200] px-2 py-0.5 rounded-full">
                                                             대표 이미지
                                                         </span>

@@ -11,6 +11,7 @@ interface FadeInProps {
 export default function FadeIn({ children, delay = 0, className = '' }: FadeInProps) {
     const ref = useRef<HTMLDivElement>(null);
     const [visible, setVisible] = useState(false);
+    const [done, setDone] = useState(false);
 
     useEffect(() => {
         const el = ref.current;
@@ -27,12 +28,13 @@ export default function FadeIn({ children, delay = 0, className = '' }: FadeInPr
         <div
             ref={ref}
             className={className}
-            style={{
+            style={done ? undefined : {
                 opacity: visible ? 1 : 0,
                 transform: visible ? 'translateY(0)' : 'translateY(32px)',
                 transition: `opacity 0.7s ease, transform 0.7s ease`,
                 transitionDelay: `${delay}ms`,
             }}
+            onTransitionEnd={() => { if (visible) setDone(true); }}
         >
             {children}
         </div>

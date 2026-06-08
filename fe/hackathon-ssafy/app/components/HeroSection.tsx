@@ -100,7 +100,7 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                         </div>
                     ))}
                     <div className="mt-5.5">
-                        <SubmitButton href={ctaHref} variant="ghost" className="w-full sm:w-auto py-3.25">
+                        <SubmitButton href={ctaHref} variant="ghost" className="w-full sm:w-auto py-3.25 text-[15px] leading-[1.4] tracking-[-0.01em]">
                             {ctaText}
                             <svg
                                 viewBox="0 0 24 24"

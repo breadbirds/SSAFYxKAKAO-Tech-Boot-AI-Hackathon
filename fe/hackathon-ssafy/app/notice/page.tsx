@@ -125,7 +125,7 @@ export default async function NoticePage({ searchParams }: { searchParams: Promi
                                                             {notice.created_by.name}
                                                         </p>
                                                         {notice.is_pinned && (
-                                                            <NoticeBadge className="text-xs px-2 py-0.5 shrink-0">
+                                                            <NoticeBadge className="text-xs px-3 py-1 shrink-0">
                                                                 중요
                                                             </NoticeBadge>
                                                         )}
