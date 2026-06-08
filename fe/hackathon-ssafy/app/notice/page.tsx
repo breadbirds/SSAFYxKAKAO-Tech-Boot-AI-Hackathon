@@ -97,7 +97,7 @@ export default async function NoticePage({ searchParams }: { searchParams: Promi
                 </section>
 
                 {/* Grid */}
-                <section className="py-10 sm:py-16">
+                <section className="pt-10 pb-24 sm:pt-16 sm:pb-24">
                     <div className="site-container">
                         {data.items.length === 0 ? (
                             <p className="text-center text-slate-400 py-24 text-lg">등록된 공지사항이 없습니다.</p>

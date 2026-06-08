@@ -105,7 +105,7 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
                 </section>
 
                 {/* Grid */}
-                <section className="pt-6 pb-16 sm:py-16">
+                <section className="pt-6 pb-24 sm:pt-16 sm:pb-24">
                     <div className="site-container">
                         {data.items.length === 0 ? (
                             <p className="text-center text-slate-400 py-24 text-lg">제출된 출품작이 없습니다.</p>

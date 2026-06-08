@@ -89,8 +89,8 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
 
     return (
         <>
-            <main className="pt-20 pb-24 bg-white grow flex flex-col">
-                <div className="max-w-3xl w-full mx-auto px-6 pt-6 pb-16 md:py-16 flex flex-col grow">
+            <main className="pt-20 bg-white">
+                <div className="max-w-3xl w-full mx-auto px-6 pt-6 pb-16 md:py-16 flex flex-col">
                     <div className="flex items-center justify-between">
                         <Link
                             href="/submit"
@@ -238,16 +238,21 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
 
                     {/* 이전글 / 다음글 */}
                     {(adjacent.prev || adjacent.next) && (
-                        <div className="mt-auto pt-10 grid grid-cols-2 gap-4">
+                        <div className="mt-12 border-t border-slate-100 grid grid-cols-2">
                             {adjacent.prev ? (
                                 <Link
                                     href={`/submit/${adjacent.prev.id}`}
-                                    className="group p-4 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all"
+                                    className="group flex items-center gap-4 py-5 pr-4 transition-colors"
                                 >
-                                    <p className="text-xs text-slate-400 mb-1">이전 글</p>
-                                    <p className="text-sm text-slate-700 font-medium group-hover:text-blue-600 line-clamp-2 break-keep">
-                                        {adjacent.prev.title}
-                                    </p>
+                                    <div className="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-[#061E91] flex items-center justify-center shrink-0 transition-colors text-slate-500 group-hover:text-white text-lg">
+                                        ‹
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="text-xs text-slate-400 mb-0.5">이전 글</p>
+                                        <p className="text-sm text-slate-800 font-semibold group-hover:text-[#061E91] line-clamp-2 break-keep transition-colors">
+                                            {adjacent.prev.title}
+                                        </p>
+                                    </div>
                                 </Link>
                             ) : (
                                 <div />
@@ -255,12 +260,17 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                             {adjacent.next ? (
                                 <Link
                                     href={`/submit/${adjacent.next.id}`}
-                                    className="group p-4 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all text-right"
+                                    className="group flex items-center justify-end gap-4 py-5 pl-4 transition-colors text-right"
                                 >
-                                    <p className="text-xs text-slate-400 mb-1">다음 글</p>
-                                    <p className="text-sm text-slate-700 font-medium group-hover:text-blue-600 line-clamp-2 break-keep">
-                                        {adjacent.next.title}
-                                    </p>
+                                    <div className="min-w-0">
+                                        <p className="text-xs text-slate-400 mb-0.5">다음 글</p>
+                                        <p className="text-sm text-slate-800 font-semibold group-hover:text-[#061E91] line-clamp-2 break-keep transition-colors">
+                                            {adjacent.next.title}
+                                        </p>
+                                    </div>
+                                    <div className="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-[#061E91] flex items-center justify-center shrink-0 transition-colors text-slate-500 group-hover:text-white text-lg">
+                                        ›
+                                    </div>
                                 </Link>
                             ) : (
                                 <div />
