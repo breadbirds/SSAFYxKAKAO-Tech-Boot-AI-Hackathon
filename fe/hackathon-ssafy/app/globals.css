@@ -99,6 +99,12 @@ body {
     overflow-x: hidden;
 }
 
+button,
+[role="button"],
+a {
+    cursor: pointer;
+}
+
 @layer components {
     .site-container {
         max-width: 1300px;
