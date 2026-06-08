@@ -351,7 +351,7 @@ export default function SubmissionEditPage() {
                             </SubmitButton>
                             <Link
                                 href={`/submit/${id}`}
-                                className="px-6 py-2.5 rounded-full border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50 transition-colors"
+                                className="inline-flex items-center px-6 py-2.5 rounded-full border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50 transition-colors"
                             >
                                 취소
                             </Link>

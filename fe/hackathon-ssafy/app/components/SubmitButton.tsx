@@ -31,7 +31,7 @@ export default function SubmitButton({
     className = '',
 }: Props) {
     const { className: variantClass, style } = variantStyles[variant];
-    const base = `group inline-flex items-center justify-center gap-2.5 px-[26px] py-[13px] rounded-full text-[15px] leading-[1.4] font-semibold tracking-[-0.01em] active:scale-[0.98] disabled:opacity-50 transition-[background,color,transform] duration-200 ${variantClass} ${className}`;
+    const base = `group inline-flex items-center justify-center gap-2.5 px-6.5 rounded-full text-[15px] leading-[1.4] font-semibold tracking-[-0.01em] active:scale-[0.98] disabled:opacity-50 transition-[background,color,transform] duration-200 ${variantClass} ${className}`;
 
     if (href) {
         return (
