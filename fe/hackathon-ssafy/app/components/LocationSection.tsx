@@ -2,6 +2,7 @@
 
 import Script from 'next/script';
 import { useEffect, useRef } from 'react';
+import FadeIn from './FadeIn';
 
 const MAP_KEY = process.env.NEXT_PUBLIC_KAKAO_MAP_KEY ?? 'ea2483e6644a046b9363b9c5f1a7c9a6';
 
@@ -45,7 +46,7 @@ export default function LocationSection() {
                 <div className="site-container">
                     <div className="grid lg:grid-cols-2 gap-12 items-center">
                         {/* Left: Contact info */}
-                        <div>
+                        <FadeIn>
                             <p className="text-xs tracking-[0.2em] uppercase text-[#061E91] mb-4">LOCATION</p>
                             <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight mb-4">
                                 행사장 안내
@@ -104,13 +105,15 @@ export default function LocationSection() {
                                     </svg>
                                 </a>
                             </div>
-                        </div>
+                        </FadeIn>
 
                         {/* Right: Map */}
+                        <FadeIn delay={150}>
                         <div
                             ref={mapRef}
                             className="rounded-2xl overflow-hidden border border-slate-200 shadow-card w-full h-80 lg:h-105"
                         />
+                        </FadeIn>
                     </div>
                 </div>
             </section>
