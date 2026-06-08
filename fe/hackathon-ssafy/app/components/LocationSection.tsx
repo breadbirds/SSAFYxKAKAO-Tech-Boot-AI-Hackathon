@@ -1,12 +1,17 @@
 'use client';
 
 import Script from 'next/script';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 const MAP_KEY = process.env.NEXT_PUBLIC_KAKAO_MAP_KEY ?? 'ea2483e6644a046b9363b9c5f1a7c9a6';
 
 export default function LocationSection() {
     const mapRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        if ((window as any).kakao) handleMapLoad();
+    }, []);
 
     function handleMapLoad() {
         const container = mapRef.current;
