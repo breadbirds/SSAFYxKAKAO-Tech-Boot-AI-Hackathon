@@ -44,7 +44,7 @@ export default function LocationSection() {
             />
             <section className="bg-white pt-20 pb-48">
                 <div className="site-container">
-                    <div className="grid lg:grid-cols-2 gap-12 items-center">
+                    <div className="grid lg:grid-cols-2 gap-12 items-stretch">
                         {/* Left: Contact info */}
                         <FadeIn>
                             <p className="text-xs tracking-[0.2em] uppercase text-[#061E91] mb-4">LOCATION</p>
@@ -108,11 +108,11 @@ export default function LocationSection() {
                         </FadeIn>
 
                         {/* Right: Map */}
-                        <FadeIn delay={150}>
-                        <div
-                            ref={mapRef}
-                            className="rounded-2xl overflow-hidden border border-slate-200 shadow-card w-full h-80 lg:h-105"
-                        />
+                        <FadeIn delay={150} className="h-full">
+                            <div
+                                ref={mapRef}
+                                className="rounded-2xl overflow-hidden border border-slate-200 shadow-card w-full h-full"
+                            />
                         </FadeIn>
                     </div>
                 </div>

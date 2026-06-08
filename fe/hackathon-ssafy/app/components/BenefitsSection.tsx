@@ -34,7 +34,7 @@ export default function BenefitsSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                     {benefits.map((b, i) => (
                         <FadeIn key={b.title} delay={i * 100}>
-                            <div className="p-6 rounded-2xl bg-slate-50 hover:bg-blue-50 hover:shadow-md transition-all group h-full">
+                            <div className="p-6 rounded-2xl bg-slate-50 hover:bg-blue-50 hover:shadow-md transition-all group h-full cursor-default">
                                 <div className="text-4xl mb-4">{b.icon}</div>
                                 <h3 className="text-base font-bold text-slate-900 mb-2 group-hover:text-blue-700">
                                     {b.title}

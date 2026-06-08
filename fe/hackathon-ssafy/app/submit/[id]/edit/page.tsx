@@ -252,7 +252,7 @@ export default function SubmissionEditPage() {
                             <label className="block text-sm font-medium text-slate-700 mb-2">파일 첨부</label>
                             <div className="rounded-xl border border-slate-200 p-4">
                                 {(existingFiles.length > 0 || newFiles.length > 0) && (() => {
-                                    const firstVisibleExisting = existingFiles.findIndex((_, i) => !deletedIndices.has(i));
+                                    const firstVisibleExisting = existingFiles.findIndex((file, i) => !deletedIndices.has(i) && file.content_type.startsWith('image/'));
                                     return (
                                         <ul className="mb-3 space-y-2">
                                             {existingFiles.map((file, i) => {
@@ -288,7 +288,7 @@ export default function SubmissionEditPage() {
                                                 );
                                             })}
                                             {newFiles.map((file, i) => {
-                                                const isThumbnail = firstVisibleExisting === -1 && i === 0;
+                                                const isThumbnail = firstVisibleExisting === -1 && i === 0 && file.type.startsWith('image/');
                                                 return (
                                                     <li
                                                         key={`new-${i}`}
