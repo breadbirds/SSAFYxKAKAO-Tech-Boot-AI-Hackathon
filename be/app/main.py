@@ -8,6 +8,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from loguru import logger
+from prometheus_fastapi_instrumentator import Instrumentator
 from sentry_sdk.integrations.fastapi import FastApiIntegration
 from sentry_sdk.integrations.sqlalchemy import SqlalchemyIntegration
 
@@ -154,6 +155,8 @@ app.add_middleware(
 
 # Logging → RateLimit → Idempotency
 setup_middleware(app)
+
+Instrumentator().instrument(app).expose(app, endpoint="/api/v1/metrics", include_in_schema=False)
 
 from app.models import User, Notice, Submission, Like, Question  # noqa: F401 — populate SQLAlchemy mapper registry
 from app.api.v1 import auth, health, likes, notices, questions, submissions
