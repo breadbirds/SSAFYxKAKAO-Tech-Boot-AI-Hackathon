@@ -158,6 +158,11 @@ setup_middleware(app)
 from app.models import User, Notice, Submission, Like, Question  # noqa: F401 — populate SQLAlchemy mapper registry
 from app.api.v1 import auth, health, likes, notices, questions, submissions
 
+
+@app.get("/sentry-debug", include_in_schema=False)
+async def sentry_debug() -> None:
+    raise RuntimeError("Sentry test error")
+
 app.include_router(health.router,      prefix="/api/v1")
 app.include_router(auth.router,        prefix="/api/v1/auth")
 app.include_router(notices.router,     prefix="/api/v1/notices")
