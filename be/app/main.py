@@ -159,7 +159,7 @@ from app.models import User, Notice, Submission, Like, Question  # noqa: F401 â€
 from app.api.v1 import auth, health, likes, notices, questions, submissions
 
 
-@app.get("/sentry-debug", include_in_schema=False)
+@app.get("/api/v1/sentry-debug", include_in_schema=False)
 async def sentry_debug() -> None:
     raise RuntimeError("Sentry test error")
 
