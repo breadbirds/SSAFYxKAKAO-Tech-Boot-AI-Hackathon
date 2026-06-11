@@ -27,14 +27,6 @@ interface PagedResponse {
     items: NoticeItem[];
 }
 
-const MOCK_NOTICES: Notice[] = [
-    { id: 1, date: '05.18', title: '[공지] 킥오프 라이브 — 06.27 09:00 KST 송출 안내', badge: '중요' },
-    { id: 2, date: '05.22', title: '[안내] 출제 트랙 v1.2 — Multimodal Agent 트랙 신설' },
-    { id: 3, date: '05.25', title: '[안내] 참가 신청서 첨부 양식 변경 — PDF 포트폴리오 권장' },
-    { id: 4, date: '05.27', title: '[안내] 법적 동의서(데이터셋 이용 약관) 제출 마감 안내' },
-    { id: 5, date: '06.01', title: '[안내] 참가자 굿즈 디자인 공개 — 스티커팩 · 후드 · ID 카드' },
-];
-
 function formatDate(iso: string): string {
     const d = new Date(iso);
     const yyyy = d.getFullYear();
@@ -44,15 +36,14 @@ function formatDate(iso: string): string {
 }
 
 async function getNotices(): Promise<Notice[]> {
-    if (!serverBaseUrl) return MOCK_NOTICES;
+    if (!serverBaseUrl) return [];
     try {
         const res = await fetch(`${serverBaseUrl}/api/v1/notices/?page=1&size=5`, {
             cache: 'no-store',
         });
-        if (!res.ok) return MOCK_NOTICES;
+        if (!res.ok) return [];
         const data: PagedResponse = await res.json();
-        if (!data.items?.length) return MOCK_NOTICES;
-        return data.items.map((n) => ({
+        return (data.items ?? []).map((n) => ({
             id: n.id,
             title: n.title,
             date: formatDate(n.created_at),
@@ -60,7 +51,7 @@ async function getNotices(): Promise<Notice[]> {
             thumbnail_url: n.thumbnail_url ?? n.files?.find((f) => f.content_type.startsWith('image/'))?.url ?? null,
         }));
     } catch {
-        return MOCK_NOTICES;
+        return [];
     }
 }
 
