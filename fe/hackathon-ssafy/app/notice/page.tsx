@@ -4,6 +4,7 @@ import { NoticeWriteButton, NoticeItemActions } from './components/OperatorActio
 import { serverBaseUrl } from '@/lib/server-url';
 import Footer from '@/app/components/Footer';
 import { NoticeBadge } from '@/app/components/NoticeBadge';
+import { NoticeErrorDialog } from './components/NoticeErrorDialog';
 
 interface NoticeFile {
     name: string;
@@ -30,60 +31,29 @@ interface PagedResponse {
     pages: number;
 }
 
-const MOCK_NOTICES: PagedResponse = {
-    items: [
-        {
-            id: 1,
-            title: '해커톤 일정 및 장소 안내',
-            is_pinned: true,
-            thumbnail_url: null,
-            files: [],
-            created_by: { id: 1, name: '운영진' },
-            created_at: '2026-05-01T09:00:00+09:00',
-        },
-        {
-            id: 2,
-            title: '출품작 제출 가이드라인 공지',
-            is_pinned: false,
-            thumbnail_url: null,
-            files: [],
-            created_by: { id: 1, name: '운영진' },
-            created_at: '2026-05-02T14:00:00+09:00',
-        },
-        {
-            id: 3,
-            title: '개발 환경 및 사용 가능한 AWS 리소스 안내',
-            is_pinned: false,
-            thumbnail_url: null,
-            files: [],
-            created_by: { id: 1, name: '운영진' },
-            created_at: '2026-05-03T10:00:00+09:00',
-        },
-    ],
-    total: 3,
-    page: 1,
-    size: 12,
-    pages: 1,
-};
+const EMPTY: PagedResponse = { items: [], total: 0, page: 1, size: 12, pages: 0 };
 
-async function getNotices(page: number): Promise<PagedResponse> {
+async function getNotices(page: number): Promise<{ data: PagedResponse; error: string | null }> {
     try {
         const res = await fetch(`${serverBaseUrl}/api/v1/notices/?page=${page}&size=12`, { cache: 'no-store' });
-        if (!res.ok) return MOCK_NOTICES;
+        if (!res.ok) {
+            return { data: EMPTY, error: `서버 오류가 발생했습니다. (${res.status} ${res.statusText})` };
+        }
         const data: PagedResponse = await res.json();
-        return data.items.length > 0 ? data : MOCK_NOTICES;
+        return { data, error: null };
     } catch {
-        return MOCK_NOTICES;
+        return { data: EMPTY, error: '네트워크 오류가 발생했습니다. 잠시 후 다시 시도해주세요.' };
     }
 }
 
 export default async function NoticePage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
     const { page: pageParam } = await searchParams;
     const page = Math.max(1, Number(pageParam) || 1);
-    const data = await getNotices(page);
+    const { data, error } = await getNotices(page);
 
     return (
         <>
+            {error && <NoticeErrorDialog message={error} />}
             <main className="min-h-screen bg-white pt-20">
                 {/* Hero */}
                 <section className="bg-white border-b border-slate-100 py-10 sm:py-16">
