@@ -74,25 +74,12 @@ export default function LocationSection() {
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-4 mt-8">
-                                <a
-                                    href={'' /* TODO: 오픈카톡 링크 */}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2.5 bg-[#061E91] text-white text-sm font-semibold px-5 py-3 rounded-full hover:bg-[#0A2DB5] transition-colors"
-                                >
-                                    <span className="w-5 h-5 rounded-full bg-[#FAE100] flex items-center justify-center shrink-0">
-                                        <svg width="11" height="11" viewBox="0 0 24 24" fill="#00001E">
-                                            <path d="M12 3C6.477 3 2 6.925 2 11.765c0 3.01 1.738 5.655 4.368 7.24L5.2 21.93a.5.5 0 0 0 .719.543l3.975-2.193C10.538 20.42 11.26 20.53 12 20.53c5.523 0 10-3.925 10-8.765C22 6.925 17.523 3 12 3Z" />
-                                        </svg>
-                                    </span>
-                                    오픈카톡 문의하기
-                                </a>
+                            <div className="mt-8">
                                 <a
                                     href="https://kko.to/3ZKEtqZZsu"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 px-5 py-3 rounded-full border border-slate-200 hover:border-[#061E91] hover:text-[#061E91] transition-colors"
+                                    className="inline-flex items-center gap-2.5 bg-[#061E91] text-white text-sm font-semibold px-5 py-3 rounded-full hover:bg-[#0A2DB5] transition-colors"
                                 >
                                     카카오맵 길찾기
                                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

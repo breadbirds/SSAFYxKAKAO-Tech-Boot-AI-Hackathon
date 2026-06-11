@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import ScrollToTop from './ScrollToTop';
 
 const SPONSORS = [
@@ -53,7 +54,13 @@ export default function Footer() {
                     </div>
                 </div>
 
-                <p className="text-[12px] text-slate-300">© 2026 SSAFY × KAKAO TECH BOOTCAMP · All rights reserved.</p>
+                <div className="flex items-center gap-4">
+                    <p className="text-[12px] text-slate-300">© 2026 SSAFY × KAKAO TECH BOOTCAMP · All rights reserved.</p>
+                    <span className="text-slate-200 select-none">·</span>
+                    <Link href="/privacy" className="text-[12px] text-slate-400 hover:text-slate-600 transition-colors">
+                        개인정보 처리 방침
+                    </Link>
+                </div>
             </div>
         </footer>
     );

@@ -50,10 +50,6 @@ function LoginContent() {
                         </a>
                     </div>
 
-                    <p className="text-xs text-gray-400 text-center mt-6">
-                        로그인 시 서비스 이용약관 및 개인정보처리방침에
-                        <br /> 동의하게 됩니다.
-                    </p>
                 </div>
 
                 <div className="text-center mt-6">
