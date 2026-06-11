@@ -36,14 +36,19 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                 더보기 +
                             </Link>
                         </div>
-                        <div>
+                        <div className="relative">
+                            {notices.length === 0 && (
+                                <p className="absolute inset-0 flex items-center justify-center text-sm text-slate-400 z-10">
+                                    등록된 공지가 없습니다.
+                                </p>
+                            )}
                             {(() => {
                                 const slots = Array.from({ length: 5 }, (_, i) => list[i] ?? null);
                                 let counter = 0;
                                 return slots.map((n, i) => (
                                     <div
                                         key={i}
-                                        className={`border-t border-slate-200${i >= 3 ? ' hidden sm:block' : ''}`}
+                                        className={`border-t ${notices.length === 0 && i > 0 ? 'border-transparent' : 'border-slate-200'}${i >= 3 ? ' hidden sm:block' : ''}`}
                                     >
                                         {n ? (
                                             <Link
@@ -95,7 +100,7 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                             <p className="text-xs tracking-[0.2em] uppercase text-[#061E91] mb-2">New</p>
                             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">새소식</h2>
                         </div>
-                        {featured && (
+                        {featured ? (
                             <Link
                                 href={featured.id ? `/notice/${featured.id}` : '/notice'}
                                 className="group relative flex flex-col flex-1 min-h-56 lg:min-h-0 rounded-2xl overflow-hidden"
@@ -117,6 +122,10 @@ export default function NoticeSection({ notices }: NoticeSectionProps) {
                                     <h3 className="text-[18px] font-bold text-white line-clamp-2">{featured.title}</h3>
                                 </div>
                             </Link>
+                        ) : (
+                            <div className="relative flex flex-col flex-1 min-h-56 lg:min-h-0 rounded-2xl overflow-hidden bg-slate-100 items-center justify-center">
+                                <img src="/favicon-1.png" alt="" className="w-16 h-16 object-contain opacity-20" />
+                            </div>
                         )}
                     </FadeIn>
                 </div>
