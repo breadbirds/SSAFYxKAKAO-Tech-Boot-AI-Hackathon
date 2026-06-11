@@ -105,6 +105,33 @@ async def _delete_local(url: str) -> None:
         pass
 
 
+# ── 파일 검증 ────────────────────────────────────────────────────────────────
+
+MAX_FILE_SIZE = 1 * 1024 * 1024 * 1024  # 1GB
+
+ALLOWED_EXTENSIONS = {
+    ".pdf", ".ppt", ".pptx", ".doc", ".docx", ".xls", ".xlsx",
+    ".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg",
+    ".mp4", ".mov", ".avi", ".mkv",
+    ".zip", ".tar", ".gz",
+    ".txt", ".md",
+}
+
+
+def validate_file(file_bytes: bytes, original_filename: str) -> None:
+    if len(file_bytes) > MAX_FILE_SIZE:
+        raise HTTPException(
+            413,
+            detail={"code": "FILE_TOO_LARGE", "message": "파일 크기는 1GB를 초과할 수 없습니다."},
+        )
+    ext = Path(original_filename).suffix.lower()
+    if ext not in ALLOWED_EXTENSIONS:
+        raise HTTPException(
+            415,
+            detail={"code": "UNSUPPORTED_FILE_TYPE", "message": f"허용되지 않는 파일 형식입니다. ({ext})"},
+        )
+
+
 # ── 공개 인터페이스 ───────────────────────────────────────────────────────────
 
 async def upload_file(
