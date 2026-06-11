@@ -38,6 +38,10 @@ class Settings(BaseSettings):
     UPLOAD_DIR: str = "/app/uploads"
     API_BASE_URL: str = "http://localhost:8000"
 
+    SENTRY_DSN: str = ""
+    SENTRY_TRACES_SAMPLE_RATE: float = 0.1
+    SENTRY_PROFILES_SAMPLE_RATE: float = 0.1
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

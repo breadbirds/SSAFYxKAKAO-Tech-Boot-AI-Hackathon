@@ -3,15 +3,35 @@ from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+import sentry_sdk
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from loguru import logger
+from prometheus_fastapi_instrumentator import Instrumentator
+from sentry_sdk.integrations.fastapi import FastApiIntegration
+from sentry_sdk.integrations.sqlalchemy import SqlalchemyIntegration
 
 from app.core.config import settings
 from app.core.middleware import setup_middleware
 from app.db.redis import close_redis_pool
 from app.db.session import engine
+
+
+def _init_sentry() -> None:
+    if not settings.SENTRY_DSN:
+        return
+    sentry_sdk.init(
+        dsn=settings.SENTRY_DSN,
+        environment=settings.APP_ENV,
+        integrations=[
+            FastApiIntegration(),
+            SqlalchemyIntegration(),
+        ],
+        traces_sample_rate=settings.SENTRY_TRACES_SAMPLE_RATE,
+        profiles_sample_rate=settings.SENTRY_PROFILES_SAMPLE_RATE,
+        send_default_pii=False,
+    )
 
 
 def _configure_logging() -> None:
@@ -26,6 +46,7 @@ def _configure_logging() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+    _init_sentry()
     _configure_logging()
     yield
     await close_redis_pool()
@@ -134,6 +155,8 @@ app.add_middleware(
 
 # Logging → RateLimit → Idempotency
 setup_middleware(app)
+
+Instrumentator().instrument(app).expose(app, endpoint="/api/v1/metrics", include_in_schema=False)
 
 from app.models import User, Notice, Submission, Like, Question  # noqa: F401 — populate SQLAlchemy mapper registry
 from app.api.v1 import auth, health, likes, notices, questions, submissions

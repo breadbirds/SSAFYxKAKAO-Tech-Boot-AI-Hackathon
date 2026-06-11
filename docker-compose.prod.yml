@@ -48,6 +48,18 @@ services:
     volumes:
       - uploads:/app/uploads
 
+  prometheus:
+    restart: always
+    ports: []  # 외부 노출 없음
+
+  grafana:
+    restart: always
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
+    ports:
+      - "3001:3000"
+
   nginx:
     image: nginx:1.26-alpine
     restart: always
