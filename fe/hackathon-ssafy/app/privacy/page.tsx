@@ -7,7 +7,9 @@ export const metadata = {
 function SectionHeader({ icon, alt, title }: { icon: string; alt: string; title: string }) {
     return (
         <div className="flex items-center gap-3 mb-3">
-            <Image src={icon} alt={alt} width={36} height={36} className="shrink-0" unoptimized />
+            <div className="w-9 h-9 shrink-0">
+                <Image src={icon} alt={alt} width={36} height={36} unoptimized className="m-0! w-full h-full object-contain" />
+            </div>
             <h2 className="text-base font-semibold text-slate-800">{title}</h2>
         </div>
     );
@@ -360,11 +362,11 @@ export default function PrivacyPage() {
                     <section>
                         <div className="flex items-center gap-3 mb-3">
                             <div className="flex items-center gap-1.5 shrink-0">
-                                <div className="w-8 h-8 flex items-center justify-center shrink-0">
-                                    <Image src="/docx_images/image15.png" alt="권리 행사" width={32} height={32} unoptimized className="m-0! block w-full h-full object-contain" />
+                                <div className="w-9 h-9 shrink-0">
+                                    <Image src="/docx_images/image15.png" alt="권리 행사" width={36} height={36} unoptimized className="m-0! w-full h-full object-contain" />
                                 </div>
-                                <div className="w-8 h-8 flex items-center justify-center shrink-0">
-                                    <Image src="/docx_images/image17.png" alt="법정대리인" width={32} height={32} unoptimized className="m-0! block w-full h-full object-contain" />
+                                <div className="w-9 h-9 shrink-0">
+                                    <Image src="/docx_images/image17.png" alt="법정대리인" width={36} height={36} unoptimized className="m-0! w-full h-full object-contain" />
                                 </div>
                             </div>
                             <h2 className="text-base font-semibold text-slate-800">
@@ -393,11 +395,11 @@ export default function PrivacyPage() {
                     <section>
                         <div className="flex items-center gap-3 mb-3">
                             <div className="flex items-center gap-1.5 shrink-0">
-                                <div className="w-8 h-8 flex items-center justify-center shrink-0">
-                                    <Image src="/docx_images/image19.png" alt="개인정보보호책임자" width={32} height={32} unoptimized className="m-0! block w-full h-full object-contain" />
+                                <div className="w-9 h-9 shrink-0">
+                                    <Image src="/docx_images/image19.png" alt="개인정보보호책임자" width={36} height={36} unoptimized className="m-0! w-full h-full object-contain" />
                                 </div>
-                                <div className="w-8 h-8 flex items-center justify-center shrink-0">
-                                    <Image src="/docx_images/image18.png" alt="고객서비스" width={32} height={32} unoptimized className="m-0! block w-full h-full object-contain" />
+                                <div className="w-9 h-9 shrink-0">
+                                    <Image src="/docx_images/image18.png" alt="고객서비스" width={36} height={36} unoptimized className="m-0! w-full h-full object-contain" />
                                 </div>
                             </div>
                             <h2 className="text-base font-semibold text-slate-800">
