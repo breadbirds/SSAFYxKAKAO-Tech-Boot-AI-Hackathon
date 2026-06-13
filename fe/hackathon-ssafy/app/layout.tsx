@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { QueryClient, dehydrate } from '@tanstack/react-query';
 import Providers from '@/lib/providers';
-import { PostHogProvider } from '@/lib/posthog-provider';
 import Header from './components/Header';
 import ScrollbarTheme from './components/ScrollbarTheme';
 import { getServerUser } from '@/lib/auth-server';
@@ -57,13 +56,11 @@ export default async function RootLayout({
                 <meta name="color-scheme" content="light" />
             </head>
             <body className="min-h-full flex flex-col">
-                <PostHogProvider>
-                    <Providers dehydratedState={dehydratedState}>
-                        <Header />
-                        <ScrollbarTheme />
-                        {children}
-                    </Providers>
-                </PostHogProvider>
+                <Providers dehydratedState={dehydratedState}>
+                    <Header />
+                    <ScrollbarTheme />
+                    {children}
+                </Providers>
             </body>
         </html>
     );
