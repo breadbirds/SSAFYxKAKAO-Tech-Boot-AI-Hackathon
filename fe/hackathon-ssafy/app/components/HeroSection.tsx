@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Particles, { initParticlesEngine } from '@tsparticles/react';
 import { loadSlim } from '@tsparticles/slim';
 import SubmitButton from '@/app/components/SubmitButton';
+import { useAuth } from '@/lib/auth';
 
 export interface HeroSectionProps {
     headline: string;
@@ -14,6 +15,8 @@ export interface HeroSectionProps {
 
 export default function HeroSection({ headline, subtext, ctaText, ctaHref }: HeroSectionProps) {
     const [particlesReady, setParticlesReady] = useState(false);
+    const { data: user } = useAuth();
+    const isOperator = user?.role === 'OPERATOR';
 
     useEffect(() => {
         initParticlesEngine(async (engine) => {
@@ -99,22 +102,24 @@ export default function HeroSection({ headline, subtext, ctaText, ctaHref }: Her
                             </span>
                         </div>
                     ))}
-                    <div className="mt-5.5">
-                        <SubmitButton href={ctaHref} variant="ghost" className="w-full sm:w-auto py-3.25 text-[15px] leading-[1.4] tracking-[-0.01em]">
-                            {ctaText}
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2.2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                            >
-                                <path d="M5 12h14M13 5l7 7-7 7" />
-                            </svg>
-                        </SubmitButton>
-                    </div>
+                    {isOperator && (
+                        <div className="mt-5.5">
+                            <SubmitButton href={ctaHref} variant="ghost" className="w-full sm:w-auto py-3.25 text-[15px] leading-[1.4] tracking-[-0.01em]">
+                                {ctaText}
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                                >
+                                    <path d="M5 12h14M13 5l7 7-7 7" />
+                                </svg>
+                            </SubmitButton>
+                        </div>
+                    )}
                 </aside>
             </div>
 
