@@ -2,8 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Footer from '@/app/components/Footer';
 import { LikeButton } from './LikeButton';
-import SubmitButton from '@/app/components/SubmitButton';
-import { SubmissionEditLink } from './components/SubmissionActions';
+import { SubmissionEditLink, SubmissionWriteButton } from './components/SubmissionActions';
 
 interface SubmissionFile {
     name: string;
@@ -95,12 +94,7 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
                             <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-2 sm:mb-3">출품작 제출</h1>
                             <p className="text-slate-500 text-base sm:text-lg">팀의 결과물을 제출하고 확인하세요</p>
                         </div>
-                        <SubmitButton
-                            href="/submit/new"
-                            className="w-full sm:w-auto shrink-0 px-5 py-2.5 text-sm"
-                        >
-                            + 제출하기
-                        </SubmitButton>
+                        <SubmissionWriteButton />
                     </div>
                 </section>
 
@@ -140,7 +134,6 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
                                                     <div className="flex justify-end mt-1">
                                                         <SubmissionEditLink
                                                             submissionId={item.id}
-                                                            submittedById={item.submitted_by.id}
                                                         />
                                                     </div>
                                                 </div>

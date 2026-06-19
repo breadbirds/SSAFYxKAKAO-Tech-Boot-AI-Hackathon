@@ -5,18 +5,27 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import api from "@/lib/axios";
+import SubmitButton from "@/app/components/SubmitButton";
 import { ConfirmDialog } from "@/app/components/ConfirmDialog";
+
+export function SubmissionWriteButton() {
+  const { data: user } = useAuth();
+  if (user?.role !== "OPERATOR") return null;
+
+  return (
+    <SubmitButton href="/submit/new" className="w-full sm:w-auto shrink-0 px-5 py-2.5 text-sm">
+      + 제출하기
+    </SubmitButton>
+  );
+}
 
 export function SubmissionEditLink({
   submissionId,
-  submittedById,
 }: {
   submissionId: number;
-  submittedById: number;
 }) {
   const { data: user } = useAuth();
-  if (!user) return null;
-  if (user.role !== "OPERATOR" && Number(user.id) !== submittedById) return null;
+  if (user?.role !== "OPERATOR") return null;
 
   return (
     <Link
@@ -30,12 +39,10 @@ export function SubmissionEditLink({
 
 export function SubmissionActions({
   submissionId,
-  submittedById,
   redirectTo,
   showDelete = true,
 }: {
   submissionId: number;
-  submittedById: number;
   redirectTo?: string;
   showDelete?: boolean;
 }) {
@@ -43,8 +50,7 @@ export function SubmissionActions({
   const router = useRouter();
   const [confirmOpen, setConfirmOpen] = useState(false);
 
-  if (!user) return null;
-  if (user.role !== "OPERATOR" && Number(user.id) !== submittedById) return null;
+  if (user?.role !== "OPERATOR") return null;
 
   async function handleDelete() {
     await api.delete(`/api/v1/submissions/${submissionId}`);

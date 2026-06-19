@@ -32,7 +32,7 @@ export default function SubmitNewPage() {
     }
 
     useEffect(() => {
-        if (!isPending && !user) router.replace('/login');
+        if (!isPending && user?.role !== 'OPERATOR') router.replace('/submit');
     }, [isPending, user, router]);
 
     function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {

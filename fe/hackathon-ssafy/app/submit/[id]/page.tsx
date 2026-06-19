@@ -100,7 +100,6 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                         </Link>
                         <SubmissionActions
                             submissionId={submission.id}
-                            submittedById={submission.submitted_by.id}
                             redirectTo="/submit"
                         />
                     </div>

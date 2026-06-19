@@ -65,7 +65,7 @@ export default function SubmissionEditPage() {
     }, [id]);
 
     useEffect(() => {
-        if (!isPending && !user) router.replace(`/submit/${id}`);
+        if (!isPending && user?.role !== 'OPERATOR') router.replace(`/submit/${id}`);
     }, [isPending, user, router, id]);
 
     if (loading) return null;
