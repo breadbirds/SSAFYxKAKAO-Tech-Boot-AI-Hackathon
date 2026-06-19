@@ -6,6 +6,7 @@ import { LikeButton } from '../LikeButton';
 import Footer from '@/app/components/Footer';
 import { MarkdownContent } from '@/app/components/MarkdownContent';
 import { AttachmentList } from '@/app/components/AttachmentList';
+import { PdfViewer } from '@/app/components/PdfViewer';
 
 interface FileAttachment {
     name: string;
@@ -157,11 +158,7 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                     {/* 발표자료 PDF 뷰어 */}
                     {presentationFile && (
                         <div className="mb-10">
-                            <iframe
-                                src={`${presentationFile.url}#navpanes=0&zoom=page-fit`}
-                                className="w-full h-[50vh] sm:h-[70vh] rounded-2xl border border-slate-200"
-                                title={presentationFile.name}
-                            />
+                            <PdfViewer url={presentationFile.url} name={presentationFile.name} />
                         </div>
                     )}
 
