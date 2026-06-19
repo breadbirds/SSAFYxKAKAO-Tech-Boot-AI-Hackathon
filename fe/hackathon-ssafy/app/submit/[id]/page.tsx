@@ -87,6 +87,9 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
     const [submission, adjacent] = await Promise.all([getSubmission(id), getAdjacentSubmissions(Number(id))]);
     if (!submission) notFound();
 
+    // 썸네일로 쓰인 파일은 첨부 파일 목록에서 제외
+    const attachmentFiles = submission.files.filter((f) => f.url !== submission.thumbnail_url);
+
     return (
         <>
             <main className="pt-20 bg-white grow">
@@ -119,15 +122,12 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
 
                     <hr className="border-slate-100 mb-10" />
 
-                    {/* 썸네일: 첨부파일 중 첫 번째 이미지 */}
-                    {(() => {
-                        const img = submission.files.find((f) => f.content_type.startsWith('image/'));
-                        return img ? (
-                            <div className="rounded-2xl overflow-hidden aspect-2/1 mb-10">
-                                <img src={img.url} alt={submission.title} className="w-full h-full object-cover" />
-                            </div>
-                        ) : null;
-                    })()}
+                    {/* 썸네일: thumbnail_url 없으면 표시하지 않음 (기본 이미지는 목록 카드에서만 사용) */}
+                    {submission.thumbnail_url && (
+                        <div className="rounded-2xl overflow-hidden aspect-2/1 mb-10">
+                            <img src={submission.thumbnail_url} alt={submission.title} className="w-full h-full object-cover" />
+                        </div>
+                    )}
 
                     {/* YouTube 임베드 */}
                     {submission.youtube_url && (() => {
@@ -154,7 +154,7 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                     )}
 
                     {/* 서비스 URL + 추가 링크 + 첨부 파일 */}
-                    {(submission.service_url || submission.github_url || submission.youtube_url || submission.files.length > 0) && (
+                    {(submission.service_url || submission.github_url || submission.youtube_url || attachmentFiles.length > 0) && (
                         <div className="border-t border-slate-100 pt-8 space-y-8">
                             {submission.service_url && (
                                 <div>
@@ -223,10 +223,10 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                                     </div>
                                 </div>
                             )}
-                            {submission.files.length > 0 && (
+                            {attachmentFiles.length > 0 && (
                                 <div>
                                     <h2 className="text-sm font-semibold text-slate-700 mb-4">첨부 파일</h2>
-                                    <AttachmentList files={submission.files.map((file) => ({
+                                    <AttachmentList files={attachmentFiles.map((file) => ({
                                         ...file,
                                         url: file.url.startsWith('http') ? file.url : `${process.env.NEXT_PUBLIC_API_URL}${file.url}`,
                                     }))} />

@@ -91,8 +91,10 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
                 <section className="bg-white border-b border-slate-100 py-10 sm:py-16">
                     <div className="site-container flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
                         <div className="min-w-0">
-                            <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-2 sm:mb-3">출품작 제출</h1>
-                            <p className="text-slate-500 text-base sm:text-lg">팀의 결과물을 제출하고 확인하세요</p>
+                            <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-2 sm:mb-3">
+                                출품작 전시관
+                            </h1>
+                            <p className="text-slate-500 text-base sm:text-lg">해커톤 출품작을 확인해보세요</p>
                         </div>
                         <SubmissionWriteButton />
                     </div>
@@ -106,10 +108,7 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
                         ) : (
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-9">
                                 {data.items.map((item) => {
-                                    const imgUrl =
-                                        item.thumbnail_url ??
-                                        item.files.find((f) => f.content_type.startsWith('image/'))?.url ??
-                                        null;
+                                    const imgUrl = item.thumbnail_url;
                                     return (
                                         <div
                                             key={item.id}

@@ -28,7 +28,8 @@ export default function SubmissionEditPage() {
     const id = params.id as string;
     const { data: user, isPending } = useAuth();
     const router = useRouter();
-    const fileInputRef = useRef<HTMLInputElement>(null);
+    const thumbnailInputRef = useRef<HTMLInputElement>(null);
+    const presentationInputRef = useRef<HTMLInputElement>(null);
 
     const [title, setTitle] = useState('');
     const [teamName, setTeamName] = useState('');
@@ -36,9 +37,16 @@ export default function SubmissionEditPage() {
     const [serviceUrl, setServiceUrl] = useState('');
     const [githubUrl, setGithubUrl] = useState('');
     const [youtubeUrl, setYoutubeUrl] = useState('');
-    const [existingFiles, setExistingFiles] = useState<FileAttachment[]>([]);
-    const [deletedIndices, setDeletedIndices] = useState<Set<number>>(new Set());
-    const [newFiles, setNewFiles] = useState<File[]>([]);
+
+    const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(null);
+    const [thumbnailFileIndex, setThumbnailFileIndex] = useState<number>(-1);
+    const [thumbnailRemoved, setThumbnailRemoved] = useState(false);
+    const [newThumbnailFile, setNewThumbnailFile] = useState<File | null>(null);
+
+    const [existingPresentation, setExistingPresentation] = useState<FileAttachment | null>(null);
+    const [presentationIndex, setPresentationIndex] = useState<number>(-1);
+    const [presentationRemoved, setPresentationRemoved] = useState(false);
+    const [newPresentationFile, setNewPresentationFile] = useState<File | null>(null);
 
     const [loading, setLoading] = useState(true);
     const [submitting, setSubmitting] = useState(false);
@@ -59,7 +67,15 @@ export default function SubmissionEditPage() {
             setServiceUrl(data.service_url ?? '');
             setGithubUrl(data.github_url ?? '');
             setYoutubeUrl(data.youtube_url ?? '');
-            setExistingFiles(data.files ?? []);
+            const thumb: string | null = data.thumbnail_url ?? null;
+            setThumbnailUrl(thumb);
+            const files: FileAttachment[] = data.files ?? [];
+            // 썸네일도 업로드 시 files 배열에 함께 저장되므로, thumbnail_url과 일치하는
+            // 항목은 제외하고 나머지 중 첫 번째를 발표자료로 취급한다.
+            setThumbnailFileIndex(files.findIndex((f) => f.url === thumb));
+            const presentationEntryIndex = files.findIndex((f) => f.url !== thumb);
+            setExistingPresentation(presentationEntryIndex === -1 ? null : files[presentationEntryIndex]);
+            setPresentationIndex(presentationEntryIndex);
             setLoading(false);
         });
     }, [id]);
@@ -70,18 +86,36 @@ export default function SubmissionEditPage() {
 
     if (loading) return null;
 
-    function markDelete(index: number) {
-        askConfirm(() => setDeletedIndices((prev) => new Set([...prev, index])));
-    }
-
-    function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-        const selected = Array.from(e.target.files ?? []);
+    function handleThumbnailChange(e: React.ChangeEvent<HTMLInputElement>) {
+        const file = e.target.files?.[0] ?? null;
         e.target.value = '';
-        if (selected.length) setNewFiles((prev) => [...prev, ...selected]);
+        if (file) {
+            setNewThumbnailFile(file);
+            setThumbnailRemoved(false);
+        }
     }
 
-    function removeNewFile(index: number) {
-        askConfirm(() => setNewFiles((prev) => prev.filter((_, i) => i !== index)));
+    function removeThumbnail() {
+        askConfirm(() => {
+            if (newThumbnailFile) setNewThumbnailFile(null);
+            else setThumbnailRemoved(true);
+        });
+    }
+
+    function handlePresentationChange(e: React.ChangeEvent<HTMLInputElement>) {
+        const file = e.target.files?.[0] ?? null;
+        e.target.value = '';
+        if (file) {
+            setNewPresentationFile(file);
+            setPresentationRemoved(false);
+        }
+    }
+
+    function removePresentation() {
+        askConfirm(() => {
+            if (newPresentationFile) setNewPresentationFile(null);
+            else setPresentationRemoved(true);
+        });
     }
 
     async function handleSubmit(e: React.SyntheticEvent) {
@@ -89,18 +123,37 @@ export default function SubmissionEditPage() {
         setSubmitting(true);
         setError(null);
         try {
-            // 높은 인덱스부터 삭제해야 앞쪽 인덱스가 밀리지 않음
-            const sortedDeleted = [...deletedIndices].sort((a, b) => b - a);
-            for (const index of sortedDeleted) {
+            // 교체/삭제되는 기존 파일은 높은 인덱스부터 삭제해야 앞쪽 인덱스가 밀리지 않음
+            const indicesToDelete: number[] = [];
+            if (existingPresentation && presentationIndex !== -1 && (presentationRemoved || newPresentationFile)) {
+                indicesToDelete.push(presentationIndex);
+            }
+            if (thumbnailFileIndex !== -1 && (thumbnailRemoved || newThumbnailFile)) {
+                indicesToDelete.push(thumbnailFileIndex);
+            }
+            indicesToDelete.sort((a, b) => b - a);
+            for (const index of indicesToDelete) {
                 await api.delete(`/api/v1/submissions/${id}/files/${index}`);
             }
 
-            for (const file of newFiles) {
+            if (newPresentationFile) {
                 const formData = new FormData();
-                formData.append('file', file);
+                formData.append('file', newPresentationFile);
                 await api.post(`/api/v1/submissions/${id}/files`, formData, {
                     headers: { 'Idempotency-Key': crypto.randomUUID() },
                 });
+            }
+
+            let thumbnailUrlToSave: string | null | undefined;
+            if (newThumbnailFile) {
+                const formData = new FormData();
+                formData.append('file', newThumbnailFile);
+                const { data: updated } = await api.post(`/api/v1/submissions/${id}/files`, formData, {
+                    headers: { 'Idempotency-Key': crypto.randomUUID() },
+                });
+                thumbnailUrlToSave = updated.files[updated.files.length - 1].url;
+            } else if (thumbnailRemoved) {
+                thumbnailUrlToSave = null;
             }
 
             await api.put(
@@ -112,6 +165,7 @@ export default function SubmissionEditPage() {
                     service_url: serviceUrl || null,
                     github_url: githubUrl || null,
                     youtube_url: youtubeUrl || null,
+                    ...(thumbnailUrlToSave !== undefined ? { thumbnail_url: thumbnailUrlToSave } : {}),
                 },
                 { headers: { 'Idempotency-Key': crypto.randomUUID() } }
             );
@@ -249,94 +303,149 @@ export default function SubmissionEditPage() {
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-2">파일 첨부</label>
-                            <div className="rounded-xl border border-slate-200 p-4">
-                                {(existingFiles.length > 0 || newFiles.length > 0) && (() => {
-                                    const firstVisibleExisting = existingFiles.findIndex((file, i) => !deletedIndices.has(i) && file.content_type.startsWith('image/'));
-                                    return (
-                                        <ul className="mb-3 space-y-2">
-                                            {existingFiles.map((file, i) => {
-                                                if (deletedIndices.has(i)) return null;
-                                                const isThumbnail = i === firstVisibleExisting;
-                                                return (
-                                                    <li
-                                                        key={`existing-${i}`}
-                                                        className="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg"
+                            <div className="flex items-center gap-2 mb-2">
+                                <span className="text-sm font-medium text-slate-700">파일 첨부</span>
+                            </div>
+                            <div className="rounded-xl border border-slate-200 divide-y divide-slate-200">
+                                <div className="flex items-center">
+                                    <div className="flex items-center gap-3 px-4 py-3 w-44 shrink-0">
+                                        <span className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center shrink-0 text-slate-500">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                                <circle cx="8.5" cy="8.5" r="1.5" />
+                                                <path d="M21 15l-5-5L5 21" />
+                                            </svg>
+                                        </span>
+                                        <span className="text-sm font-medium text-slate-700">썸네일</span>
+                                    </div>
+                                    <div className="border-l border-slate-200 flex-1 px-4 py-2.5 flex items-center justify-between gap-3 min-w-0">
+                                        {newThumbnailFile ? (
+                                            <>
+                                                <span className="text-sm text-slate-700 truncate">{newThumbnailFile.name}</span>
+                                                <button
+                                                    type="button"
+                                                    onClick={removeThumbnail}
+                                                    className="text-xs font-medium text-slate-400 hover:text-red-500 shrink-0"
+                                                >
+                                                    삭제
+                                                </button>
+                                            </>
+                                        ) : thumbnailUrl && !thumbnailRemoved ? (
+                                            <>
+                                                <div className="flex items-center gap-2 min-w-0">
+                                                    <Image
+                                                        src={thumbnailUrl}
+                                                        alt="썸네일"
+                                                        width={32}
+                                                        height={32}
+                                                        className="rounded object-cover shrink-0"
+                                                    />
+                                                    <span className="text-sm text-slate-700 truncate">{thumbnailUrl.split('/').pop()}</span>
+                                                </div>
+                                                <div className="flex items-center gap-3 shrink-0">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => thumbnailInputRef.current?.click()}
+                                                        className="text-xs font-medium text-blue-600 hover:text-blue-700"
                                                     >
-                                                        <span className="text-sm text-slate-700 truncate">{file.name}</span>
-                                                        <div className="flex items-center gap-2 ml-3 shrink-0">
-                                                            {isThumbnail && (
-                                                                <span className="text-[11px] font-semibold bg-[#FFF287]/30 text-[#8a7200] px-2 py-0.5 rounded-full">
-                                                                    대표 이미지
-                                                                </span>
-                                                            )}
-                                                            <span className="text-xs text-slate-400">
-                                                                {formatFileSize(file.size)}
-                                                            </span>
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => markDelete(i)}
-                                                                className="p-1.5 rounded text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors"
-                                                                aria-label="삭제"
-                                                            >
-                                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                                                    <path d="M18 6L6 18M6 6l12 12" />
-                                                                </svg>
-                                                            </button>
-                                                        </div>
-                                                    </li>
-                                                );
-                                            })}
-                                            {newFiles.map((file, i) => {
-                                                const isThumbnail = firstVisibleExisting === -1 && i === 0 && file.type.startsWith('image/');
-                                                return (
-                                                    <li
-                                                        key={`new-${i}`}
-                                                        className="flex items-center justify-between bg-blue-50 px-3 py-2 rounded-lg"
+                                                        변경
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={removeThumbnail}
+                                                        className="text-xs font-medium text-slate-400 hover:text-red-500"
                                                     >
-                                                        <span className="text-sm text-blue-700 truncate">{file.name}</span>
-                                                        <div className="flex items-center gap-2 ml-3 shrink-0">
-                                                            {isThumbnail && (
-                                                                <span className="text-[11px] font-semibold bg-[#FFF287]/30 text-[#8a7200] px-2 py-0.5 rounded-full">
-                                                                    대표 이미지
-                                                                </span>
-                                                            )}
-                                                            <span className="text-xs text-slate-400">
-                                                                {formatFileSize(file.size)}
-                                                            </span>
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => removeNewFile(i)}
-                                                                className="p-1.5 rounded text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors"
-                                                                aria-label="삭제"
-                                                            >
-                                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                                                    <path d="M18 6L6 18M6 6l12 12" />
-                                                                </svg>
-                                                            </button>
-                                                        </div>
-                                                    </li>
-                                                );
-                                            })}
-                                        </ul>
-                                    );
-                                })()}
-                                <input
-                                    ref={fileInputRef}
-                                    type="file"
-                                    multiple
-                                    accept="image/*,.pdf"
-                                    onChange={handleFileChange}
-                                    className="hidden"
-                                />
-                                <button
-                                    type="button"
-                                    onClick={() => fileInputRef.current?.click()}
-                                    className="px-4 py-2.5 rounded-full border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 transition-colors"
-                                >
-                                    파일 추가
-                                </button>
-                                <span className="ml-3 text-xs text-slate-400">이미지, PDF 업로드 가능</span>
+                                                        삭제
+                                                    </button>
+                                                </div>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <span className="text-sm text-slate-400 truncate">이미지를 선택하세요</span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => thumbnailInputRef.current?.click()}
+                                                    className="text-xs font-medium text-blue-600 hover:text-blue-700 shrink-0"
+                                                >
+                                                    파일 선택
+                                                </button>
+                                            </>
+                                        )}
+                                        <input
+                                            ref={thumbnailInputRef}
+                                            type="file"
+                                            accept="image/*"
+                                            onChange={handleThumbnailChange}
+                                            className="hidden"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="flex items-center">
+                                    <div className="flex items-center gap-3 px-4 py-3 w-44 shrink-0">
+                                        <span className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center shrink-0 text-slate-500">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                                <polyline points="14 2 14 8 20 8" />
+                                            </svg>
+                                        </span>
+                                        <span className="text-sm font-medium text-slate-700">발표자료</span>
+                                    </div>
+                                    <div className="border-l border-slate-200 flex-1 px-4 py-2.5 flex items-center justify-between gap-3 min-w-0">
+                                        {newPresentationFile ? (
+                                            <>
+                                                <span className="text-sm text-slate-700 truncate">{newPresentationFile.name}</span>
+                                                <button
+                                                    type="button"
+                                                    onClick={removePresentation}
+                                                    className="text-xs font-medium text-slate-400 hover:text-red-500 shrink-0"
+                                                >
+                                                    삭제
+                                                </button>
+                                            </>
+                                        ) : existingPresentation && !presentationRemoved ? (
+                                            <>
+                                                <div className="flex items-center gap-2 min-w-0">
+                                                    <span className="text-sm text-slate-700 truncate">{existingPresentation.name}</span>
+                                                    <span className="text-xs text-slate-400 shrink-0">{formatFileSize(existingPresentation.size)}</span>
+                                                </div>
+                                                <div className="flex items-center gap-3 shrink-0">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => presentationInputRef.current?.click()}
+                                                        className="text-xs font-medium text-blue-600 hover:text-blue-700"
+                                                    >
+                                                        변경
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={removePresentation}
+                                                        className="text-xs font-medium text-slate-400 hover:text-red-500"
+                                                    >
+                                                        삭제
+                                                    </button>
+                                                </div>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <span className="text-sm text-slate-400 truncate">PDF를 선택하세요</span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => presentationInputRef.current?.click()}
+                                                    className="text-xs font-medium text-blue-600 hover:text-blue-700 shrink-0"
+                                                >
+                                                    파일 선택
+                                                </button>
+                                            </>
+                                        )}
+                                        <input
+                                            ref={presentationInputRef}
+                                            type="file"
+                                            accept=".pdf,application/pdf"
+                                            onChange={handlePresentationChange}
+                                            className="hidden"
+                                        />
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
