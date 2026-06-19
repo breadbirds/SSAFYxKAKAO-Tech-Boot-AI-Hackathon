@@ -7,6 +7,7 @@ import Footer from '@/app/components/Footer';
 import { MarkdownContent } from '@/app/components/MarkdownContent';
 import { AttachmentList } from '@/app/components/AttachmentList';
 import { PdfViewer } from '@/app/components/PdfViewer';
+import { ZoomableImage } from '@/app/components/ZoomableImage';
 
 interface FileAttachment {
     name: string;
@@ -134,7 +135,11 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                     {/* 썸네일: thumbnail_url 없으면 표시하지 않음 (기본 이미지는 목록 카드에서만 사용) */}
                     {submission.thumbnail_url && (
                         <div className="rounded-2xl overflow-hidden aspect-2/1 mb-10">
-                            <img src={submission.thumbnail_url} alt={submission.title} className="w-full h-full object-cover" />
+                            <ZoomableImage
+                                src={submission.thumbnail_url}
+                                alt={submission.title}
+                                className="w-full h-full object-cover"
+                            />
                         </div>
                     )}
 

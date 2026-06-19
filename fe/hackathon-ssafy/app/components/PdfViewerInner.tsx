@@ -8,14 +8,21 @@ pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
 const MIN_SCALE = 0.5;
 const MAX_SCALE = 2.5;
 const SCALE_STEP = 0.25;
+const WHEEL_ZOOM_SENSITIVITY = 0.001;
+
+function clampScale(value: number) {
+    return Math.min(MAX_SCALE, Math.max(MIN_SCALE, Math.round(value * 100) / 100));
+}
 
 export default function PdfViewerInner({ url, name }: { url: string; name: string }) {
     const rootRef = useRef<HTMLDivElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
+    const dragStateRef = useRef<{ startX: number; startY: number; scrollLeft: number; scrollTop: number } | null>(null);
     const [containerWidth, setContainerWidth] = useState(0);
     const [numPages, setNumPages] = useState(0);
     const [scale, setScale] = useState(1);
     const [isFullscreen, setIsFullscreen] = useState(false);
+    const [isDragging, setIsDragging] = useState(false);
 
     useEffect(() => {
         const el = containerRef.current;
@@ -28,10 +35,59 @@ export default function PdfViewerInner({ url, name }: { url: string; name: strin
     }, []);
 
     useEffect(() => {
-        const onChange = () => setIsFullscreen(document.fullscreenElement === rootRef.current);
+        const onChange = () => {
+            const nowFullscreen = document.fullscreenElement === rootRef.current;
+            setIsFullscreen(nowFullscreen);
+            if (nowFullscreen) setScale(1);
+        };
         document.addEventListener('fullscreenchange', onChange);
         return () => document.removeEventListener('fullscreenchange', onChange);
     }, []);
+
+    useEffect(() => {
+        const el = containerRef.current;
+        if (!el) return;
+        const onWheel = (e: WheelEvent) => {
+            if (!e.ctrlKey) return;
+            e.preventDefault();
+            setScale((s) => clampScale(s - e.deltaY * WHEEL_ZOOM_SENSITIVITY));
+        };
+        el.addEventListener('wheel', onWheel, { passive: false });
+        return () => el.removeEventListener('wheel', onWheel);
+    }, []);
+
+    useEffect(() => {
+        if (!isDragging) return;
+        const onMove = (e: MouseEvent) => {
+            const el = containerRef.current;
+            const start = dragStateRef.current;
+            if (!el || !start) return;
+            el.scrollLeft = start.scrollLeft - (e.clientX - start.startX);
+            el.scrollTop = start.scrollTop - (e.clientY - start.startY);
+        };
+        const onUp = () => {
+            setIsDragging(false);
+            dragStateRef.current = null;
+        };
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+        return () => {
+            window.removeEventListener('mousemove', onMove);
+            window.removeEventListener('mouseup', onUp);
+        };
+    }, [isDragging]);
+
+    function onMouseDown(e: React.MouseEvent) {
+        const el = containerRef.current;
+        if (!el) return;
+        dragStateRef.current = {
+            startX: e.clientX,
+            startY: e.clientY,
+            scrollLeft: el.scrollLeft,
+            scrollTop: el.scrollTop,
+        };
+        setIsDragging(true);
+    }
 
     function toggleFullscreen() {
         if (document.fullscreenElement) document.exitFullscreen();
@@ -50,7 +106,7 @@ export default function PdfViewerInner({ url, name }: { url: string; name: strin
                     {numPages > 0 && <span className="text-xs text-slate-400 mr-2">{numPages}페이지</span>}
                     <button
                         type="button"
-                        onClick={() => setScale((s) => Math.max(MIN_SCALE, Math.round((s - SCALE_STEP) * 100) / 100))}
+                        onClick={() => setScale((s) => clampScale(s - SCALE_STEP))}
                         disabled={scale <= MIN_SCALE}
                         className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-200 disabled:opacity-40 transition-colors"
                         aria-label="축소"
@@ -65,7 +121,7 @@ export default function PdfViewerInner({ url, name }: { url: string; name: strin
                     <span className="text-xs text-slate-400 w-10 text-center">{Math.round(scale * 100)}%</span>
                     <button
                         type="button"
-                        onClick={() => setScale((s) => Math.min(MAX_SCALE, Math.round((s + SCALE_STEP) * 100) / 100))}
+                        onClick={() => setScale((s) => clampScale(s + SCALE_STEP))}
                         disabled={scale >= MAX_SCALE}
                         className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-200 disabled:opacity-40 transition-colors"
                         aria-label="확대"
@@ -120,7 +176,8 @@ export default function PdfViewerInner({ url, name }: { url: string; name: strin
             {/* 연속 스크롤 페이지 */}
             <div
                 ref={containerRef}
-                className={`overflow-auto bg-slate-100 flex flex-col items-center gap-2 py-2 ${isFullscreen ? 'flex-1' : 'max-h-[70vh]'}`}
+                onMouseDown={onMouseDown}
+                className={`overflow-auto bg-slate-100 flex flex-col items-start gap-2 py-2 select-none ${isDragging ? 'cursor-grabbing' : 'cursor-grab'} ${isFullscreen ? 'flex-1' : 'max-h-[70vh]'}`}
             >
                 <Document
                     file={url}

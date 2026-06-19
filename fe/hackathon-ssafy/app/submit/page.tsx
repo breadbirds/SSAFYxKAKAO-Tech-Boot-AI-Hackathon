@@ -94,7 +94,7 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
                             <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-2 sm:mb-3">
                                 출품작 전시관
                             </h1>
-                            <p className="text-slate-500 text-base sm:text-lg">해커톤 출품작을 확인해보세요</p>
+                            <p className="text-slate-500 text-base sm:text-lg">해커톤 출품작을 소개합니다</p>
                         </div>
                         <SubmissionWriteButton />
                     </div>
