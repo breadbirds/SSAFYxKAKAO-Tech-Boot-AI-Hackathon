@@ -34,15 +34,17 @@ export function AttachmentList({ files }: { files: FileItem[] }) {
             <ul className="space-y-2">
                 {files.map((file, i) => {
                     const isImage = file.content_type.startsWith('image/');
+                    const isPdf = file.content_type === 'application/pdf';
+                    const isPreviewable = isImage || isPdf;
                     return (
                         <li key={i}>
                             <div
                                 className="flex items-center justify-between bg-slate-50 hover:bg-slate-100 px-4 py-3 rounded-xl transition-colors group"
-                                role={isImage ? 'button' : undefined}
-                                tabIndex={isImage ? 0 : undefined}
-                                style={isImage ? { cursor: 'pointer' } : undefined}
-                                onClick={isImage ? () => setLightbox(file) : undefined}
-                                onKeyDown={isImage ? (e) => { if (e.key === 'Enter') setLightbox(file); } : undefined}
+                                role={isPreviewable ? 'button' : undefined}
+                                tabIndex={isPreviewable ? 0 : undefined}
+                                style={isPreviewable ? { cursor: 'pointer' } : undefined}
+                                onClick={isPreviewable ? () => setLightbox(file) : undefined}
+                                onKeyDown={isPreviewable ? (e) => { if (e.key === 'Enter') setLightbox(file); } : undefined}
                             >
                                 <span className="text-sm text-slate-700 truncate group-hover:text-blue-600 transition-colors">
                                     {file.name}
@@ -107,11 +109,19 @@ export function AttachmentList({ files }: { files: FileItem[] }) {
                         className="flex-1 flex items-center justify-center p-6 min-h-0"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <img
-                            src={lightbox.url}
-                            alt={lightbox.name}
-                            className="max-w-full max-h-full object-contain rounded-lg"
-                        />
+                        {lightbox.content_type === 'application/pdf' ? (
+                            <iframe
+                                src={lightbox.url}
+                                className="w-full h-full rounded-lg"
+                                title={lightbox.name}
+                            />
+                        ) : (
+                            <img
+                                src={lightbox.url}
+                                alt={lightbox.name}
+                                className="max-w-full max-h-full object-contain rounded-lg"
+                            />
+                        )}
                     </div>
                 </div>
             )}

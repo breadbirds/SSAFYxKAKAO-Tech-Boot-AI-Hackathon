@@ -7,11 +7,12 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAuth, logout } from '@/lib/auth';
 
-const navItems = [
+const baseNavItems = [
     { label: '홈', href: '/' },
     { label: '공지사항', href: '/notice' },
-    { label: '출품작 제출', href: '/submit' },
 ];
+
+const operatorNavItem = { label: '출품작 제출', href: '/submit' };
 
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -21,6 +22,10 @@ export default function Header() {
     const queryClient = useQueryClient();
     const isHome = pathname === '/';
     const { data: user } = useAuth();
+
+    const navItems = user?.role === 'OPERATOR'
+        ? [...baseNavItems, operatorNavItem]
+        : baseNavItems;
 
     useEffect(() => {
         window.history.scrollRestoration = 'manual';
