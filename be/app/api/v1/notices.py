@@ -177,6 +177,7 @@ async def upload_file(
     _: User = Depends(require_operator),
 ) -> NoticeDetail:
     file_bytes = await file.read()
+    s3_service.validate_file(file_bytes, file.filename or "upload")
     url = await s3_service.upload_file(
         file_bytes=file_bytes,
         original_filename=file.filename or "upload",
@@ -217,6 +218,7 @@ async def replace_file(
     _: User = Depends(require_operator),
 ) -> NoticeDetail:
     file_bytes = await file.read()
+    s3_service.validate_file(file_bytes, file.filename or "upload")
     new_url = await s3_service.upload_file(
         file_bytes=file_bytes,
         original_filename=file.filename or "upload",
