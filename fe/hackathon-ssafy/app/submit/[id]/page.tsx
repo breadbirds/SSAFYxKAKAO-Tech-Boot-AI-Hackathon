@@ -158,8 +158,8 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                     {presentationFile && (
                         <div className="mb-10">
                             <iframe
-                                src={`${presentationFile.url}#navpanes=0`}
-                                className="w-full h-[70vh] rounded-2xl border border-slate-200"
+                                src={`${presentationFile.url}#navpanes=0&zoom=page-fit`}
+                                className="w-full h-[50vh] sm:h-[70vh] rounded-2xl border border-slate-200"
                                 title={presentationFile.name}
                             />
                         </div>
