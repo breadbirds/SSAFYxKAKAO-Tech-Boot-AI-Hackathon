@@ -13,6 +13,7 @@ class SubmissionCreate(BaseModel):
     service_url: str | None = Field(default=None, max_length=500, description="서비스 URL (선택). 배포된 서비스 주소를 입력하세요.")
     youtube_url: str | None = Field(default=None, max_length=500, description="YouTube 시연 영상 URL (선택)")
     github_url: str | None = Field(default=None, max_length=500, description="GitHub 저장소 URL (선택)")
+    thumbnail_url: str | None = Field(default=None, max_length=500, description="대표 썸네일 URL (선택)")
 
     @field_validator("title", "team_name", mode="before")
     @classmethod
@@ -32,6 +33,7 @@ class SubmissionUpdate(BaseModel):
     service_url: str | None = Field(default=None, max_length=500, description="변경할 서비스 URL. null을 명시적으로 전달하면 기존 값이 삭제됩니다.")
     youtube_url: str | None = Field(default=None, max_length=500, description="변경할 YouTube URL. null을 명시적으로 전달하면 기존 값이 삭제됩니다.")
     github_url: str | None = Field(default=None, max_length=500, description="변경할 GitHub URL. null을 명시적으로 전달하면 기존 값이 삭제됩니다.")
+    thumbnail_url: str | None = Field(default=None, max_length=500, description="변경할 썸네일 URL. null을 명시적으로 전달하면 기존 값이 삭제됩니다.")
 
     @field_validator("title", "team_name", mode="before")
     @classmethod
