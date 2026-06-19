@@ -7,12 +7,11 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAuth, logout } from '@/lib/auth';
 
-const baseNavItems = [
+const navItems = [
     { label: '홈', href: '/' },
     { label: '공지사항', href: '/notice' },
+    { label: '출품작 전시관', href: '/submit' },
 ];
-
-const operatorNavItem = { label: '출품작 제출', href: '/submit' };
 
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -22,10 +21,6 @@ export default function Header() {
     const queryClient = useQueryClient();
     const isHome = pathname === '/';
     const { data: user } = useAuth();
-
-    const navItems = user?.role === 'OPERATOR'
-        ? [...baseNavItems, operatorNavItem]
-        : baseNavItems;
 
     useEffect(() => {
         window.history.scrollRestoration = 'manual';
@@ -63,7 +58,9 @@ export default function Header() {
                             <span className="text-[#e6ebff] font-normal">X</span>
                             <span className="text-[#FFF287]">Kakao Tech Bootcamp</span>
                         </div>
-                        <span className="text-[12px] tracking-[0.08em] uppercase text-[#f0f0f0] font-bold font-kakao-big">AI HACKATHON</span>
+                        <span className="text-[12px] tracking-[0.08em] uppercase text-[#f0f0f0] font-bold font-kakao-big">
+                            AI HACKATHON
+                        </span>
                     </div>
                 </Link>
 

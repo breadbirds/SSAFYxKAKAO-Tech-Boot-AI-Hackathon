@@ -59,7 +59,7 @@ export default async function Home() {
     const notices = await getNotices();
     return (
         <>
-            <HeroSection headline={'AI Hackathon\n함께 더 넓은 세상으로'} ctaText="출품작 제출하기" ctaHref="/submit" />
+            <HeroSection headline={'AI Hackathon\n함께 더 넓은 세상으로'} ctaText="출품작 전시관 바로가기" ctaHref="/submit" />
             <main className="grow bg-[#00001E]">
                 <StatusSection deadline="2026-06-14T08:30:00+09:00" />
                 <div id="scrollbar-light-start" />
