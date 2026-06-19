@@ -73,6 +73,7 @@ async def create_submission(
         service_url=data.service_url,
         youtube_url=data.youtube_url,
         github_url=data.github_url,
+        thumbnail_url=data.thumbnail_url,
         submitted_by=submitter.id,
     )
     db.add(submission)
@@ -111,6 +112,8 @@ async def update_submission(
         submission.youtube_url = data.youtube_url
     if "github_url" in fields:
         submission.github_url = data.github_url
+    if "thumbnail_url" in fields:
+        submission.thumbnail_url = data.thumbnail_url
 
     await db.flush()
     await db.refresh(submission)
