@@ -87,8 +87,16 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
     const [submission, adjacent] = await Promise.all([getSubmission(id), getAdjacentSubmissions(Number(id))]);
     if (!submission) notFound();
 
-    // 썸네일로 쓰인 파일은 첨부 파일 목록에서 제외
-    const attachmentFiles = submission.files.filter((f) => f.url !== submission.thumbnail_url);
+    // 썸네일로 쓰인 파일은 첨부 파일 목록에서 제외하고, 절대 URL로 변환
+    const attachmentFiles = submission.files
+        .filter((f) => f.url !== submission.thumbnail_url)
+        .map((file) => ({
+            ...file,
+            url: file.url.startsWith('http') ? file.url : `${process.env.NEXT_PUBLIC_API_URL}${file.url}`,
+        }));
+    // PDF는 본문에 뷰어로 임베드하므로 첨부 파일 목록에서는 제외
+    const presentationFile = attachmentFiles.find((f) => f.content_type === 'application/pdf') ?? null;
+    const otherFiles = attachmentFiles.filter((f) => f !== presentationFile);
 
     return (
         <>
@@ -146,6 +154,17 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                         ) : null;
                     })()}
 
+                    {/* 발표자료 PDF 뷰어 */}
+                    {presentationFile && (
+                        <div className="mb-10">
+                            <iframe
+                                src={`${presentationFile.url}#navpanes=0`}
+                                className="w-full h-[70vh] rounded-2xl border border-slate-200"
+                                title={presentationFile.name}
+                            />
+                        </div>
+                    )}
+
                     {/* 설명 */}
                     {submission.description && (
                         <div className="mb-10">
@@ -154,7 +173,7 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                     )}
 
                     {/* 서비스 URL + 추가 링크 + 첨부 파일 */}
-                    {(submission.service_url || submission.github_url || submission.youtube_url || attachmentFiles.length > 0) && (
+                    {(submission.service_url || submission.github_url || submission.youtube_url || otherFiles.length > 0) && (
                         <div className="border-t border-slate-100 pt-8 space-y-8">
                             {submission.service_url && (
                                 <div>
@@ -223,13 +242,10 @@ export default async function SubmissionDetailPage({ params }: { params: Promise
                                     </div>
                                 </div>
                             )}
-                            {attachmentFiles.length > 0 && (
+                            {otherFiles.length > 0 && (
                                 <div>
                                     <h2 className="text-sm font-semibold text-slate-700 mb-4">첨부 파일</h2>
-                                    <AttachmentList files={attachmentFiles.map((file) => ({
-                                        ...file,
-                                        url: file.url.startsWith('http') ? file.url : `${process.env.NEXT_PUBLIC_API_URL}${file.url}`,
-                                    }))} />
+                                    <AttachmentList files={otherFiles} />
                                 </div>
                             )}
                         </div>
