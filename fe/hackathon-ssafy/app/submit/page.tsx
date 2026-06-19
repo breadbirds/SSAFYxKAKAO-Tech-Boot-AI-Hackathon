@@ -117,8 +117,8 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
                                         >
                                             <div className="flex sm:flex-col gap-4 sm:gap-0">
                                                 {/* 텍스트 — 모바일:왼쪽 / 데스크톱:아래 */}
-                                                <div className="flex-1 min-w-0 order-1 sm:order-2 sm:px-2">
-                                                    <div className="flex items-center justify-between gap-2 mb-1">
+                                                <div className="flex-1 min-w-0 order-1 sm:order-2 sm:px-2 sm:mb-2">
+                                                    <div className="flex items-center justify-between gap-2 mb-1 sm:mb-1.5">
                                                         <p className="text-xs sm:text-sm text-slate-400">
                                                             팀 {item.team_name}
                                                         </p>
@@ -131,11 +131,6 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
                                                             {item.title}
                                                         </h3>
                                                     </Link>
-                                                    <div className="flex justify-end mt-1">
-                                                        <SubmissionEditLink
-                                                            submissionId={item.id}
-                                                        />
-                                                    </div>
                                                 </div>
                                                 {/* 썸네일 — 모바일:오른쪽 / 데스크톱:위 */}
                                                 <Link
@@ -160,6 +155,9 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
                                                         </div>
                                                     )}
                                                 </Link>
+                                            </div>
+                                            <div className="flex justify-end px-2">
+                                                <SubmissionEditLink submissionId={item.id} />
                                             </div>
                                         </div>
                                     );
